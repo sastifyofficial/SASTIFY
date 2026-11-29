@@ -75,7 +75,7 @@ body.dark .nav a{background:var(--surface2);border-color:var(--line)}
 @media(max-width:700px){.sidebar{padding:12px 10px}.nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.nav a{min-height:62px;padding:7px 3px}.nav a span{font-size:10px}.sidebrand{padding-bottom:10px}.owner{display:flex;justify-content:space-between;align-items:center}.logout{font-size:13px}.main{padding:18px 12px}.toprow{align-items:stretch}}
 @media(max-width:360px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))}.nav a span{font-size:9px}}
 </style><script>
-(async function(){
+document.addEventListener('DOMContentLoaded',async function(){
 try {
  const r=await fetch('https://eepluqdmtvsvhqxcvtll.supabase.co/rest/v1/rpc/get_published_welcome',{method:'POST',headers:{apikey:'sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM','Content-Type':'application/json'}});
  if(!r.ok)return;
@@ -85,7 +85,7 @@ try {
  document.querySelectorAll('.adminBrandLogo').forEach(function(i){i.src=src;i.classList.remove('hidden')});
  document.querySelectorAll('.adminLogoFallback').forEach(function(i){i.classList.add('hidden')});
 } catch(e) {}
-})();
+});
 </script></head><body>
 <div id="sastifyToast" role="status" aria-live="polite"><b id="sastifyToastTitle">Success</b><span id="sastifyToastText"></span></div>
 
