@@ -26,7 +26,8 @@
 <script>
 const U='https://eepluqdmtvsvhqxcvtll.supabase.co';
 const K=String.fromCharCode(115,98,95,112,117,98,108,105,115,104,97,98,108,101,95,73,121,78,84,55,111,88,56,102,106,68,48,101,106,109,88,115,87,78,57,121,65,95,48,57,104,66,70,107,98,77);
-const form=document.getElementById('loginForm'),btn=document.getElementById('submit'),notice=document.getElementById('notice');const pw=document.getElementById('password'),pwWrap=document.createElement('div');pwWrap.className='password-wrap';pw.parentNode.insertBefore(pwWrap,pw);pwWrap.appendChild(pw);const eye=document.createElement('button');eye.type='button';eye.className='password-toggle';eye.textContent='SHOW';pwWrap.appendChild(eye);eye.onclick=()=>{const visible=pw.type==='password';pw.type=visible?'text':'password';eye.textContent=visible?'HIDE':'SHOW'};
+const form=document.getElementById('loginForm'),btn=document.getElementById('submit'),notice=document.getElementById('notice');
+function postLoginDestination(){const p=new URLSearchParams(location.search).get('returnTo')||'/profile.html';return p.startsWith('/')&&!p.startsWith('//')&&!p.startsWith('/login.html')?p:'/profile.html'}const pw=document.getElementById('password'),pwWrap=document.createElement('div');pwWrap.className='password-wrap';pw.parentNode.insertBefore(pwWrap,pw);pwWrap.appendChild(pw);const eye=document.createElement('button');eye.type='button';eye.className='password-toggle';eye.textContent='SHOW';pwWrap.appendChild(eye);eye.onclick=()=>{const visible=pw.type==='password';pw.type=visible?'text':'password';eye.textContent=visible?'HIDE':'SHOW'};
 let toastTimer;function toast(t,type='success',title){const box=document.getElementById('authToast');box.className=type==='error'?'error show':'show';document.getElementById('authToastTitle').textContent=title||(type==='error'?'Please check':'Done');document.getElementById('authToastText').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),2600)}function message(t){notice.textContent=t;notice.style.display='block';toast(t,'error')}
 form.addEventListener('submit',async e=>{
  e.preventDefault();notice.style.display='none';btn.disabled=true;btn.textContent='Logging in…';
@@ -40,7 +41,7 @@ form.addEventListener('submit',async e=>{
   const d=await r.json();
   if(!r.ok)throw new Error(d.msg||d.message||d.error_description||'Login failed. Please check your details and try again.');
   window.SASTIFY_AUTH.save(d);
-  toast('Successful','success','Login successful');setTimeout(()=>location.href='/profile.html',650);
+  toast('Successful','success','Login successful');setTimeout(()=>location.replace(postLoginDestination()),350);
  }catch(err){message(err.message||'Network error. Please try again.');}
  finally{btn.disabled=false;btn.textContent='Log In';}
 });
