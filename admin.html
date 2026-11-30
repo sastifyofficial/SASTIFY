@@ -80,34 +80,35 @@ body.dark .nav a{background:var(--surface2);border-color:var(--line)}
  let cached='';
  try{cached=localStorage.getItem(cacheKey)||''}catch(e){}
  if(/^https:\/\//.test(cached)){
-  const preload=document.createElement('link');preload.rel='preload';preload.as='image';preload.href=cached;document.head.appendChild(preload);
+  const preload=document.createElement('link');preload.rel='preload';preload.as='image';preload.href=cached;preload.fetchPriority='high';document.head.appendChild(preload);
+ }
+ // Start fetching the published logo immediately while the page is parsing.
+ const publishedLogoRequest=fetch('https://eepluqdmtvsvhqxcvtll.supabase.co/rest/v1/rpc/get_published_welcome',{
+  method:'POST',headers:{apikey:'sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM','Content-Type':'application/json'}
+ }).then(function(r){if(!r.ok)throw Error('Logo settings unavailable');return r.json()})
+ .then(function(d){
+  const p=d&&d.published?d.published:(d||{});
+  const src=p['site-logo']||p.site_logo||p['brand-mark']||p.brand_mark||'';
+  if(typeof src==='string'&&/^https:\/\//.test(src)){try{localStorage.setItem(cacheKey,src)}catch(e){}return src}
+  return '';
+ }).catch(function(){return ''});
+ function applyLogo(src){
+  if(typeof src!=='string'||!/^https:\/\//.test(src))return;
+  const imgs=[...document.querySelectorAll('.adminBrandLogo')];
+  imgs.forEach(function(i){
+   i.onload=function(){i.classList.remove('hidden')};
+   i.onerror=function(){i.classList.add('hidden')};
+   if(i.src!==src)i.src=src;
+   if(i.complete&&i.naturalWidth)i.classList.remove('hidden');
+  });
  }
  document.addEventListener('DOMContentLoaded',function(){
-  const imgs=[...document.querySelectorAll('.adminBrandLogo')];
-  function applyLogo(src){
-   if(typeof src!=='string'||!/^https:\/\//.test(src))return;
-   imgs.forEach(function(i){
-    i.onload=function(){i.classList.remove('hidden')};
-    i.onerror=function(){i.classList.add('hidden')};
-    if(i.src!==src)i.src=src;
-    if(i.complete&&i.naturalWidth)i.classList.remove('hidden');
-   });
-  }
+  // Cached owner-uploaded logo appears first; refreshed published URL replaces it.
   if(cached)applyLogo(cached);
-  fetch('https://eepluqdmtvsvhqxcvtll.supabase.co/rest/v1/rpc/get_published_welcome',{
-   method:'POST',headers:{apikey:'sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM','Content-Type':'application/json'}
-  }).then(function(r){if(!r.ok)throw Error('Logo settings unavailable');return r.json()})
-   .then(function(d){
-    const p=d&&d.published?d.published:(d||{});
-    const src=p['site-logo']||p.site_logo||p['brand-mark']||p.brand_mark||'';
-    if(typeof src==='string'&&/^https:\/\//.test(src)){
-     try{localStorage.setItem(cacheKey,src)}catch(e){}
-     applyLogo(src);
-    }
-   }).catch(function(){});
+  publishedLogoRequest.then(function(src){if(src)applyLogo(src)});
  });
 })();
-</script></head><body>
+</script>></head><body>
 <div id="sastifyToast" role="status" aria-live="polite"><b id="sastifyToastTitle">Success</b><span id="sastifyToastText"></span></div>
 
 <section class="login" id="loginView"><div class="card"><div class="brand"><img class="adminBrandLogo hidden" alt="SASTIFY logo">SASTIFY ADMIN</div><div class="eyebrow">OWNER ACCESS ONLY</div><h1>Welcome back.</h1><p class="sub">Sign in with the Owner account. Your database permission is checked after login.</p><form id="loginForm"><div class="field"><label for="email">Owner email</label><input id="email" type="email" autocomplete="username" required placeholder="Owner email"></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"></div><button class="primary" id="loginButton">Secure login</button></form><div class="message" id="message" role="status"></div><p class="security">🔒 Only the account registered in the Supabase Owner access table can enter. A normal user account cannot grant itself Owner permission.</p></div></section>
@@ -132,7 +133,7 @@ async function checkOwner(s){if(!s||!s.access_token||!s.user?.id)throw Error('Pl
 function openApp(){$('loginView').classList.add('hidden');$('app').classList.remove('hidden');loadDashboard();if(location.hash)setTimeout(()=>{const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(target)target.scrollIntoView({block:'start'})},80)}
 async function loadDashboard(){const s=JSON.parse(sessionStorage.getItem('sastify_owner_session')||'null');if(!s?.access_token)return;const headers={apikey:KEY,Authorization:'Bearer '+s.access_token,Prefer:'count=exact'};try{const r=await fetch(URL+'/rest/v1/profiles?select=id',{method:'HEAD',headers});if(!r.ok)throw Error('Profiles table access unavailable ('+r.status+').');const range=r.headers.get('content-range')||'';const total=range.includes('/')?range.split('/').pop():'*';$('memberCount').textContent=total==='*'?'—':Number(total).toLocaleString();$('memberStatus').textContent=total==='*'?'Member count not exposed by database':'Live Supabase profile count';$('databaseStatus').textContent='Connected to Supabase; profile data '+(total==='*'?'reachable':'loaded')+'. Other modules awaiting schema.';}catch(e){$('memberCount').textContent='—';$('memberStatus').textContent='Unable to read profiles';$('databaseStatus').textContent=e.message;}}
 async function logout(){const s=JSON.parse(sessionStorage.getItem('sastify_owner_session')||'null');try{if(s?.access_token)await fetch(URL+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}})}catch{}sessionStorage.removeItem('sastify_owner_session');$('app').classList.add('hidden');$('loginView').classList.remove('hidden');showToast('You have logged out successfully.','success','Logged out')}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginButton');b.disabled=true;b.textContent='Verifying Owner…';$('message').style.display='none';try{const r=await fetch(URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});const s=await r.json();if(!r.ok)throw Error(s.msg||s.message||s.error_description||'Login failed.');await checkOwner(s);window.SASTIFY_AUTH.save(s);sessionStorage.setItem('sastify_owner_session',JSON.stringify(s));openApp();showToast('Owner login successful. Welcome to SASTIFY Admin.')}catch(err){showError(err.message||'Could not verify Owner access.')}finally{b.disabled=false;b.textContent='Secure login'}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginButton');b.disabled=true;b.textContent='Verifying Owner…';$('message').style.display='none';try{const r=await fetch(URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});const s=await r.json();if(!r.ok)throw Error(s.msg||s.message||s.error_description||'Login failed.');await checkOwner(s);if(window.SASTIFY_AUTH&&typeof window.SASTIFY_AUTH.save==='function'){window.SASTIFY_AUTH.save(s)}else{try{localStorage.setItem('sastify_session',JSON.stringify(s))}catch(storageError){}}sessionStorage.setItem('sastify_owner_session',JSON.stringify(s));openApp();showToast('Owner login successful. Welcome to SASTIFY Admin.')}catch(err){showError(err.message||'Could not verify Owner access.')}finally{b.disabled=false;b.textContent='Secure login'}});
 $('logout').addEventListener('click',logout);
 (async()=>{try{let s=JSON.parse(sessionStorage.getItem('sastify_owner_session')||'null');if(s){const refreshed=await window.SASTIFY_AUTH.getSession();if(refreshed&&refreshed.access_token)s=refreshed;await checkOwner(s);sessionStorage.setItem('sastify_owner_session',JSON.stringify(s));openApp()}}catch{sessionStorage.removeItem('sastify_owner_session')}})();
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
