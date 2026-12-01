@@ -52,7 +52,7 @@ async function load(){
  safe('/rest/v1/shop_subscriptions?select=id,seller_id,plan_id,payment_method,sender_number,transaction_id,payment_screenshot_path,status,created_at,shop_plans(name,fee_bdt,duration_days)&order=created_at.desc&limit=200','subscriptionRows',subs=>{
   $('subscriptionRows').innerHTML=table(subs,[['Seller',x=>esc(x.seller_id)],['Plan',x=>esc(x.shop_plans?.name||('Plan #'+x.plan_id))+' · ৳'+esc(x.shop_plans?.fee_bdt||'')],['Payment proof',x=>esc(x.payment_method)+' · '+esc(x.sender_number)+'<br>Txn: <b>'+esc(x.transaction_id)+'</b><br>'+(x.payment_screenshot_path?'<button type="button" class="action" data-proof="'+esc(x.payment_screenshot_path)+'">View screenshot</button>':'<small>No screenshot attached</small>')],['Status',x=>'<b>'+esc(x.status)+'</b>'],['Action',x=>'<div class="actions"><button type="button" class="action primary" data-subscription="'+x.id+'" data-substatus="active">Approve & Activate</button><button type="button" class="action danger" data-subscription="'+x.id+'" data-substatus="rejected">Reject</button></div>']])
  }),
- safe('/rest/v1/shop_plans?select=id,name,fee_bdt,duration_days,product_limit,is_active&name=eq.Lifetime&limit=1','planName',plans=>{
+ safe('/rest/v1/shop_plans?select=id,name,fee_bdt,duration_days,product_limit,is_active&name=eq.Lifetime&limit=1','settings',plans=>{
   const plan=plans[0];
   if(plan){$('planName').value=plan.name;$('planPrice').value=plan.fee_bdt;$('planLimit').value=plan.product_limit}
   else if(!plans.length){$('planPrice').value='';$('planLimit').value='';$('settings').querySelector('.hint').textContent='Lifetime plan was not found. Run the Lifetime Seller Plan SQL migration.'}
