@@ -109,6 +109,7 @@ async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);
  updateCartBadge();fillAccountMenu();if(session)loadSellerState();
+ const buyId=new URLSearchParams(location.search).get('buy');if(buyId&&products.some(p=>p.id===buyId)){addCart(buyId);showView('cart')}
 }
 async function loadCategories(){try{const r=await api('/rest/v1/shop_categories?select=id,name,slug&is_active=eq.true&order=sort_order.asc');categories=r.data||[]}catch(e){categories=[]}
  $('categories').innerHTML='<button class="cat active" data-cat="all">All</button>'+categories.map(c=>'<button class="cat" data-cat="'+esc(c.id)+'">'+esc(c.name)+'</button>').join('');
