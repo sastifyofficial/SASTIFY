@@ -181,6 +181,40 @@ create trigger shop_product_plan_limit
 before insert on public.shop_products
 for each row execute function public.shop_enforce_product_plan();
 
+
+-- Owner reviews seller-plan payments and starts the plan clock only on approval.
+create or replace function public.shop_admin_review_subscription(
+  p_subscription_id uuid,
+  p_new_status text
+) returns jsonb
+language plpgsql security definer set search_path = '' as $
+declare
+  v_sub public.shop_subscriptions%rowtype;
+  v_days int;
+  v_status text := lower(trim(p_new_status));
+begin
+  if auth.uid() is null or not public.is_sastify_owner() then
+    raise exception 'SASTIFY Owner access required' using errcode='42501';
+  end if;
+  if v_status not in ('active','rejected') then raise exception 'Invalid subscription status'; end if;
+  select * into v_sub from public.shop_subscriptions where id=p_subscription_id for update;
+  if not found then raise exception 'Subscription not found'; end if;
+  if v_status='active' then
+    select duration_days into v_days from public.shop_plans where id=v_sub.plan_id and is_active;
+    if v_days is null then raise exception 'Seller plan is unavailable'; end if;
+    update public.shop_subscriptions set status='active',starts_at=now(),
+      ends_at=now()+make_interval(days=>v_days),reviewed_by=auth.uid()
+      where id=p_subscription_id;
+  else
+    update public.shop_subscriptions set status='rejected',reviewed_by=auth.uid()
+      where id=p_subscription_id;
+  end if;
+  return jsonb_build_object('success',true,'subscription_id',p_subscription_id,'status',v_status);
+end;
+$;
+revoke all on function public.shop_admin_review_subscription(uuid,text) from public,anon;
+grant execute on function public.shop_admin_review_subscription(uuid,text) to authenticated;
+
 notify pgrst,'reload schema';
 select
  to_regprocedure('public.shop_place_order(jsonb,text,text,text,text)') as secure_checkout_rpc,
