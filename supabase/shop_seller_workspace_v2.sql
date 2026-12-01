@@ -71,6 +71,27 @@ revoke all on public.shop_public_sellers from public;
 grant select on public.shop_public_sellers to anon,authenticated;
 
 
+
+-- Enforce the active plan's product allowance; -1 means unlimited.
+create or replace function public.shop_enforce_product_plan()
+returns trigger language plpgsql set search_path = '' as $$
+declare v_limit int; v_count int;
+begin
+ if public.is_sastify_owner() then return new; end if;
+ select p.product_limit into v_limit
+ from public.shop_subscriptions sub join public.shop_plans p on p.id=sub.plan_id and p.is_active
+ where sub.seller_id=new.seller_id and sub.status='active'
+ and (sub.ends_at is null or sub.ends_at>now())
+ order by sub.created_at desc limit 1;
+ if v_limit is null then raise exception 'An active Lifetime seller plan is required before adding products'; end if;
+ select count(*) into v_count from public.shop_products where seller_id=new.seller_id and status<>'archived';
+ if v_limit<>-1 and v_count>=v_limit then raise exception 'Your seller plan product limit has been reached'; end if;
+ return new;
+end; $$;
+drop trigger if exists shop_product_plan_limit on public.shop_products;
+create trigger shop_product_plan_limit before insert on public.shop_products
+for each row execute function public.shop_enforce_product_plan();
+
 -- Secure one-step publish: seller can publish only their own product with an active Lifetime plan.
 create or replace function public.shop_seller_publish_product(p_product jsonb)
 returns jsonb language plpgsql security definer set search_path = '' as $$
