@@ -1,5 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff"><title>SASTIFY Shop Admin</title><link rel="stylesheet" href="/assets/sastify-typography.css?v=1"><style>
 :root{--blue:#0866ff;--ink:#172033;--muted:#687487;--line:#e6ebf2;--surface:#fff;--bg:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.top{background:#fff;border-bottom:1px solid var(--line);padding:15px max(16px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}.brand{color:var(--blue);font-size:24px;font-weight:900;letter-spacing:-1px}.top a{color:var(--blue);font-weight:700}.wrap{width:min(1100px,calc(100% - 28px));margin:24px auto 60px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.head h1{font-size:26px;margin:0}.head p{margin:5px 0;color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;overflow:auto;margin:20px 0}.tabs button,.action{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 14px;font-weight:750;color:#3c4655;white-space:nowrap}.tabs button.active,.primary{background:var(--blue);border-color:var(--blue);color:#fff}.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto}.panel.show{display:block}.panel h2{font-size:19px;margin:0 0 12px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;border-top:1px solid var(--line);padding:11px 9px;font-size:13px;vertical-align:middle}th{font-size:11px;text-transform:uppercase;color:var(--muted)}.actions{display:flex;gap:6px;flex-wrap:wrap}.action{padding:7px 10px;font-size:12px}.primary{background:var(--blue);color:#fff}.danger{color:#b42318}.status{font-weight:800;font-size:12px}.msg{padding:12px;background:#edf4ff;border-radius:10px;color:#31547f;margin:10px 0;font-size:13px}.empty{padding:24px;text-align:center;color:var(--muted)}@media(max-width:600px){.wrap{margin-top:16px}.panel{padding:10px}.head h1{font-size:22px}}
+
+/* Unified SASTIFY admin workspace UI */
+body{font:14px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f5f7fb}
+.top{padding:13px max(16px,calc((100% - 1180px)/2));box-shadow:0 3px 14px #182b4508}
+.brand{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.5px}
+.brand:before{content:"S";display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#0866ff;color:white;font-size:20px;letter-spacing:0}
+.wrap{width:min(1180px,calc(100% - 32px));margin:26px auto 60px}
+.head{background:linear-gradient(110deg,#0b63e5,#3988ff);color:white;border-radius:16px;padding:23px 24px;margin-bottom:20px}
+.head h1{font-size:26px;letter-spacing:-.6px}.head p{color:#edf4ff;margin-top:7px}
+.head .action{background:#fff;color:#0866ff;border-color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0}
+.tabs button{min-height:64px;border-radius:12px;background:#fff;border:1px solid #e7ebf1;box-shadow:0 5px 18px #1d355708;white-space:normal;line-height:1.3;transition:.18s}
+.tabs button.active,.tabs button:hover{background:#edf4ff;border-color:#bcd4ff;color:#0866ff}
+.panel{border:1px solid #e7ebf1;border-radius:15px;padding:22px;box-shadow:0 8px 28px #1d35570b}
+.panel h2{font-size:19px;letter-spacing:-.3px}
+.panel .hint{color:#738094;line-height:1.6}
+#settings label{display:block;font-size:13px;font-weight:750;color:#485364}
+#settings input{display:block;width:100%;padding:13px 14px;margin-top:7px;border:1px solid #dce2ea;border-radius:10px;background:#fbfcfe;color:#182230;outline:none}
+#settings input:focus{border-color:#86b2ff;box-shadow:0 0 0 3px #0866ff15}
+#settings #savePlanSettings{min-height:46px;padding:12px 18px;border-radius:10px}
+#message{border:1px solid #dbe7ff;background:#edf4ff;color:#31547f;border-radius:11px}
+@media(max-width:700px){.wrap{width:calc(100% - 22px);margin:15px auto 45px}.head{padding:18px}.head h1{font-size:22px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tabs button{min-height:56px;padding:10px 8px}.panel{padding:15px}.top{padding:11px 13px}}
 </style></head><body><header class="top"><a class="brand" href="/admin.html">SASTIFY ADMIN</a><a href="/shop.html">View Shop ↗</a></header><main class="wrap"><div class="head"><div><h1>Shop Management</h1><p>Review seller applications, approve products and manage orders.</p></div><button class="action primary" id="refresh">↻ Refresh</button></div><div id="message" class="msg">Checking Owner access…</div><nav class="tabs"><button class="active" data-tab="sellers">Sellers</button><button data-tab="products">Products</button><button data-tab="orders">Orders & Payments</button><button data-tab="subscriptions">Seller Plans</button><button data-tab="settings">⚙ Settings</button></nav>
 <section class="panel show" id="sellers"><h2>Seller applications</h2><div id="sellerRows" class="empty">Loading…</div></section>
 <section class="panel" id="products"><h2>Product review</h2><div id="productRows" class="empty">Loading…</div></section>
