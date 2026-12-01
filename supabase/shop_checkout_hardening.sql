@@ -117,7 +117,7 @@ begin
       trim(p_shipping_name),trim(p_shipping_phone),trim(p_shipping_address)
     ) returning id,order_number into v_order_id,v_order_number;
 
-    for v_item in select value from jsonb_array_elements(v_group->'items')
+    for v_item in select value from jsonb_array_elements(v_group.data->'items')
     loop
       insert into public.shop_order_items(
         order_id,product_id,product_title,unit_price_bdt,quantity,line_total_bdt
