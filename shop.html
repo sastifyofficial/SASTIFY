@@ -204,7 +204,8 @@ async function loadSellerState(){
    sub=sr.data?.[0]||null;
   }catch(e){$('subscriptionStatus').textContent=e.message}
   if(sub?.status==='active'){
-   if(localStorage.getItem(sellerWelcomeSeenKey())==='1'){
+   if(seller.shop_slug||localStorage.getItem(sellerWelcomeSeenKey())==='1'){
+    localStorage.setItem(sellerWelcomeSeenKey(),'1');
     location.replace('/seller-dashboard.html');return;
    }
    $('sellerStatus').className='status-card approved';
