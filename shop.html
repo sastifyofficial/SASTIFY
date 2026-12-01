@@ -108,7 +108,7 @@ async function loadCategories(){try{const r=await api('/rest/v1/shop_categories?
 async function loadProducts(){try{const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=60');products=r.data||[]}catch(e){products=[];console.warn(e)}
  renderProducts(products.slice(0,8),$('productGrid'));if(!products.length)$('productGrid').innerHTML='<div class="empty">No approved products yet. Be the first seller to join SASTIFY Shop.</div>';
 }
-async function loadSellers(){try{const r=await api('/rest/v1/shop_sellers?select=user_id,shop_name,description,status&status=eq.approved&order=created_at.desc&limit=12');sellers=r.data||[]}catch(e){sellers=[]}
+async function loadSellers(){try{const r=await api('/rest/v1/shop_public_sellers?select=user_id,shop_name,description,status&order=shop_name.asc&limit=50');sellers=r.data||[]}catch(e){sellers=[]}
  $('shopGrid').innerHTML=sellers.length?sellers.map(s=>'<article class="shop"><div class="shop-avatar">'+esc((s.shop_name||'S').slice(0,1).toUpperCase())+'</div><div><b>'+esc(s.shop_name)+'</b><span>Verified seller on SASTIFY</span></div></article>').join(''):'<div class="empty">Seller shops will appear here after approval.</div>';
 }
 async function loadPlans(){try{const r=await api('/rest/v1/shop_plans?select=id,name,fee_bdt,duration_days,product_limit&is_active=eq.true&order=fee_bdt.asc');plans=r.data||[]}catch(e){plans=[]}
