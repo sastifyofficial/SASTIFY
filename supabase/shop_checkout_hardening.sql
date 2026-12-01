@@ -102,9 +102,9 @@ begin
     join public.shop_products p on p.id=(i.value->>'product_id')::uuid
     group by p.seller_id
   loop
-    v_seller := (v_group->>'seller_id')::uuid;
+    v_seller := (v_group.data->>'seller_id')::uuid;
     v_total := 0;
-    for v_item in select value from jsonb_array_elements(v_group->'items')
+    for v_item in select value from jsonb_array_elements(v_group.data->'items')
     loop
       v_total := v_total + (v_item->>'price')::numeric * (v_item->>'quantity')::int;
     end loop;
@@ -147,6 +147,39 @@ revoke insert on public.shop_order_items from authenticated;
 
 -- Allow Owner-only category management through the existing RLS owner policy.
 grant insert,update,delete on public.shop_categories to authenticated;
+
+
+-- Enforce an active paid seller plan before a seller can submit products.
+create or replace function public.shop_enforce_product_plan()
+returns trigger language plpgsql set search_path = '' as $
+declare
+  v_limit int;
+  v_count int;
+begin
+  if public.is_sastify_owner() then return new; end if;
+  select p.product_limit into v_limit
+  from public.shop_subscriptions sub
+  join public.shop_plans p on p.id=sub.plan_id and p.is_active
+  where sub.seller_id=new.seller_id
+    and sub.status='active'
+    and sub.ends_at > now()
+  order by sub.ends_at desc
+  limit 1;
+  if v_limit is null then
+    raise exception 'An active paid seller plan is required before adding products';
+  end if;
+  select count(*) into v_count from public.shop_products
+  where seller_id=new.seller_id and status <> 'archived';
+  if v_count >= v_limit then
+    raise exception 'Your seller plan product limit has been reached';
+  end if;
+  return new;
+end;
+$;
+drop trigger if exists shop_product_plan_limit on public.shop_products;
+create trigger shop_product_plan_limit
+before insert on public.shop_products
+for each row execute function public.shop_enforce_product_plan();
 
 notify pgrst,'reload schema';
 select
