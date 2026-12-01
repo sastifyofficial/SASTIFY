@@ -1,0 +1,73 @@
+-- SASTIFY Seller Workspace v2 (additive migration; preserves existing data)
+alter table public.shop_sellers
+ add column if not exists shop_username text,
+ add column if not exists shop_slug text,
+ add column if not exists shop_logo_url text,
+ add column if not exists shop_cover_url text,
+ add column if not exists shop_created_at timestamptz;
+
+create unique index if not exists shop_sellers_username_unique
+ on public.shop_sellers(lower(shop_username)) where shop_username is not null;
+create unique index if not exists shop_sellers_slug_unique
+ on public.shop_sellers(lower(shop_slug)) where shop_slug is not null;
+
+alter table public.shop_products
+ add column if not exists brand text,
+ add column if not exists sku text,
+ add column if not exists compare_at_price numeric(12,2),
+ add column if not exists color_options text[] not null default '{}',
+ add column if not exists size_options text[] not null default '{}',
+ add column if not exists image_urls jsonb not null default '[]'::jsonb,
+ add column if not exists attributes jsonb not null default '{}'::jsonb;
+
+create table if not exists public.shop_messages(
+ id uuid primary key default gen_random_uuid(),
+ product_id uuid references public.shop_products(id) on delete set null,
+ sender_id uuid not null references auth.users(id) on delete cascade,
+ recipient_id uuid not null references auth.users(id) on delete cascade,
+ message text not null check(length(trim(message)) between 1 and 4000),
+ created_at timestamptz not null default now(),
+ read_at timestamptz,
+ constraint shop_messages_distinct_users check(sender_id<>recipient_id)
+);
+create index if not exists shop_messages_conversation_idx
+ on public.shop_messages(least(sender_id,recipient_id),greatest(sender_id,recipient_id),created_at desc);
+alter table public.shop_messages enable row level security;
+grant select,insert,update on public.shop_messages to authenticated;
+drop policy if exists shop_messages_participant_read on public.shop_messages;
+create policy shop_messages_participant_read on public.shop_messages for select to authenticated
+ using(sender_id=auth.uid() or recipient_id=auth.uid());
+drop policy if exists shop_messages_sender_insert on public.shop_messages;
+create policy shop_messages_sender_insert on public.shop_messages for insert to authenticated
+ with check(sender_id=auth.uid() and recipient_id<>auth.uid() and length(trim(message)) between 1 and 4000);
+drop policy if exists shop_messages_recipient_update on public.shop_messages;
+create policy shop_messages_recipient_update on public.shop_messages for update to authenticated
+ using(recipient_id=auth.uid()) with check(recipient_id=auth.uid());
+
+create or replace function public.shop_require_active_plan()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+ if new.shop_slug is distinct from old.shop_slug and new.shop_slug is not null then
+  if not exists(select 1 from public.shop_subscriptions sub where sub.seller_id=new.user_id
+    and sub.status='active' and (sub.ends_at is null or sub.ends_at>now())) then
+   raise exception 'An approved active Lifetime seller plan is required to create your shop';
+  end if;
+  new.shop_created_at=coalesce(new.shop_created_at,now());
+ end if;
+ return new;
+end; $$;
+drop trigger if exists shop_require_active_plan_trigger on public.shop_sellers;
+create trigger shop_require_active_plan_trigger before update on public.shop_sellers
+for each row execute function public.shop_require_active_plan();
+
+-- Seller can read/update own shop profile; public shop identity remains available via the safe directory view.
+create or replace view public.shop_public_sellers
+with (security_barrier=true) as
+select user_id,shop_name,description,status,shop_username,shop_slug,shop_logo_url,shop_cover_url
+from public.shop_sellers where status='approved' and shop_slug is not null;
+revoke all on public.shop_public_sellers from public;
+grant select on public.shop_public_sellers to anon,authenticated;
+
+notify pgrst,'reload schema';
+select to_regclass('public.shop_messages') as messages_table,
+       to_regclass('public.shop_products') as products_table;
