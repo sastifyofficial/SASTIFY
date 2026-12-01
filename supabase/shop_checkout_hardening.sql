@@ -151,7 +151,7 @@ grant insert,update,delete on public.shop_categories to authenticated;
 
 -- Enforce an active paid seller plan before a seller can submit products.
 create or replace function public.shop_enforce_product_plan()
-returns trigger language plpgsql set search_path = '' as $
+returns trigger language plpgsql set search_path = '' as $$
 declare
   v_limit int;
   v_count int;
@@ -175,7 +175,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 drop trigger if exists shop_product_plan_limit on public.shop_products;
 create trigger shop_product_plan_limit
 before insert on public.shop_products
@@ -187,7 +187,7 @@ create or replace function public.shop_admin_review_subscription(
   p_subscription_id uuid,
   p_new_status text
 ) returns jsonb
-language plpgsql security definer set search_path = '' as $
+language plpgsql security definer set search_path = '' as $$
 declare
   v_sub public.shop_subscriptions%rowtype;
   v_days int;
@@ -211,7 +211,7 @@ begin
   end if;
   return jsonb_build_object('success',true,'subscription_id',p_subscription_id,'status',v_status);
 end;
-$;
+$$;
 revoke all on function public.shop_admin_review_subscription(uuid,text) from public,anon;
 grant execute on function public.shop_admin_review_subscription(uuid,text) to authenticated;
 
