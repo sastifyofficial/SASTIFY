@@ -16,8 +16,7 @@
 .search input{border:0;outline:0;background:transparent;min-width:0;flex:1;padding:7px 2px;color:var(--ink)}
 .search button,.primary{border:0;border-radius:999px;background:var(--blue);color:white;font-weight:750;padding:9px 17px}
 .menu{border:0;background:#fff;font-size:29px;line-height:1;color:#343a43;padding:4px 8px}
-.subnav{max-width:1180px;margin:auto;padding:0 18px 11px;display:flex;gap:10px;align-items:center;overflow:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}
-.subnav button{flex:none;border:0;background:#f0f4fa;border-radius:12px;padding:9px 15px;color:#394252;font-weight:700}.subnav button.active{background:#e7f0ff;color:var(--blue)}
+.subnav{display:none}.account-menu{display:none;position:absolute;right:max(14px,calc((100% - 1180px)/2));top:calc(100% + 8px);width:min(310px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px #14233b24;padding:10px;z-index:80}.account-menu.open{display:block}.account-head{display:flex;align-items:center;gap:11px;padding:10px;border-bottom:1px solid var(--line);margin-bottom:7px}.account-head img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#eaf0f8}.account-head b{display:block;font-size:14px}.account-head span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.menu-link{display:flex;width:100%;align-items:center;gap:11px;padding:12px 11px;border:0;background:#fff;text-align:left;border-radius:10px;font-weight:700;color:#273244}.menu-link:hover{background:#f2f6fc}.menu-link .mi{width:23px;text-align:center;font-size:18px;color:var(--blue)}.menu-link.switch{background:#edf4ff;color:var(--blue);margin:5px 0}.menu-link.logout{color:#b42318}
 .wrap{width:min(1180px,calc(100% - 32px));margin:22px auto 110px}
 .hero{background:linear-gradient(115deg,#eaf4ff,#f5f0ff);border:1px solid #e3edff;border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
 .eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:850;color:var(--blue)}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1.3px;margin:7px 0}.hero p{color:#5e6876;line-height:1.6;margin:0;max-width:560px}.hero .primary{margin-top:16px}.hero-art{font-size:76px;filter:drop-shadow(0 9px 10px #174f9920)}
@@ -32,7 +31,7 @@
 .bottom-inner{width:min(720px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.tab{border:0;background:#fff;color:#313944;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:5px 2px;font-size:21px;border-radius:12px}.tab span{font-size:10px;font-weight:700}.tab.active{color:var(--blue)}
 #toast{position:fixed;z-index:100;left:50%;bottom:90px;transform:translateX(-50%);background:#172235;color:white;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:0 8px 25px #0003;display:none;max-width:calc(100% - 30px)}
 @media(max-width:800px){.featured{grid-template-columns:repeat(3,minmax(0,1fr))}.shops{grid-template-columns:repeat(2,minmax(0,1fr))}.top-main{gap:10px}}
-@media(max-width:560px){.top-main{min-height:64px;padding:8px 12px;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.brand{font-size:23px}.search{padding:3px 4px 3px 10px}.search input{font-size:13px;width:80px}.search button{padding:8px 11px;font-size:12px}.menu{font-size:25px;padding:3px}.subnav{padding:0 12px 9px}.wrap{width:calc(100% - 22px);margin:14px auto 100px}.hero{padding:18px;border-radius:18px}.hero-art{font-size:50px}.hero p{font-size:13px}.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-info{padding:10px}.product-info h3{font-size:13px}.price{font-size:16px}.product-actions button{font-size:11px;padding:8px 3px}.shops{grid-template-columns:1fr}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head h2{font-size:18px}.bottom-inner{max-width:500px}}
+@media(max-width:560px){.account-menu{right:10px;top:calc(100% + 6px)}.top-main{min-height:64px;padding:8px 12px;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.brand{font-size:23px}.search{padding:3px 4px 3px 10px}.search input{font-size:13px;width:80px}.search button{padding:8px 11px;font-size:12px}.menu{font-size:25px;padding:3px}.subnav{padding:0 12px 9px}.wrap{width:calc(100% - 22px);margin:14px auto 100px}.hero{padding:18px;border-radius:18px}.hero-art{font-size:50px}.hero p{font-size:13px}.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-info{padding:10px}.product-info h3{font-size:13px}.price{font-size:16px}.product-actions button{font-size:11px;padding:8px 3px}.shops{grid-template-columns:1fr}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head h2{font-size:18px}.bottom-inner{max-width:500px}}
 </style>
 </head>
 <body>
@@ -42,10 +41,14 @@
   <form class="search" id="searchForm"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products or shops..." aria-label="Search products or shops"><button type="submit">Search</button></form>
   <button class="menu" id="menuButton" aria-label="Open menu">☰</button>
  </div>
- <nav class="subnav" aria-label="Shop shortcuts">
-  <button class="active" data-view="home">▦ Shop Home</button><button data-view="categories">▤ Categories</button><button data-view="sell">＋ Become a Seller</button><button data-view="orders">▣ My Orders</button>
- </nav>
+
 </header>
+<div class="account-menu" id="accountMenu" role="menu" aria-label="Account menu">
+ <div class="account-head"><img id="menuAvatar" alt="Profile photo"><div><b id="menuName">SASTIFY Member</b><span id="menuUsername">Your account</span></div></div>
+ <a class="menu-link" href="/profile.html"><span class="mi">◉</span>Profile</a>
+ <a class="menu-link switch" href="/social.html"><span class="mi">↔</span>Switch to Social Profile</a>
+ <button class="menu-link logout" id="menuLogout" type="button"><span class="mi">⇥</span>Log out</button>
+</div>
 <main class="wrap">
  <section id="homeView">
   <div class="hero"><div><div class="eyebrow">SASTIFY MARKETPLACE</div><h1>Discover something you’ll love.</h1><p>Explore products from independent sellers. Choose Cash on Delivery or pay the seller directly with bKash, Nagad or Rocket.</p><button class="primary" id="browseButton">Explore products</button></div><div class="hero-art" aria-hidden="true">🛍️</div></div>
@@ -99,7 +102,7 @@ async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:a
 async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);
- updateCartBadge();if(session)loadSellerState();
+ updateCartBadge();fillAccountMenu();if(session)loadSellerState();
 }
 async function loadCategories(){try{const r=await api('/rest/v1/shop_categories?select=id,name,slug&is_active=eq.true&order=sort_order.asc');categories=r.data||[]}catch(e){categories=[]}
  $('categories').innerHTML='<button class="cat active" data-cat="all">All</button>'+categories.map(c=>'<button class="cat" data-cat="'+esc(c.id)+'">'+esc(c.name)+'</button>').join('');
@@ -120,7 +123,11 @@ function updateCartBadge(){document.querySelector('[data-view="cart"] span').tex
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.quantity=Math.min(found.quantity+1,Math.min(50,p.stock_quantity));else cart.push({id,quantity:1});updateCartBadge();toast('Added to cart')}
 function showView(view){['homeView','sellPanel','ordersPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='home'||view==='categories'){$('homeView').style.display='block';if(view==='categories')$('categorySection').scrollIntoView({behavior:'smooth'})}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='orders'){$('ordersPanel').style.display='block';loadOrders()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':'/shop.html#'+view)}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-$('menuButton').addEventListener('click',()=>showView('sell'));
+$('menuButton').addEventListener('click',()=>{const menu=$('accountMenu');menu.classList.toggle('open');$('menuButton').setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')});
+document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton'))$('accountMenu').classList.remove('open')});
+function fillAccountMenu(){const u=session?.user||{},m=u.user_metadata||{};$('menuName').textContent=m.full_name||m.name||'SASTIFY Member';$('menuUsername').textContent=m.username?'@'+m.username:(u.email||'Your account');$('menuAvatar').src=m.avatar_url||m.profile_photo_url||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="100%" height="100%" fill="#eaf0f8"/><text x="50%" y="60%" text-anchor="middle" font-size="34" fill="#0866ff">S</text></svg>')}
+$('menuLogout').addEventListener('click',async()=>{try{if(session?.access_token)await fetch(API+'/auth/v1/logout',{method:'POST',headers:authHeaders()})}catch(e){}if(window.SASTIFY_AUTH)window.SASTIFY_AUTH.clear();session=null;location.href='/login.html'});
+
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
 $('allProducts').addEventListener('click',()=>{renderProducts(products,$('productGrid'));$('productGrid').scrollIntoView({behavior:'smooth'})});
 $('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));const list=activeCategory==='all'?products:products.filter(p=>String(p.category_id)===activeCategory);renderProducts(list,$('productGrid'))});
