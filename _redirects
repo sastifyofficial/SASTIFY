@@ -1,2 +1,2 @@
-/shop /shop.html 200
-/shop-admin /shop-admin.html 200
+# Cloudflare Pages clean URLs automatically map /shop to shop.html and /shop-admin to shop-admin.html.
+# Do not add explicit .html rewrites here; they can conflict with clean-URL canonicalization.
