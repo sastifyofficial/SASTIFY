@@ -40,7 +40,7 @@ create policy shop_messages_participant_read on public.shop_messages for select 
 drop policy if exists shop_messages_sender_insert on public.shop_messages;
 create policy shop_messages_sender_insert on public.shop_messages for insert to authenticated
  with check(sender_id=auth.uid() and recipient_id<>auth.uid() and length(trim(message)) between 1 and 4000
- and product_id is not null and exists(select 1 from public.shop_products p where p.id=product_id
+ and product_id is not null and exists(select 1 from public.shop_products p where p.id=shop_messages.product_id
    and p.status='approved' and (p.seller_id=recipient_id or p.seller_id=sender_id)));
 drop policy if exists shop_messages_recipient_update on public.shop_messages;
 create policy shop_messages_recipient_update on public.shop_messages for update to authenticated
