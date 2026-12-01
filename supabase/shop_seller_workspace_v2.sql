@@ -68,6 +68,37 @@ from public.shop_sellers where status='approved' and shop_slug is not null;
 revoke all on public.shop_public_sellers from public;
 grant select on public.shop_public_sellers to anon,authenticated;
 
+
+-- Secure one-step publish: seller can publish only their own product with an active Lifetime plan.
+create or replace function public.shop_seller_publish_product(p_product jsonb)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare v_user uuid:=auth.uid(); v_product_id uuid;
+begin
+ if v_user is null then raise exception 'Login required' using errcode='42501'; end if;
+ if not exists(select 1 from public.shop_sellers s where s.user_id=v_user and s.status='approved' and s.shop_slug is not null) then
+  raise exception 'Create and activate your SASTIFY shop before publishing products';
+ end if;
+ if not exists(select 1 from public.shop_subscriptions sub where sub.seller_id=v_user and sub.status='active' and (sub.ends_at is null or sub.ends_at>now())) then
+  raise exception 'An active Lifetime Seller plan is required';
+ end if;
+ insert into public.shop_products(
+  seller_id,category_id,title,description,brand,sku,price_bdt,compare_at_price,
+  stock_quantity,color_options,size_options,attributes,image_url,image_urls,status
+ ) values(
+  v_user,nullif(p_product->>'category_id','')::bigint,
+  trim(p_product->>'title'),p_product->>'description',p_product->>'brand',p_product->>'sku',
+  (p_product->>'price_bdt')::numeric,nullif(p_product->>'compare_at_price','')::numeric,
+  (p_product->>'stock_quantity')::int,
+  coalesce(array(select jsonb_array_elements_text(coalesce(p_product->'color_options','[]'::jsonb))),'{}'),
+  coalesce(array(select jsonb_array_elements_text(coalesce(p_product->'size_options','[]'::jsonb))),'{}'),
+  coalesce(p_product->'attributes','{}'::jsonb),p_product->>'image_url',
+  coalesce(p_product->'image_urls','[]'::jsonb),'approved'
+ ) returning id into v_product_id;
+ return jsonb_build_object('success',true,'product_id',v_product_id,'status','approved');
+end; $$;
+revoke all on function public.shop_seller_publish_product(jsonb) from public,anon;
+grant execute on function public.shop_seller_publish_product(jsonb) to authenticated;
+
 notify pgrst,'reload schema';
 select to_regclass('public.shop_messages') as messages_table,
        to_regclass('public.shop_products') as products_table;
