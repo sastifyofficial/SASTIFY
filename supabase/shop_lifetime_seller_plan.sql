@@ -1,8 +1,15 @@
--- SASTIFY Lifetime seller plan + private payment proof
+-- SASTIFY Lifetime seller plan + private payment proof + owner settings permissions
 -- Run once in Supabase SQL Editor. Existing shop applications/products are preserved.
 alter table public.shop_plans drop constraint if exists shop_plans_duration_days_check;
 alter table public.shop_plans add constraint shop_plans_duration_days_check check(duration_days>=0);
 alter table public.shop_subscriptions add column if not exists payment_screenshot_path text;
+
+-- PostgREST table privileges: RLS still restricts plan updates to the owner policy.
+grant select on public.shop_plans to anon, authenticated;
+grant update on public.shop_plans to authenticated;
+drop policy if exists shop_plans_owner_manage on public.shop_plans;
+create policy shop_plans_owner_manage on public.shop_plans for all to authenticated
+using (public.is_sastify_owner()) with check (public.is_sastify_owner());
 
 update public.shop_plans set is_active=false where name <> 'Lifetime';
 insert into public.shop_plans(name,fee_bdt,duration_days,product_limit,is_active)
