@@ -1,0 +1,155 @@
+-- SASTIFY Shop transactional checkout and approval protection
+-- Run after shop_foundation.sql and shop_manual_payments.sql.
+-- This migration is additive; it does not modify or remove profiles/auth tables.
+
+-- Sellers must not approve their own shop applications.
+create or replace function public.shop_guard_seller_status()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if new.status is distinct from old.status and not public.is_sastify_owner() then
+    raise exception 'Only SASTIFY Admin can change seller approval status' using errcode='42501';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists shop_seller_status_guard on public.shop_sellers;
+create trigger shop_seller_status_guard
+before update on public.shop_sellers
+for each row execute function public.shop_guard_seller_status();
+
+-- Sellers must not approve their own products.
+create or replace function public.shop_guard_product_status()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if new.status is distinct from old.status and not public.is_sastify_owner() then
+    raise exception 'Only SASTIFY Admin can change product approval status' using errcode='42501';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists shop_product_status_guard on public.shop_products;
+create trigger shop_product_status_guard
+before update on public.shop_products
+for each row execute function public.shop_guard_product_status();
+
+-- The server calculates prices, groups items by seller, locks stock rows,
+-- creates orders and snapshots order items in one transaction.
+create or replace function public.shop_place_order(
+  p_items jsonb,
+  p_shipping_name text,
+  p_shipping_phone text,
+  p_shipping_address text,
+  p_payment_method text
+) returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_buyer uuid := auth.uid();
+  v_method text := lower(trim(coalesce(p_payment_method,'')));
+  v_item jsonb;
+  v_product public.shop_products%rowtype;
+  v_seller uuid;
+  v_order_id uuid;
+  v_order_number bigint;
+  v_qty int;
+  v_total numeric(12,2);
+  v_group jsonb;
+  v_result jsonb := '[]'::jsonb;
+  v_seen uuid[] := array[]::uuid[];
+begin
+  if v_buyer is null then raise exception 'Login required' using errcode='42501'; end if;
+  if length(trim(coalesce(p_shipping_name,''))) < 2 then raise exception 'Enter your full name'; end if;
+  if length(trim(coalesce(p_shipping_phone,''))) < 8 then raise exception 'Enter a valid phone number'; end if;
+  if length(trim(coalesce(p_shipping_address,''))) < 8 then raise exception 'Enter your delivery address'; end if;
+  if v_method not in ('cod','bkash','nagad','rocket') then raise exception 'Invalid payment method'; end if;
+  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items)=0 then raise exception 'Your cart is empty'; end if;
+
+  -- Lock and validate every distinct product before creating any order.
+  for v_item in select value from jsonb_array_elements(p_items)
+  loop
+    if not (v_item ? 'product_id') or not (v_item ? 'quantity') then
+      raise exception 'Invalid cart item';
+    end if;
+    if (v_item->>'product_id') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+      raise exception 'Invalid product';
+    end if;
+    v_qty := (v_item->>'quantity')::int;
+    if v_qty < 1 or v_qty > 50 then raise exception 'Quantity must be between 1 and 50'; end if;
+    if (v_item->>'product_id')::uuid = any(v_seen) then
+      raise exception 'Duplicate product in cart';
+    end if;
+    v_seen := array_append(v_seen,(v_item->>'product_id')::uuid);
+    select * into v_product from public.shop_products
+      where id=(v_item->>'product_id')::uuid and status='approved'
+      for update;
+    if not found then raise exception 'A product is no longer available'; end if;
+    if v_product.stock_quantity < v_qty then
+      raise exception 'Not enough stock for product: %',v_product.title;
+    end if;
+    if not exists(select 1 from public.shop_sellers s where s.user_id=v_product.seller_id and s.status='approved') then
+      raise exception 'A seller is not currently approved';
+    end if;
+  end loop;
+
+  -- One order per seller, with the amount computed only from database prices.
+  for v_group in
+    select jsonb_build_object('seller_id',p.seller_id,'items',jsonb_agg(jsonb_build_object(
+      'product_id',p.id,'title',p.title,'price',p.price_bdt,'quantity',(i.value->>'quantity')::int
+    ))) as data
+    from jsonb_array_elements(p_items) i(value)
+    join public.shop_products p on p.id=(i.value->>'product_id')::uuid
+    group by p.seller_id
+  loop
+    v_seller := (v_group->>'seller_id')::uuid;
+    v_total := 0;
+    for v_item in select value from jsonb_array_elements(v_group->'items')
+    loop
+      v_total := v_total + (v_item->>'price')::numeric * (v_item->>'quantity')::int;
+    end loop;
+
+    insert into public.shop_orders(
+      buyer_id,seller_id,payment_method,payment_status,order_status,total_bdt,
+      shipping_name,shipping_phone,shipping_address
+    ) values(
+      v_buyer,v_seller,v_method,'pending','pending',v_total,
+      trim(p_shipping_name),trim(p_shipping_phone),trim(p_shipping_address)
+    ) returning id,order_number into v_order_id,v_order_number;
+
+    for v_item in select value from jsonb_array_elements(v_group->'items')
+    loop
+      insert into public.shop_order_items(
+        order_id,product_id,product_title,unit_price_bdt,quantity,line_total_bdt
+      ) values(
+        v_order_id,(v_item->>'product_id')::uuid,v_item->>'title',
+        (v_item->>'price')::numeric,(v_item->>'quantity')::int,
+        (v_item->>'price')::numeric*(v_item->>'quantity')::int
+      );
+      update public.shop_products
+        set stock_quantity=stock_quantity-(v_item->>'quantity')::int,updated_at=now()
+        where id=(v_item->>'product_id')::uuid;
+    end loop;
+    v_result := v_result || jsonb_build_array(jsonb_build_object(
+      'order_id',v_order_id,'order_number',v_order_number,'seller_id',v_seller,
+      'total_bdt',v_total,'payment_method',v_method,'order_status','pending'
+    ));
+  end loop;
+  return jsonb_build_object('success',true,'orders',v_result);
+end;
+$$;
+revoke all on function public.shop_place_order(jsonb,text,text,text,text) from public,anon;
+grant execute on function public.shop_place_order(jsonb,text,text,text,text) to authenticated;
+
+-- Direct table inserts would bypass server-side price/stock validation.
+revoke insert on public.shop_orders from authenticated;
+revoke insert on public.shop_order_items from authenticated;
+
+-- Allow Owner-only category management through the existing RLS owner policy.
+grant insert,update,delete on public.shop_categories to authenticated;
+
+notify pgrst,'reload schema';
+select
+ to_regprocedure('public.shop_place_order(jsonb,text,text,text,text)') as secure_checkout_rpc,
+ (select count(*) from pg_trigger where tgname='shop_seller_status_guard' and not tgisinternal) as seller_status_guard,
+ (select count(*) from pg_trigger where tgname='shop_product_status_guard' and not tgisinternal) as product_status_guard;
