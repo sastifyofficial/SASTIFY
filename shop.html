@@ -151,6 +151,9 @@ async function submitSellerPlan(){
  }catch(e){toast(e.message)}
  finally{button.disabled=false;button.textContent='Submit Plan for Review'}
 }
+function sellerWelcomeSeenKey(){
+ return 'sastify_seller_welcome_seen_'+(session?.user?.id||'guest');
+}
 function showSellerDecision(status){
  const modal=$('sellerDecisionModal'),title=$('sellerDecisionTitle'),copy=$('sellerDecisionText'),badge=$('sellerDecisionStatus'),btn=$('sellerDecisionContinue'),ico=$('sellerDecisionIcon');
  if(status==='pending'){
@@ -160,11 +163,17 @@ function showSellerDecision(status){
   badge.textContent='● UNDER REVIEW · PENDING';badge.className='decision-status';ico.textContent='!';
   btn.hidden=true;btn.onclick=null;
  }else if(status==='active'){
+  if(localStorage.getItem(sellerWelcomeSeenKey())==='1'){
+   modal.hidden=true;btn.hidden=true;btn.onclick=null;return;
+  }
   modal.hidden=false;
   title.textContent='Welcome to SASTIFY Seller Membership!';
-  copy.textContent='Your payment has been verified and your Lifetime Seller Membership is now active. Continue to create your own shop and start selling.';
+  copy.textContent='Your payment has been verified and your Lifetime Seller Membership is now active. Continue to set up your own shop.';
   badge.textContent='✓ APPROVED & ACTIVATED';badge.className='decision-status approved';ico.textContent='✓';
-  btn.textContent='Continue';btn.hidden=false;btn.onclick=()=>{location.href='/seller-dashboard.html'};
+  btn.textContent='Continue';btn.hidden=false;btn.onclick=()=>{
+   localStorage.setItem(sellerWelcomeSeenKey(),'1');
+   location.href='/seller-dashboard.html';
+  };
  }else{
   modal.hidden=true;btn.hidden=true;btn.onclick=null;
  }
@@ -195,6 +204,9 @@ async function loadSellerState(){
    sub=sr.data?.[0]||null;
   }catch(e){$('subscriptionStatus').textContent=e.message}
   if(sub?.status==='active'){
+   if(localStorage.getItem(sellerWelcomeSeenKey())==='1'){
+    location.replace('/seller-dashboard.html');return;
+   }
    $('sellerStatus').className='status-card approved';
    $('sellerStatus').innerHTML='<span class="status-dot"></span><div><b>Seller application: APPROVED · Lifetime Plan: ACTIVE</b><div class="hint">Your Seller Membership is active. Continue to set up and manage your shop.</div></div>';
    $('subscriptionBox').hidden=true;$('productCreate').hidden=true;
