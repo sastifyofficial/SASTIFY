@@ -188,6 +188,16 @@ body{background:#f2f5fa}
 .cart-select{display:flex;align-items:center;justify-content:center;flex:none}
 .cart-selection-note{font-size:12px;color:#60718a;margin:-8px 0 14px}
 .cart-place-order:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+
+.payment-proof-intro{margin:12px 0;padding:13px 14px;border:1px solid #dce8f8;border-radius:15px;background:#f3f7ff;color:#40536d}
+.payment-proof-heading{font-size:13px;font-weight:800;color:#1e3555}.payment-proof-intro p{font-size:12px;line-height:1.5;margin:5px 0 0}
+.payment-proof-card{display:grid;gap:12px;margin:14px 0;padding:15px;border:1px solid #dce5f2;border-radius:18px;background:#f9fbff}
+.payment-proof-title{font-size:14px;font-weight:800;color:#1d2d45}
+.payment-destination{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:13px;background:#eaf2ff;color:#3d5475;font-size:12px}
+.payment-destination strong{font-size:17px;color:#075fe8;overflow-wrap:anywhere}
+.payment-proof-card .field input[type=file]{padding:10px;background:#fff}
+.payment-proof-card small,.proof-status{font-size:11px;color:#64748b}
+.payment-proof-card .primary{width:100%}
 </style></head>
 <body>
 <header class="top">
@@ -539,18 +549,73 @@ function renderCart(){
  $('cartList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.remove);updateCartBadge();renderCart()});
  $('payMethod').onchange=showPaymentInfo;$('placeOrder').onclick=placeOrder;showPaymentInfo()
 }
-function showPaymentInfo(){const method=$('payMethod').value;if(method==='cod'){$('paymentInfo').textContent='Pay cash to the seller when your order is delivered.';return}const grouped=cart.map(x=>products.find(p=>p.id===x.id)).filter(Boolean).map(p=>sellers.find(s=>s.user_id===p.seller_id));const keys={bkash:'bkash_number',nagad:'nagad_number',rocket:'rocket_number'};$('paymentInfo').textContent='After placing the order, contact the seller for their '+method+' payment number. Payment is made directly to the seller.'}
+function showPaymentInfo(){
+ const method=$('payMethod').value;
+ const old=$('paymentProofFields');
+ if(method==='cod'){
+  if(old)old.remove();
+  $('paymentInfo').style.display='block';
+  $('paymentInfo').textContent='Pay cash to the seller when your order is delivered. No payment screenshot or transaction details are needed.';
+  return;
+ }
+ $('paymentInfo').style.display='block';
+ $('paymentInfo').textContent='After you place the order, seller-wise payment instructions will appear. You will need the sender number, transaction ID and payment screenshot for each seller.';
+ if(!old){
+  const fields=document.createElement('div');fields.id='paymentProofFields';fields.className='payment-proof-intro';
+  fields.innerHTML='<div class="payment-proof-heading">Mobile payment proof</div><p>Payment proof fields will appear after placing your order. If your selected products are from different sellers, submit separate payment proof for each seller.</p>';
+  $('paymentInfo').after(fields);
+ }
+}
+let pendingPaymentOrders=[],pendingOrderedIds=[];
 async function placeOrder(){
  if(!session?.user?.id){toast('Please log in to place an order');location.href='/login.html?returnTo='+encodeURIComponent('/shop.html#cart');return}
  const name=$('shipName').value.trim(),phone=$('shipPhone').value.trim(),address=$('shipAddress').value.trim(),method=$('payMethod').value;
  if(name.length<2||phone.length<8||address.length<8){toast('Complete delivery details first');return}
- const selectedCart=cart.filter(x=>x.selected!==false&&products.some(p=>p.id===x.id));if(!selectedCart.length){toast('Select at least one product to order');return}const orderedIds=new Set(selectedCart.map(x=>x.id));const items=selectedCart.map(x=>({product_id:x.id,quantity:x.quantity}));
+ const selectedCart=cart.filter(x=>x.selected!==false&&products.some(p=>p.id===x.id));if(!selectedCart.length){toast('Select at least one product to order');return}
+ pendingOrderedIds=selectedCart.map(x=>x.id);
+ const items=selectedCart.map(x=>({product_id:x.id,quantity:x.quantity}));
  const button=$('placeOrder');button.disabled=true;button.textContent='Placing order…';
  try{
   const r=await api('/rest/v1/rpc/shop_place_order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_items:items,p_shipping_name:name,p_shipping_phone:phone,p_shipping_address:address,p_payment_method:method})});
   if(!r.data?.success||!Array.isArray(r.data.orders)||!r.data.orders.length)throw Error('Order could not be confirmed');
-  cart=cart.filter(x=>!orderedIds.has(x.id));updateCartBadge();toast(r.data.orders.length>1?'Selected products ordered with multiple sellers.':'Selected products ordered successfully.');showView(cart.length?'cart':'orders');
- }catch(e){toast(e.message);button.disabled=false;button.textContent='Place order'}
+  if(method==='cod'){
+   const done=new Set(pendingOrderedIds);cart=cart.filter(x=>!done.has(x.id));pendingOrderedIds=[];updateCartBadge();toast(r.data.orders.length>1?'Orders placed with multiple sellers.':'Order placed successfully.');showView(cart.length?'cart':'orders');return;
+  }
+  pendingPaymentOrders=r.data.orders.map(o=>({...o,submitted:false}));
+  await renderPaymentProofStep();
+ }catch(e){toast(e.message);button.disabled=false;button.innerHTML='<span>Place order</span><span>›</span>'}
+}
+async function renderPaymentProofStep(){
+ const results=await Promise.all(pendingPaymentOrders.map(async o=>{
+  const d=await api('/rest/v1/rpc/shop_get_payment_details',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:o.order_id})});
+  return {...o,details:d.data};
+ }));
+ pendingPaymentOrders=results;
+ $('checkoutArea').innerHTML='<section class="checkout-card"><h3>Submit payment proof</h3><p class="cart-selection-note">Send payment to each seller separately. Upload the screenshot and enter the sender number and transaction ID for every seller order.</p><div id="paymentProofOrderList">'+results.map((o,i)=>{
+  const method=o.payment_method,number=o.details?.[method+'_number']||'Ask seller for payment number',label=method==='bkash'?'bKash':method==='nagad'?'Nagad':'Rocket';
+  return '<article class="payment-proof-card" data-proof-card="'+i+'"><div class="payment-proof-title">Order #'+esc(o.order_number)+' · '+esc(o.details?.seller_name||'Seller')+'</div><div class="payment-destination"><span>Send via '+label+'</span><strong>'+esc(number)+'</strong></div><div class="field"><label for="sender-'+i+'">Your '+label+' sender number</label><input id="sender-'+i+'" inputmode="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label for="trx-'+i+'">Transaction ID</label><input id="trx-'+i+'" placeholder="Enter transaction ID"></div><div class="field"><label for="proof-'+i+'">Payment screenshot</label><input id="proof-'+i+'" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP · Max 5 MB</small></div><button class="primary submit-proof" data-proof-submit="'+i+'">Submit payment proof</button><p class="proof-status" id="proof-status-'+i+'">Payment proof required</p></article>';
+ }).join('')+'</div><p class="cart-selection-note">Your orders will remain pending until the seller verifies the payment.</p></section>';
+ $('checkoutArea').querySelectorAll('[data-proof-submit]').forEach(b=>b.onclick=()=>submitPaymentProof(Number(b.dataset.proofSubmit)));
+ $('cartList').innerHTML='<div class="notice">Your order has been created. Complete payment proof submission below. Your remaining unselected products are still saved in the cart.</div>';
+}
+async function submitPaymentProof(index){
+ const order=pendingPaymentOrders[index],sender=$('sender-'+index).value.trim(),trx=$('trx-'+index).value.trim(),file=$('proof-'+index).files[0],button=$('checkoutArea').querySelector('[data-proof-submit="'+index+'"]');
+ if(!sender||sender.length<8){toast('Enter a valid sender number');return}
+ if(trx.length<4){toast('Enter the transaction ID');return}
+ if(!file){toast('Upload the payment screenshot');return}
+ if(file.size>5*1024*1024){toast('Screenshot must be 5 MB or smaller');return}
+ const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=session.user.id+'/'+order.order_id+'-'+Date.now()+'.'+ext;
+ button.disabled=true;button.textContent='Uploading…';
+ try{
+  const upload=await fetch(API+'/storage/v1/object/shop-order-payments/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type,'x-upsert':'true'},body:file});
+  if(!upload.ok){const err=await upload.json().catch(()=>({}));throw Error(err.message||'Screenshot upload failed')}
+  button.textContent='Submitting…';
+  await api('/rest/v1/rpc/shop_submit_payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:order.order_id,p_sender_number:sender,p_transaction_id:trx,p_screenshot_path:path})});
+  order.submitted=true;button.textContent='Submitted ✓';button.disabled=true;$('proof-status-'+index).textContent='Payment proof submitted · Waiting for seller review';
+  if(pendingPaymentOrders.every(x=>x.submitted)){
+   const done=new Set(pendingOrderedIds);cart=cart.filter(x=>!done.has(x.id));pendingOrderedIds=[];pendingPaymentOrders=[];updateCartBadge();toast('All payment proofs submitted successfully');showView(cart.length?'cart':'orders');
+  }
+ }catch(e){toast(e.message);button.disabled=false;button.textContent='Submit payment proof'}
 }
 async function loadOrders(){if(!session?.user?.id){$('ordersList').textContent='Please log in to view your orders.';return}try{const r=await api('/rest/v1/shop_orders?select=id,order_number,total_bdt,payment_method,payment_status,order_status,created_at,buyer_id,seller_id&or=(buyer_id.eq.'+session.user.id+',seller_id.eq.'+session.user.id+')&order=created_at.desc&limit=50');$('ordersList').innerHTML=r.data?.length?r.data.map(o=>'<article class="shop"><div class="shop-avatar">#</div><div style="flex:1"><b>Order #'+esc(o.order_number)+'</b><span>'+money(o.total_bdt)+' · '+esc(o.payment_method.toUpperCase())+' · '+esc(o.order_status)+'</span><span>Payment: '+esc(o.payment_status)+'</span><button class="secondary" style="margin-top:8px" data-order-payment="'+esc(o.id)+'">Payment / order details</button></div></article>').join(''):'<div class="empty">No orders yet.</div>'}catch(e){$('ordersList').textContent=e.message}}
 $('cartList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){cart=cart.filter(x=>x.id!==b.dataset.remove);updateCartBadge();renderCart()}});
