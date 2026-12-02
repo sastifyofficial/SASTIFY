@@ -91,3 +91,15 @@ NOTIFY pgrst, 'reload schema';
 SELECT id, name, slug, sort_order, image_url, is_active
 FROM public.shop_categories
 ORDER BY sort_order ASC, name ASC;
+
+
+-- Public marketplace categories must be readable without signing in.
+GRANT SELECT ON public.shop_categories TO anon, authenticated;
+DROP POLICY IF EXISTS shop_categories_public_read ON public.shop_categories;
+CREATE POLICY shop_categories_public_read
+ON public.shop_categories
+FOR SELECT
+TO anon, authenticated
+USING (is_active = true);
+
+NOTIFY pgrst, 'reload schema';
