@@ -13,7 +13,7 @@ using (public.is_sastify_owner()) with check (public.is_sastify_owner());
 
 update public.shop_plans set is_active=false where name <> 'Lifetime';
 insert into public.shop_plans(name,fee_bdt,duration_days,product_limit,is_active)
-values('Lifetime',199,0,20,true)
+values('Lifetime',199,0,-1,true)
 on conflict(name) do update set fee_bdt=excluded.fee_bdt,duration_days=0,product_limit=excluded.product_limit,is_active=true;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
@@ -40,7 +40,7 @@ begin
  order by sub.created_at desc limit 1;
  if v_limit is null then raise exception 'An active Lifetime seller plan is required before adding products'; end if;
  select count(*) into v_count from public.shop_products where seller_id=new.seller_id and status<>'archived';
- if v_count>=v_limit then raise exception 'Your Lifetime seller plan product limit has been reached'; end if;
+ if v_limit <> -1 and v_count>=v_limit then raise exception 'Your Lifetime seller plan product limit has been reached'; end if;
  return new;
 end; $$;
 drop trigger if exists shop_product_plan_limit on public.shop_products;
