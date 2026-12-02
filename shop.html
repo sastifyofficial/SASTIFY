@@ -554,22 +554,25 @@ function showPaymentInfo(){
  if(method==='cod'){
   if(old)old.remove();
   $('paymentInfo').style.display='block';
-  $('paymentInfo').textContent='Pay cash to the seller when your order is delivered. No payment screenshot or transaction details are needed.';
+  $('paymentInfo').textContent='Pay cash to the seller when your order is delivered. No sender number or transaction ID is needed.';
   return;
  }
  $('paymentInfo').style.display='block';
- $('paymentInfo').textContent='After you place the order, seller-wise payment instructions will appear. You will need the sender number, transaction ID and payment screenshot for each seller.';
+ $('paymentInfo').textContent='After you place the order, seller-wise payment instructions will appear. Enter the sender number and transaction ID below.';
  if(!old){
-  const fields=document.createElement('div');fields.id='paymentProofFields';fields.className='payment-proof-intro';
-  fields.innerHTML='<div class="payment-proof-heading">Mobile payment proof</div><p>Payment proof fields will appear after placing your order. If your selected products are from different sellers, submit separate payment proof for each seller.</p>';
+  const fields=document.createElement('div');fields.id='paymentProofFields';fields.className='payment-proof-intro formgrid';
+  fields.innerHTML='<div class="field full"><label for="checkoutSenderNumber">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="checkoutSenderNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div><div class="field full"><label for="checkoutTransactionId">Transaction ID</label><input id="checkoutTransactionId" type="text" placeholder="Enter transaction ID"></div>';
   $('paymentInfo').after(fields);
  }
 }
-let pendingPaymentOrders=[],pendingOrderedIds=[];
+let pendingPaymentOrders=[],pendingOrderedIds=[],checkoutSenderNumber='',checkoutTransactionId='';
 async function placeOrder(){
  if(!session?.user?.id){toast('Please log in to place an order');location.href='/login.html?returnTo='+encodeURIComponent('/shop.html#cart');return}
  const name=$('shipName').value.trim(),phone=$('shipPhone').value.trim(),address=$('shipAddress').value.trim(),method=$('payMethod').value;
  if(name.length<2||phone.length<8||address.length<8){toast('Complete delivery details first');return}
+ checkoutSenderNumber=method==='cod'?'':$('checkoutSenderNumber')?.value.trim()||'';
+ checkoutTransactionId=method==='cod'?'':$('checkoutTransactionId')?.value.trim()||'';
+ if(method!=='cod'&&(checkoutSenderNumber.length<8||checkoutTransactionId.length<4)){toast('Enter the sender number and transaction ID');return}
  const selectedCart=cart.filter(x=>x.selected!==false&&products.some(p=>p.id===x.id));if(!selectedCart.length){toast('Select at least one product to order');return}
  pendingOrderedIds=selectedCart.map(x=>x.id);
  const items=selectedCart.map(x=>({product_id:x.id,quantity:x.quantity}));
@@ -592,7 +595,7 @@ async function renderPaymentProofStep(){
  pendingPaymentOrders=results;
  $('checkoutArea').innerHTML='<section class="checkout-card"><h3>Submit payment details</h3><p class="cart-selection-note">Send payment to each seller separately. Enter only the number you sent the money from and the transaction ID. No screenshot is required.</p><div id="paymentProofOrderList">'+results.map((o,i)=>{
   const method=o.payment_method,number=o.details?.[method+'_number']||'Ask seller for payment number',label=method==='bkash'?'bKash':method==='nagad'?'Nagad':'Rocket';
-  return '<article class="payment-proof-card" data-proof-card="'+i+'"><div class="payment-proof-title">Order #'+esc(o.order_number)+' · '+esc(o.details?.seller_name||'Seller')+'</div><div class="payment-destination"><span>Send via '+label+'</span><strong>'+esc(number)+'</strong></div><div class="field"><label for="sender-'+i+'">Number you sent money from</label><input id="sender-'+i+'" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label for="trx-'+i+'">Transaction ID</label><input id="trx-'+i+'" placeholder="Enter transaction ID"></div><button class="primary submit-proof" data-proof-submit="'+i+'">Submit payment details</button><p class="proof-status" id="proof-status-'+i+'">Payment details required</p></article>';
+  return '<article class="payment-proof-card" data-proof-card="'+i+'"><div class="payment-proof-title">Order #'+esc(o.order_number)+' · '+esc(o.details?.seller_name||'Seller')+'</div><div class="payment-destination"><span>Send via '+label+'</span><strong>'+esc(number)+'</strong></div><div class="field"><label for="sender-'+i+'">Number you sent money from</label><input id="sender-'+i+'" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value="'+esc(checkoutSenderNumber)+'"></div><div class="field"><label for="trx-'+i+'">Transaction ID</label><input id="trx-'+i+'" placeholder="Enter transaction ID" value="'+esc(checkoutTransactionId)+'"></div><button class="primary submit-proof" data-proof-submit="'+i+'">Submit payment details</button><p class="proof-status" id="proof-status-'+i+'">Payment details required</p></article>';
  }).join('')+'</div><p class="cart-selection-note">Your orders will remain pending until the seller verifies the payment details.</p></section>';
  $('checkoutArea').querySelectorAll('[data-proof-submit]').forEach(b=>b.onclick=()=>submitPaymentProof(Number(b.dataset.proofSubmit)));
  $('cartList').innerHTML='<div class="notice">Your order has been created. Submit the sender number and transaction ID below. Your remaining unselected products are still saved in the cart.</div>';
