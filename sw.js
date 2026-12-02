@@ -43,3 +43,57 @@ self.addEventListener('fetch', event => {
     );
   }
 });
+
+// Receive Web Push messages sent by the SASTIFY notification backend.
+self.addEventListener('push', event => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (_) {
+    payload = { body: event.data ? event.data.text() : '' };
+  }
+
+  const title = payload.title || 'SASTIFY';
+  const options = {
+    body: payload.body || 'You have a new notification.',
+    icon: payload.icon || '/app-icon.svg',
+    badge: payload.badge || '/app-icon.svg',
+    tag: payload.tag || 'sastify-notification',
+    data: { url: payload.url || '/' },
+    renotify: Boolean(payload.renotify)
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+// Open the relevant SASTIFY page when a notification is tapped.
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const target = new URL(
+    event.notification.data && event.notification.data.url
+      ? event.notification.data.url
+      : '/',
+    self.location.origin
+  );
+
+  if (target.origin !== self.location.origin) return;
+
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({
+      type: 'window',
+      includeUncontrolled: true
+    });
+
+    for (const client of windows) {
+      if ('focus' in client) {
+        if ('navigate' in client && client.url !== target.href) {
+          await client.navigate(target.href);
+        }
+        return client.focus();
+      }
+    }
+
+    if (self.clients.openWindow) return self.clients.openWindow(target.href);
+  })());
+});
+
