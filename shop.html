@@ -165,6 +165,7 @@ body{background:#f2f5fa}
 </header>
 <div class="account-menu" id="accountMenu" role="menu" aria-label="Account menu">
  <div class="account-head"><img id="menuAvatar" alt="Profile photo"><div><b id="menuName">SASTIFY Member</b><span id="menuUsername">Your account</span></div></div>
+ <button class="menu-link" id="menuFavorites" type="button"><span class="mi">♡</span>Favorites</button>
  <a class="menu-link" href="/profile.html"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg>Profile</a>
  <a class="menu-link switch" href="/social.html"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg>Switch to Social Profile</a><a class="menu-link" href="/settings.html"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7 7 0 0 0 0-3l2-1.5-2-3.5-2.3 1a7 7 0 0 0-2.5-1.4L14 3h-4l-.2 2.1A7 7 0 0 0 7.3 6.5l-2.3-1-2 3.5L5 10.5a7 7 0 0 0 0 3L3 15l2 3.5 2.3-1a7 7 0 0 0 2.5 1.4L10 21h4l.2-2.1a7 7 0 0 0 2.5-1.4l2.3 1 2-3.5z"/></svg>Settings</a>
  <button class="menu-link logout" id="menuLogout" type="button"><span class="mi">⇥</span>Log out</button>
@@ -222,7 +223,6 @@ body{background:#f2f5fa}
  <button class="tab" data-view="categories" aria-label="Categories">▦<span>Categories</span></button>
  <button class="tab" data-view="cart" aria-label="Cart">🛒<span>Cart</span></button>
  <button class="tab" data-view="inbox" aria-label="Inbox">✉<span>Inbox</span></button>
- <button class="tab" data-view="favorites" aria-label="Favorites">♡<span>Favorites</span></button>
  <button class="tab" data-view="sell" aria-label="Seller Center">＋<span>Seller</span></button>
 </div></nav>
 <div id="sellerDecisionModal" class="decision-modal" hidden role="status" aria-live="polite" aria-labelledby="sellerDecisionTitle"><div class="decision-card"><div class="decision-icon" id="sellerDecisionIcon">!</div><h2 id="sellerDecisionTitle">আপনার আবেদন জমা হয়েছে</h2><p id="sellerDecisionText">আপনার তথ্য যাচাই করা হচ্ছে।</p><div id="sellerDecisionStatus" class="decision-status">● যাচাই চলছে · PENDING</div><button id="sellerDecisionContinue" class="primary" hidden>এগিয়ে যান</button></div></div>
@@ -352,6 +352,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 $('menuButton').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const menu=$('accountMenu');menu.classList.toggle('open');$('menuButton').setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')});
 document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false')}});
 function fillAccountMenu(){const u=session?.user||{},m=u.user_metadata||{};$('menuName').textContent=m.full_name||m.name||'SASTIFY Member';$('menuUsername').textContent=m.username?'@'+m.username:(u.email||'Your account');$('menuAvatar').src=m.avatar_url||m.profile_photo_url||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="100%" height="100%" fill="#eaf0f8"/><text x="50%" y="60%" text-anchor="middle" font-size="34" fill="#0866ff">S</text></svg>')}
+$('menuFavorites').addEventListener('click',()=>{$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false');showView('favorites')});
 $('menuLogout').addEventListener('click',async()=>{try{if(session?.access_token)await fetch(API+'/auth/v1/logout',{method:'POST',headers:authHeaders()})}catch(e){}if(window.SASTIFY_AUTH)window.SASTIFY_AUTH.clear();session=null;location.href='/login.html'});
 
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
