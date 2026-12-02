@@ -2,6 +2,8 @@
 -- Run once in Supabase SQL Editor. Existing shop applications/products are preserved.
 alter table public.shop_plans drop constraint if exists shop_plans_duration_days_check;
 alter table public.shop_plans add constraint shop_plans_duration_days_check check(duration_days>=0);
+alter table public.shop_plans drop constraint if exists shop_plans_product_limit_check;
+alter table public.shop_plans add constraint shop_plans_product_limit_check check(product_limit = -1 or product_limit > 0);
 alter table public.shop_subscriptions add column if not exists payment_screenshot_path text;
 
 -- PostgREST table privileges: RLS still restricts plan updates to the owner policy.
