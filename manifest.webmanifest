@@ -1,11 +1,21 @@
 {
+  "id": "/",
   "name": "SASTIFY — Social & Shop",
   "short_name": "SASTIFY",
   "description": "Smart Shopping & Social Networking Platform",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#0866ff",
-  "icons": []
+  "categories": ["social", "shopping"],
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
