@@ -71,9 +71,10 @@ $('savePlanSettings').addEventListener('click',async()=>{
  b.disabled=true;b.textContent='Saving…';$('message').textContent='Saving Lifetime Seller Plan settings…';
  try{
   if(!s?.access_token)throw Error('Owner session missing. Sign in again from Main Admin.');
-  const saved=await req('/rest/v1/shop_plans?name=eq.Lifetime&is_active=eq.true',{method:'PATCH',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({fee_bdt:price,product_limit:limit,duration_days:0})});
-  if(!Array.isArray(saved)||saved.length!==1)throw Error('No active Lifetime plan was updated. Confirm the plan exists and Owner UPDATE permission is enabled.');
-  $('message').textContent='Saved successfully. Price: ৳'+saved[0].fee_bdt+' · Product limit: '+(Number(saved[0].product_limit)===-1?'Unlimited':saved[0].product_limit);
+  const result=await req('/rest/v1/rpc/shop_admin_update_plan_settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_fee_bdt:price,p_product_limit:limit})});
+  const saved=Array.isArray(result)?result[0]:result;
+  if(!saved?.success)throw Error(saved?.message||'The database did not confirm the plan update.');
+  $('message').textContent='Saved successfully. Price: ৳'+saved.fee_bdt+' · Product limit: '+(Number(saved.product_limit)===-1?'Unlimited':saved.product_limit);
   await load();
  }catch(err){$('message').textContent='Save failed: '+err.message}
  finally{b.disabled=false;b.textContent='Save Seller Plan Settings'}
