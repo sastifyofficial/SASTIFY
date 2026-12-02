@@ -231,7 +231,17 @@ try{cart=JSON.parse(localStorage.getItem('sastify_shop_cart')||'[]')}catch(e){ca
 const money=n=>'৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(window.shopToastTimer);window.shopToastTimer=setTimeout(()=>$('toast').style.display='none',2800)}
 function authHeaders(extra={}){return {...extra,apikey:KEY,Authorization:'Bearer '+(session?.access_token||KEY)}}
-async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:authHeaders(opts.headers||{})});const txt=await r.text();let data;try{data=txt?JSON.parse(txt):null}catch{data=txt}if(!r.ok)throw Error(data?.message||data?.hint||data?.details||data?.error_description||('Request failed ('+r.status+')'));return {data,headers:r.headers}}
+async function api(path,opts={}){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const r=await fetch(API+path,{...opts,signal:opts.signal||controller.signal,headers:authHeaders(opts.headers||{})});
+  const txt=await r.text();let data;try{data=txt?JSON.parse(txt):null}catch{data=txt}
+  if(!r.ok)throw Error(data?.message||data?.hint||data?.details||data?.error_description||('Request failed ('+r.status+')'));
+  return {data,headers:r.headers};
+ }catch(e){if(e.name==='AbortError')throw Error('Supabase request timed out after 15 seconds');throw e}
+ finally{clearTimeout(timeout)}
+}
 async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const categoryParam=new URLSearchParams(location.search).get('category');if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
@@ -291,9 +301,10 @@ function shopCard(s){
  return '<a class="shop shop-link" href="/my-shop.html?shop='+encodeURIComponent(s.shop_slug||'')+'" aria-label="Visit '+esc(s.shop_name)+' shop"><span class="shop-avatar">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="'+esc(s.shop_name)+' profile photo">':esc((s.shop_name||'S').trim().slice(0,1).toUpperCase()))+'</span><span class="shop-meta"><b>'+esc(s.shop_name||'SASTIFY Shop')+'</b><span class="shop-handle">'+esc(handle)+'</span><span>Visit shop · Products & Inbox ↗</span></span></a>';
 }
 async function loadSellers(){
+ let loadError=null;
  try{const r=await api('/rest/v1/shop_public_sellers?select=user_id,shop_name,description,status,shop_username,shop_slug,shop_logo_url,shop_cover_url&order=shop_name.asc&limit=200');sellers=r.data||[]}
- catch(e){sellers=[];console.warn('Seller directory:',e)}
- $('shopGrid').innerHTML=sellers.length?sellers.slice(0,10).map(shopCard).join(''):'<div class="empty">Seller shops will appear here after approval.</div>';
+ catch(e){sellers=[];loadError=e;console.warn('Seller directory:',e)}
+ $('shopGrid').innerHTML=loadError?'<div class="category-load-error">Seller shops could not load: '+esc(loadError.message)+'. Check the Shop seller workspace SQL migration and public view permissions.</div>':sellers.length?sellers.slice(0,10).map(shopCard).join(''):'<div class="empty">No approved seller shops yet.</div>';
 }
 async function loadPlans(){try{const r=await api('/rest/v1/shop_plans?select=id,name,fee_bdt,duration_days,product_limit&is_active=eq.true&order=fee_bdt.asc');plans=r.data||[]}catch(e){plans=[]}
  const p=plans[0],limit=p?(Number(p.product_limit)===-1?'সীমাহীন':Number(p.product_limit).toLocaleString('bn-BD')):'';
