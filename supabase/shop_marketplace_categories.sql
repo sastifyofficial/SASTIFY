@@ -94,6 +94,9 @@ ORDER BY sort_order ASC, name ASC;
 
 
 -- Public marketplace categories must be readable without signing in.
+-- The existing owner-management RLS policy references this helper function.
+-- Granting EXECUTE lets PostgREST evaluate applicable RLS policies; it does not grant table write access.
+GRANT EXECUTE ON FUNCTION public.is_sastify_owner() TO anon, authenticated;
 GRANT SELECT ON public.shop_categories TO anon, authenticated;
 DROP POLICY IF EXISTS shop_categories_public_read ON public.shop_categories;
 CREATE POLICY shop_categories_public_read
