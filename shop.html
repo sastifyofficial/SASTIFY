@@ -121,6 +121,20 @@ body{background:#f2f5fa}
 @media(max-width:480px){.hero-banner{grid-template-columns:1fr;min-height:0;padding:23px 18px 30px}.hero-banner h1{font-size:37px}.hero-banner p{max-width:100%}.banner-visual{min-height:205px;margin-top:8px}.banner-orbit{width:180px;height:180px}.orbit-two{width:230px;height:230px}.banner-product-main{width:138px;left:23%}.banner-product-small{right:10%;bottom:8px}.banner-pagination{left:18px;bottom:12px}.market-benefits>div{padding:10px;grid-template-columns:32px 1fr;column-gap:8px}.market-benefits>div>span{width:30px;height:30px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Unified Categories view: same marketplace shell and shopping experience */
+#categoriesView{display:none}
+.categories-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.categories-toolbar .search{flex:1;max-width:560px}
+.categories-toolbar .secondary{white-space:nowrap}
+.categories-page-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.categories-page-grid .cat{background:#fff;border:1px solid #e7edf5;border-radius:13px;padding:13px 8px;min-height:122px;box-shadow:0 3px 12px rgba(23,45,80,.045)}
+.categories-page-grid .cat-picture{width:62px;height:62px;border-radius:19px}
+.categories-products{margin-top:26px}
+#categoriesView .featured{margin-top:14px}
+@media(max-width:800px){.categories-page-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.categories-page-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.categories-page-grid .cat{min-height:112px;padding:10px 5px}.categories-page-grid .cat-picture{width:56px;height:56px}.categories-toolbar .search{max-width:none;flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -155,6 +169,16 @@ body{background:#f2f5fa}
   <div class="market-benefits"><div><span>↗</span><b>Discover more</b><small>New finds every day</small></div><div><span>♧</span><b>Local sellers</b><small>Support small business</small></div><div><span>⌂</span><b>Easy shopping</b><small>Simple and secure orders</small></div><div><span>♡</span><b>Shop your way</b><small>Choice is always yours</small></div></div>
   <section class="section"><div class="section-head"><div><h2>Discover picks</h2><p>Approved products from SASTIFY sellers</p></div><button class="textbtn" id="allProducts">See all</button></div><div class="featured" id="productGrid"><div class="empty">Loading products…</div></div></section>
   <section class="section"><div class="section-head"><div><h2>Explore shops</h2><p>Discover independent sellers</p></div></div><div class="shops" id="shopGrid"><div class="empty">Loading shops…</div></div></section>
+ </section>
+ <section id="categoriesView">
+  <section class="hero" style="margin-bottom:22px"><div><div class="eyebrow">SASTIFY MARKETPLACE</div><h1>Explore All Categories</h1><p>Browse every marketplace category, discover products and shop from local sellers.</p></div><div class="hero-art">▦</div></section>
+  <div class="categories-toolbar">
+   <form class="search" id="categoryPageSearch"><span aria-hidden="true">⌕</span><input id="categoryPageSearchInput" type="search" placeholder="Search categories..." aria-label="Search categories"><button type="submit">Search</button></form>
+   <button class="secondary" id="showAllCategoryProducts">View all products</button>
+  </div>
+  <div class="section-head"><div><h2>All Categories</h2><p id="categoryPageCount">Browse the complete marketplace</p></div></div>
+  <div class="categories-page-grid" id="categoriesPageGrid"><div class="empty">Loading categories…</div></div>
+  <section class="categories-products" id="categoryProductsSection"><div class="section-head"><div><h2 id="categoryProductsTitle">Discover products</h2><p id="categoryProductsSubtitle">Approved products from SASTIFY sellers</p></div></div><div class="featured" id="categoryProductsGrid"></div></section>
  </section>
  <section class="panel" id="sellPanel">
   <div class="seller-hero"><div><div class="eyebrow" style="color:#dbe8ff">SASTIFY SELLER CENTER</div><h2>Turn your products into a business.</h2><p>Create your own online shop, reach new customers, and manage products, orders and customers from one dashboard.</p><button class="primary" id="sellerStart" style="background:#fff;color:#075ce5">Explore Lifetime Plan ↓</button></div><div class="seller-hero-art"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=420&q=80" alt="Featured product"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=420&q=80" alt="Watch product"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=420&q=80" alt="Fashion bag"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=420&q=80" alt="Headphones"></div></div>
@@ -198,13 +222,28 @@ async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:a
 async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const categoryParam=new URLSearchParams(location.search).get('category');if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
- updateCartBadge();fillAccountMenu();if(location.hash==='#sell')showView('sell');
+ updateCartBadge();fillAccountMenu();if(location.hash==='#sell')showView('sell');else if(location.hash==='#categories')showView('categories');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#orders')showView('orders');
  const buyId=new URLSearchParams(location.search).get('buy');if(buyId&&products.some(p=>p.id===buyId)){addCart(buyId);showView('cart')}
 }
 const categoryIcons={'Fashion & Clothing':'👕','Mobile & Electronics':'📱','Home & Kitchen':'🏠','Beauty & Personal Care':'🧴','Grocery & Food':'🛒','Rice, Grains & Pulses':'🌾','Vegetables':'🥬','Fruits':'🍎','Spices & Masala':'🌶️','Fish & Seafood':'🐟','Meat & Poultry':'🍗','Cows & Cattle':'🐄','Goats & Sheep':'🐐','Ducks & Chickens':'🐓','Agriculture & Farming':'🚜','Dairy & Eggs':'🥚','Baby & Kids':'🧸','Toys & Games':'🪀','Books & Stationery':'📚','Sports & Outdoors':'⚽','Automotive':'🚗','Furniture':'🪑','Tools & Hardware':'🛠️','Health & Wellness':'💚','Pet Supplies':'🐾','Jewellery & Watches':'⌚','Bags & Luggage':'👜','Office & Business':'💼','Art, Crafts & Hobbies':'🎨','Other Products':'📦'};
 async function loadCategories(){try{const r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url&is_active=eq.true&order=sort_order.asc');categories=r.data||[]}catch(e){categories=[]}
  $('categories').innerHTML=categories.slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+(c.image_url?'<img loading="lazy" src="'+esc(c.image_url)+'" alt="'+esc(c.name)+'">':'<span class="cat-fallback">'+(categoryIcons[c.name]||'🛍️')+'</span>')+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join('');
- $('productCategory').innerHTML='<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
+ $('productCategory').innerHTML='<option value="">Select a category</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
+ renderCategoryPage(categories);
+}
+function renderCategoryPage(rows){
+ const root=$('categoriesPageGrid');if(!root)return;
+ root.innerHTML=rows.length?rows.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+(c.image_url?'<img loading="lazy" src="'+esc(c.image_url)+'" alt="'+esc(c.name)+'">':'<span class="cat-fallback">'+(categoryIcons[c.name]||'🛍️')+'</span>')+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>';
+ $('categoryPageCount').textContent=rows.length+' categories available';
+}
+function showCategoryProducts(categoryId){
+ activeCategory=categoryId||'all';
+ const picked=categoryId?categories.find(c=>String(c.id)===String(categoryId)):null;
+ $('categoryProductsTitle').textContent=picked?picked.name+' Products':'Discover products';
+ $('categoryProductsSubtitle').textContent=picked?'Products listed in this category':'Approved products from SASTIFY sellers';
+ const list=categoryId?products.filter(p=>String(p.category_id)===String(categoryId)):products;
+ renderProducts(list,$('categoryProductsGrid'));
+ $('categoryProductsSection').scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function loadProducts(){try{const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=60');products=r.data||[]}catch(e){products=[];console.warn(e)}
  renderProducts(products.slice(0,8),$('productGrid'));if(!products.length)$('productGrid').innerHTML='<div class="empty">No approved products yet. Be the first seller to join SASTIFY Shop.</div>';
@@ -221,7 +260,7 @@ function renderProducts(list,target){target.innerHTML=list.length?list.map(p=>{c
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function updateCartBadge(){document.querySelector('[data-view="cart"] span').textContent='Cart ('+cart.reduce((a,x)=>a+x.quantity,0)+')';localStorage.setItem('sastify_shop_cart',JSON.stringify(cart))}
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.quantity=Math.min(found.quantity+1,Math.min(50,p.stock_quantity));else cart.push({id,quantity:1});updateCartBadge();toast('Added to cart')}
-function showView(view){['homeView','sellPanel','ordersPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'||view==='categories'){$('homeView').style.display='block';if(view==='categories')$('categorySection').scrollIntoView({behavior:'smooth'})}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='orders'){$('ordersPanel').style.display='block';loadOrders()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':'/shop.html#'+view)}
+function showView(view){['homeView','categoriesView','sellPanel','ordersPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='orders'){$('ordersPanel').style.display='block';loadOrders()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':'/shop.html#'+view)}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 $('menuButton').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const menu=$('accountMenu');menu.classList.toggle('open');$('menuButton').setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')});
 document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false')}});
@@ -230,7 +269,11 @@ $('menuLogout').addEventListener('click',async()=>{try{if(session?.access_token)
 
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
 $('allProducts').addEventListener('click',()=>{activeCategory='all';document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));renderProducts(products,$('productGrid'));$('productGrid').scrollIntoView({behavior:'smooth'})});
-$('allCategories').addEventListener('click',()=>location.href='/categories.html');
+$('allCategories').addEventListener('click',()=>showView('categories'));
+$('categoryPageSearch').addEventListener('submit',e=>e.preventDefault());
+$('categoryPageSearchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();renderCategoryPage(categories.filter(c=>c.name.toLowerCase().includes(q)))});
+$('categoriesPageGrid').addEventListener('click',e=>{const b=e.target.closest('[data-page-cat]');if(!b)return;document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat)});
+$('showAllCategoryProducts').addEventListener('click',()=>showCategoryProducts(null));
 $('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));const list=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(list,$('productGrid'));$('productGrid').scrollIntoView({behavior:'smooth',block:'start'})});
 document.body.addEventListener('click',e=>{const add=e.target.closest('[data-add]');if(add)addCart(add.dataset.add);const buy=e.target.closest('[data-buy]');if(buy){addCart(buy.dataset.buy);showView('cart')}});
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('searchInput').value.trim().toLowerCase();if(!q){toast('Type a product or shop name to search');return}const found=products.filter(p=>(p.title+' '+(p.description||'')).toLowerCase().includes(q));const foundShops=sellers.filter(s=>(s.shop_name+' '+(s.description||'')).toLowerCase().includes(q));$('searchSummary').textContent=found.length+' products and '+foundShops.length+' shops found for “'+$('searchInput').value.trim()+'”';renderProducts(found,$('searchProducts'));$('searchShops').innerHTML=foundShops.length?foundShops.map(s=>'<article class="shop"><div class="shop-avatar">'+esc(s.shop_name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(s.shop_name)+'</b><span>Seller shop</span></div></article>').join(''):'<div class="empty">No matching shops.</div>';$('homeView').style.display='none';$('sellPanel').style.display='none';$('ordersPanel').style.display='none';$('cartPanel').style.display='none';$('searchPanel').style.display='block';document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('active'));history.replaceState(null,'','/shop.html#search')});
