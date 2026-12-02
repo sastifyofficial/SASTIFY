@@ -213,6 +213,7 @@ body{background:#f2f5fa}
   </div><div class="formactions"><button class="primary" id="submitProduct">Submit Product for Review</button></div></section>
  </section>
  <section class="panel" id="inboxPanel"><h2>Inbox</h2><p class="hint">Messages with shops and sellers about products you are interested in.</p><div id="inboxList" class="empty">Log in to view your messages.</div></section>
+ <section class="panel" id="favoritesPanel"><h2>My Favorites</h2><p class="hint">Products you have saved with the Favorite button.</p><div class="featured" id="favoritesGrid"></div></section>
  <section class="panel" id="cartPanel"><h2>আপনার কার্ট</h2><p class="hint">প্রতিটি বিক্রেতার অর্ডার আলাদাভাবে পরিচালিত হবে। পেমেন্ট সরাসরি বিক্রেতার কাছে যাবে।</p><div id="cartList"></div><div id="checkoutArea"></div></section>
  <section class="panel" id="searchPanel"><h2>Search results</h2><p class="hint" id="searchSummary"></p><div class="featured" id="searchProducts"></div><div class="section"><h2>Shops</h2><div class="shops" id="searchShops"></div></div></section>
 </main>
@@ -221,6 +222,7 @@ body{background:#f2f5fa}
  <button class="tab" data-view="categories" aria-label="Categories">▦<span>Categories</span></button>
  <button class="tab" data-view="cart" aria-label="Cart">🛒<span>Cart</span></button>
  <button class="tab" data-view="inbox" aria-label="Inbox">✉<span>Inbox</span></button>
+ <button class="tab" data-view="favorites" aria-label="Favorites">♡<span>Favorites</span></button>
  <button class="tab" data-view="sell" aria-label="Seller Center">＋<span>Seller</span></button>
 </div></nav>
 <div id="sellerDecisionModal" class="decision-modal" hidden role="status" aria-live="polite" aria-labelledby="sellerDecisionTitle"><div class="decision-card"><div class="decision-icon" id="sellerDecisionIcon">!</div><h2 id="sellerDecisionTitle">আপনার আবেদন জমা হয়েছে</h2><p id="sellerDecisionText">আপনার তথ্য যাচাই করা হচ্ছে।</p><div id="sellerDecisionStatus" class="decision-status">● যাচাই চলছে · PENDING</div><button id="sellerDecisionContinue" class="primary" hidden>এগিয়ে যান</button></div></div>
@@ -248,7 +250,7 @@ async function api(path,opts={}){
 async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const categoryParam=new URLSearchParams(location.search).get('category');if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
- updateCartBadge();fillAccountMenu();if(location.hash==='#sell')showView('sell');else if(location.hash==='#categories')showView('categories');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#inbox')showView('inbox');
+ updateCartBadge();fillAccountMenu();if(location.hash==='#sell')showView('sell');else if(location.hash==='#categories')showView('categories');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#inbox')showView('inbox');else if(location.hash==='#favorites')showView('favorites');
  const buyId=new URLSearchParams(location.search).get('buy');if(buyId&&products.some(p=>p.id===buyId)){const qty=Math.max(1,Math.min(50,Number(new URLSearchParams(location.search).get('qty'))||1));const existing=cart.find(x=>x.id===buyId);if(existing)existing.quantity=Math.min(Number(products.find(p=>p.id===buyId).stock_quantity)||50,qty);else cart.push({id:buyId,quantity:qty});updateCartBadge();showView('cart')}
 }
 const categoryIcons={'Fashion & Clothing':'👕','Mobile & Electronics':'📱','Home & Kitchen':'🏠','Beauty & Personal Care':'🧴','Grocery & Food':'🛒','Rice, Grains & Pulses':'🌾','Vegetables':'🥬','Fruits':'🍎','Spices & Masala':'🌶️','Fish & Seafood':'🐟','Meat & Poultry':'🍗','Cows & Cattle':'🐄','Goats & Sheep':'🐐','Ducks & Chickens':'🐓','Agriculture & Farming':'🚜','Dairy & Eggs':'🥚','Baby & Kids':'🧸','Toys & Games':'🪀','Books & Stationery':'📚','Sports & Outdoors':'⚽','Automotive':'🚗','Furniture':'🪑','Tools & Hardware':'🛠️','Health & Wellness':'💚','Pet Supplies':'🐾','Jewellery & Watches':'⌚','Bags & Luggage':'👜','Office & Business':'💼','Art, Crafts & Hobbies':'🎨','Other Products':'📦'};
@@ -335,11 +337,17 @@ async function loadBuyerInbox(){
  }catch(e){box.innerHTML='<div class="empty">Could not load inbox: '+esc(e.message)+'</div>'}
 }
 
+function renderFavorites(){
+ let ids=[];try{ids=JSON.parse(localStorage.getItem('sastify_favorites')||'[]')}catch(e){ids=[]}
+ const saved=products.filter(p=>ids.includes(p.id));
+ renderProducts(saved,$('favoritesGrid'));
+ if(!saved.length)$('favoritesGrid').innerHTML='<div class="empty">You have no favorite products yet. Open a product and tap ♡ Favorite to save it here.</div>';
+}
 function renderProducts(list,target){target.innerHTML=list.length?list.map(p=>{const s=sellers.find(x=>x.user_id===p.seller_id);return '<article class="product product-open" data-open-product="'+esc(p.id)+'" tabindex="0" role="link" aria-label="View '+esc(p.title)+'"><img class="photo" src="'+esc(p.image_url||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80')+'" alt="'+esc(p.title)+'" loading="lazy"><div class="product-info"><h3>'+esc(p.title)+'</h3><div class="price">'+money(p.price_bdt)+'</div><div class="sellername">'+esc(s?.shop_name||'SASTIFY Seller')+'</div><div class="product-actions"><button data-add="'+esc(p.id)+'">Add to cart</button><button class="buy" data-buy="'+esc(p.id)+'">Buy now</button></div></div></article>'}).join(''):'<div class="empty">No products match your search.</div>'}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function updateCartBadge(){document.querySelector('[data-view="cart"] span').textContent='Cart ('+cart.reduce((a,x)=>a+x.quantity,0)+')';localStorage.setItem('sastify_shop_cart',JSON.stringify(cart))}
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.quantity=Math.min(found.quantity+1,Math.min(50,p.stock_quantity));else cart.push({id,quantity:1});updateCartBadge();toast('Added to cart')}
-function showView(view){['homeView','categoriesView','sellPanel','inboxPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':'/shop.html#'+view)}
+function showView(view){['homeView','categoriesView','sellPanel','inboxPanel','favoritesPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}else if(view==='favorites'){$('favoritesPanel').style.display='block';renderFavorites()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':'/shop.html#'+view)}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 $('menuButton').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const menu=$('accountMenu');menu.classList.toggle('open');$('menuButton').setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')});
 document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false')}});
