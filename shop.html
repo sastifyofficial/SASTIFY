@@ -258,8 +258,8 @@ function showCategoryProducts(categoryId){
  renderProducts(list,$('categoryProductsGrid'));
  $('categoryProductsSection').scrollIntoView({behavior:'smooth',block:'start'});
 }
-async function loadProducts(){try{const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=60');products=r.data||[]}catch(e){products=[];console.warn(e)}
- renderProducts(products.slice(0,8),$('productGrid'));if(!products.length)$('productGrid').innerHTML='<div class="empty">No approved products yet. Be the first seller to join SASTIFY Shop.</div>';
+async function loadProducts(){try{const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=500');products=r.data||[]}catch(e){products=[];console.warn(e)}
+ renderProducts(products,$('productGrid'));if(!products.length)$('productGrid').innerHTML='<div class="empty">No approved products yet. Be the first seller to join SASTIFY Shop.</div>';
 }
 function shopCard(s){
  const photo=s.shop_logo_url||s.avatar_url||'';
@@ -267,9 +267,9 @@ function shopCard(s){
  return '<a class="shop shop-link" href="/my-shop.html?shop='+encodeURIComponent(s.shop_slug||'')+'" aria-label="Visit '+esc(s.shop_name)+' shop"><span class="shop-avatar">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="'+esc(s.shop_name)+' profile photo">':esc((s.shop_name||'S').trim().slice(0,1).toUpperCase()))+'</span><span class="shop-meta"><b>'+esc(s.shop_name||'SASTIFY Shop')+'</b><span class="shop-handle">'+esc(handle)+'</span><span>Visit shop · Products & Inbox ↗</span></span></a>';
 }
 async function loadSellers(){
- try{const r=await api('/rest/v1/shop_public_sellers?select=user_id,shop_name,description,status,shop_username,shop_slug,shop_logo_url,shop_cover_url&order=shop_name.asc&limit=10');sellers=r.data||[]}
+ try{const r=await api('/rest/v1/shop_public_sellers?select=user_id,shop_name,description,status,shop_username,shop_slug,shop_logo_url,shop_cover_url&order=shop_name.asc&limit=200');sellers=r.data||[]}
  catch(e){sellers=[];console.warn('Seller directory:',e)}
- $('shopGrid').innerHTML=sellers.length?sellers.map(shopCard).join(''):'<div class="empty">Seller shops will appear here after approval.</div>';
+ $('shopGrid').innerHTML=sellers.length?sellers.slice(0,10).map(shopCard).join(''):'<div class="empty">Seller shops will appear here after approval.</div>';
 }
 async function loadPlans(){try{const r=await api('/rest/v1/shop_plans?select=id,name,fee_bdt,duration_days,product_limit&is_active=eq.true&order=fee_bdt.asc');plans=r.data||[]}catch(e){plans=[]}
  const p=plans[0],limit=p?(Number(p.product_limit)===-1?'সীমাহীন':Number(p.product_limit).toLocaleString('bn-BD')):'';
