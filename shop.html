@@ -195,8 +195,7 @@ body{background:#f2f5fa}
 .payment-proof-title{font-size:14px;font-weight:800;color:#1d2d45}
 .payment-destination{display:flex;flex-direction:column;gap:5px;padding:12px;border-radius:13px;background:#eaf2ff;color:#3d5475;font-size:12px}
 .payment-destination strong{font-size:17px;color:#075fe8;overflow-wrap:anywhere}
-.payment-proof-card .field input[type=file]{padding:10px;background:#fff}
-.payment-proof-card small,.proof-status{font-size:11px;color:#64748b}
+.proof-status{font-size:11px;color:#64748b}
 .payment-proof-card .primary{width:100%}
 </style></head>
 <body>
@@ -591,31 +590,25 @@ async function renderPaymentProofStep(){
   return {...o,details:d.data};
  }));
  pendingPaymentOrders=results;
- $('checkoutArea').innerHTML='<section class="checkout-card"><h3>Submit payment proof</h3><p class="cart-selection-note">Send payment to each seller separately. Upload the screenshot and enter the sender number and transaction ID for every seller order.</p><div id="paymentProofOrderList">'+results.map((o,i)=>{
+ $('checkoutArea').innerHTML='<section class="checkout-card"><h3>Submit payment details</h3><p class="cart-selection-note">Send payment to each seller separately. Enter only the number you sent the money from and the transaction ID. No screenshot is required.</p><div id="paymentProofOrderList">'+results.map((o,i)=>{
   const method=o.payment_method,number=o.details?.[method+'_number']||'Ask seller for payment number',label=method==='bkash'?'bKash':method==='nagad'?'Nagad':'Rocket';
-  return '<article class="payment-proof-card" data-proof-card="'+i+'"><div class="payment-proof-title">Order #'+esc(o.order_number)+' · '+esc(o.details?.seller_name||'Seller')+'</div><div class="payment-destination"><span>Send via '+label+'</span><strong>'+esc(number)+'</strong></div><div class="field"><label for="sender-'+i+'">Your '+label+' sender number</label><input id="sender-'+i+'" inputmode="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label for="trx-'+i+'">Transaction ID</label><input id="trx-'+i+'" placeholder="Enter transaction ID"></div><div class="field"><label for="proof-'+i+'">Payment screenshot</label><input id="proof-'+i+'" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP · Max 5 MB</small></div><button class="primary submit-proof" data-proof-submit="'+i+'">Submit payment proof</button><p class="proof-status" id="proof-status-'+i+'">Payment proof required</p></article>';
- }).join('')+'</div><p class="cart-selection-note">Your orders will remain pending until the seller verifies the payment.</p></section>';
+  return '<article class="payment-proof-card" data-proof-card="'+i+'"><div class="payment-proof-title">Order #'+esc(o.order_number)+' · '+esc(o.details?.seller_name||'Seller')+'</div><div class="payment-destination"><span>Send via '+label+'</span><strong>'+esc(number)+'</strong></div><div class="field"><label for="sender-'+i+'">Number you sent money from</label><input id="sender-'+i+'" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label for="trx-'+i+'">Transaction ID</label><input id="trx-'+i+'" placeholder="Enter transaction ID"></div><button class="primary submit-proof" data-proof-submit="'+i+'">Submit payment details</button><p class="proof-status" id="proof-status-'+i+'">Payment details required</p></article>';
+ }).join('')+'</div><p class="cart-selection-note">Your orders will remain pending until the seller verifies the payment details.</p></section>';
  $('checkoutArea').querySelectorAll('[data-proof-submit]').forEach(b=>b.onclick=()=>submitPaymentProof(Number(b.dataset.proofSubmit)));
- $('cartList').innerHTML='<div class="notice">Your order has been created. Complete payment proof submission below. Your remaining unselected products are still saved in the cart.</div>';
+ $('cartList').innerHTML='<div class="notice">Your order has been created. Submit the sender number and transaction ID below. Your remaining unselected products are still saved in the cart.</div>';
 }
 async function submitPaymentProof(index){
- const order=pendingPaymentOrders[index],sender=$('sender-'+index).value.trim(),trx=$('trx-'+index).value.trim(),file=$('proof-'+index).files[0],button=$('checkoutArea').querySelector('[data-proof-submit="'+index+'"]');
+ const order=pendingPaymentOrders[index],sender=$('sender-'+index).value.trim(),trx=$('trx-'+index).value.trim(),button=$('checkoutArea').querySelector('[data-proof-submit="'+index+'"]');
  if(!sender||sender.length<8){toast('Enter a valid sender number');return}
  if(trx.length<4){toast('Enter the transaction ID');return}
- if(!file){toast('Upload the payment screenshot');return}
- if(file.size>5*1024*1024){toast('Screenshot must be 5 MB or smaller');return}
- const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=session.user.id+'/'+order.order_id+'-'+Date.now()+'.'+ext;
- button.disabled=true;button.textContent='Uploading…';
+ button.disabled=true;button.textContent='Submitting…';
  try{
-  const upload=await fetch(API+'/storage/v1/object/shop-order-payments/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type,'x-upsert':'true'},body:file});
-  if(!upload.ok){const err=await upload.json().catch(()=>({}));throw Error(err.message||'Screenshot upload failed')}
-  button.textContent='Submitting…';
-  await api('/rest/v1/rpc/shop_submit_payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:order.order_id,p_sender_number:sender,p_transaction_id:trx,p_screenshot_path:path})});
-  order.submitted=true;button.textContent='Submitted ✓';button.disabled=true;$('proof-status-'+index).textContent='Payment proof submitted · Waiting for seller review';
+  await api('/rest/v1/rpc/shop_submit_payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:order.order_id,p_sender_number:sender,p_transaction_id:trx})});
+  order.submitted=true;button.textContent='Submitted ✓';button.disabled=true;$('proof-status-'+index).textContent='Payment details submitted · Waiting for seller review';
   if(pendingPaymentOrders.every(x=>x.submitted)){
-   const done=new Set(pendingOrderedIds);cart=cart.filter(x=>!done.has(x.id));pendingOrderedIds=[];pendingPaymentOrders=[];updateCartBadge();toast('All payment proofs submitted successfully');showView(cart.length?'cart':'orders');
+   const done=new Set(pendingOrderedIds);cart=cart.filter(x=>!done.has(x.id));pendingOrderedIds=[];pendingPaymentOrders=[];updateCartBadge();toast('All payment details submitted successfully');showView(cart.length?'cart':'orders');
   }
- }catch(e){toast(e.message);button.disabled=false;button.textContent='Submit payment proof'}
+ }catch(e){toast(e.message);button.disabled=false;button.textContent='Submit payment details'}
 }
 async function loadOrders(){if(!session?.user?.id){$('ordersList').textContent='Please log in to view your orders.';return}try{const r=await api('/rest/v1/shop_orders?select=id,order_number,total_bdt,payment_method,payment_status,order_status,created_at,buyer_id,seller_id&or=(buyer_id.eq.'+session.user.id+',seller_id.eq.'+session.user.id+')&order=created_at.desc&limit=50');$('ordersList').innerHTML=r.data?.length?r.data.map(o=>'<article class="shop"><div class="shop-avatar">#</div><div style="flex:1"><b>Order #'+esc(o.order_number)+'</b><span>'+money(o.total_bdt)+' · '+esc(o.payment_method.toUpperCase())+' · '+esc(o.order_status)+'</span><span>Payment: '+esc(o.payment_status)+'</span><button class="secondary" style="margin-top:8px" data-order-payment="'+esc(o.id)+'">Payment / order details</button></div></article>').join(''):'<div class="empty">No orders yet.</div>'}catch(e){$('ordersList').textContent=e.message}}
 $('cartList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){cart=cart.filter(x=>x.id!==b.dataset.remove);updateCartBadge();renderCart()}});
