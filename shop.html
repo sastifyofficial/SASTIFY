@@ -72,9 +72,58 @@ body{background:#f2f5fa}
 .bottom{border-top:1px solid #e5eaf2}
 @media(max-width:560px){.wrap{width:calc(100% - 18px)}.section-head h2{font-size:18px}.featured{gap:8px}.product{border-radius:8px}.product-info{padding:9px}}
 
+/* SASTIFY premium marketplace home banner and motion */
+.promo-strip{background:#075ce5;color:#fff;text-align:center;padding:8px 14px;font-size:11px;font-weight:750;letter-spacing:.25px}
+.promo-strip strong{color:#dceaff}
+.hero-banner{position:relative;min-height:330px;padding:36px 5.5%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;overflow:hidden;background:linear-gradient(112deg,#eaf3ff 0%,#f7faff 48%,#dceaff 100%);border:1px solid #dce9ff;border-radius:16px;isolation:isolate}
+.hero-banner:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,#c8ddff88,transparent 68%);right:5%;top:-45%;z-index:-1;animation:bannerGlow 8s ease-in-out infinite alternate}
+.banner-copy{position:relative;z-index:2;max-width:570px;animation:bannerEnter .7s cubic-bezier(.2,.8,.2,1) both}
+.banner-kicker{display:inline-flex;align-items:center;gap:8px;color:#075ce5;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.banner-kicker i{width:7px;height:7px;background:#0866ff;border-radius:50%;box-shadow:0 0 0 5px #0866ff18}
+.hero-banner h1{font-size:clamp(34px,4.7vw,57px);line-height:1.04;letter-spacing:-2.3px;margin:16px 0 12px;color:#14243d}
+.hero-banner h1 em{font-style:normal;color:#0866ff}
+.hero-banner p{max-width:450px;color:#5d6c82;font-size:14px;line-height:1.75}
+.banner-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.banner-actions .primary{padding:13px 20px;border-radius:8px;box-shadow:0 8px 18px #0866ff30;transition:transform .2s,box-shadow .2s}
+.banner-actions .primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0866ff40}
+.banner-actions .primary span{font-size:18px;margin-left:9px}
+.banner-trust{font-size:12px;font-weight:750;color:#50627b}
+.banner-visual{position:relative;min-height:260px;display:grid;place-items:center;animation:bannerEnter .85s .08s cubic-bezier(.2,.8,.2,1) both}
+.banner-orbit{position:absolute;border:1px solid #86b6ff55;border-radius:50%;width:270px;height:270px}
+.orbit-two{width:340px;height:340px;border-style:dashed;animation:orbitSpin 38s linear infinite}
+.banner-product{position:absolute;background:#fff;padding:8px;border-radius:15px;box-shadow:0 18px 42px #183f7826;border:1px solid #ffffffb8}
+.banner-product img{display:block;object-fit:cover;border-radius:10px}
+.banner-product span{display:block;font-size:10px;font-weight:850;color:#34445d;padding:7px 3px 2px}
+.banner-product-main{width:190px;transform:rotate(-7deg);z-index:2;animation:floatMain 5s ease-in-out infinite}
+.banner-product-main img{width:100%;height:165px}
+.banner-product-small{width:125px;right:2%;bottom:12px;transform:rotate(8deg);animation:floatSmall 5.8s ease-in-out infinite}
+.banner-product-small img{width:100%;height:100px}
+.banner-spark{position:absolute;color:#0866ff;font-size:32px;animation:sparkle 2.8s ease-in-out infinite}
+.spark-a{top:12%;right:15%}.spark-b{bottom:14%;left:12%;animation-delay:1.2s}
+.banner-pagination{position:absolute;bottom:17px;left:5.5%;display:flex;gap:6px}
+.banner-pagination b,.banner-pagination i{display:block;width:18px;height:4px;border-radius:5px;background:#0866ff}.banner-pagination i{width:5px;background:#9dbbe9}
+.market-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.market-benefits>div{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;background:#fff;border:1px solid #e7edf5;border-radius:10px;padding:12px 14px;transition:transform .2s,box-shadow .2s}
+.market-benefits>div:hover{transform:translateY(-3px);box-shadow:0 9px 22px #183f7812}
+.market-benefits>div>span{grid-row:1/3;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#edf4ff;color:#0866ff;font-size:20px}
+.market-benefits b{font-size:12px;color:#26364e}.market-benefits small{font-size:10px;color:#7a8798;margin-top:2px}
+.section{animation:sectionRise .55s ease both}
+.product:hover .photo{transform:scale(1.035);transition:transform .35s}.product .photo{transition:transform .35s}
+@keyframes bannerEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bannerGlow{from{transform:translate3d(-12px,0,0) scale(.92)}to{transform:translate3d(18px,18px,0) scale(1.08)}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes floatMain{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-9px) rotate(-4deg)}}
+@keyframes floatSmall{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(9px) rotate(5deg)}}
+@keyframes sparkle{0%,100%{opacity:.35;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(18deg)}}
+@keyframes sectionRise{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.hero-banner{min-height:300px;padding:25px 22px 38px;grid-template-columns:1fr .78fr;gap:0}.hero-banner h1{font-size:clamp(29px,6vw,42px);letter-spacing:-1.5px}.hero-banner p{font-size:12px}.banner-visual{min-height:220px}.banner-orbit{width:190px;height:190px}.orbit-two{width:245px;height:245px}.banner-product-main{width:140px}.banner-product-main img{height:120px}.banner-product-small{width:92px;right:-2%;bottom:15px}.banner-product-small img{height:72px}.banner-product span{font-size:9px}.market-benefits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.hero-banner{grid-template-columns:1fr;min-height:0;padding:23px 18px 30px}.hero-banner h1{font-size:37px}.hero-banner p{max-width:100%}.banner-visual{min-height:205px;margin-top:8px}.banner-orbit{width:180px;height:180px}.orbit-two{width:230px;height:230px}.banner-product-main{width:138px;left:23%}.banner-product-small{right:10%;bottom:8px}.banner-pagination{left:18px;bottom:12px}.market-benefits>div{padding:10px;grid-template-columns:32px 1fr;column-gap:8px}.market-benefits>div>span{width:30px;height:30px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
+<div class="promo-strip"><strong>WELCOME TO SASTIFY SHOP</strong> &nbsp; Discover products from independent local sellers</div>
 <header class="top">
  <div class="top-main">
   <a class="brand" href="/shop.html" aria-label="SASTIFY Shop">SASTIFY</a>
@@ -91,7 +140,17 @@ body{background:#f2f5fa}
 </div>
 <main class="wrap">
  <section id="homeView">
-  <div class="hero"><div><div class="eyebrow">SASTIFY MARKETPLACE</div><h1>Discover something you’ll love.</h1><p>Explore products from independent sellers. Choose Cash on Delivery or pay the seller directly with bKash, Nagad or Rocket.</p><button class="primary" id="browseButton">Explore products</button></div><div class="hero-art" aria-hidden="true">🛍️</div></div>
+  <div class="hero hero-banner">
+   <div class="banner-copy"><span class="banner-kicker"><i></i> SASTIFY SHOP · THE MARKETPLACE</span><h1>Everything you love.<br><em>All in one place.</em></h1><p>Discover great finds from independent Bangladeshi sellers. Shop fashion, lifestyle, electronics and more.</p><div class="banner-actions"><button class="primary" id="browseButton">Explore products <span>→</span></button><span class="banner-trust">✓ Trusted local sellers</span></div></div>
+   <div class="banner-visual" aria-label="Featured shopping products">
+    <div class="banner-orbit orbit-one"></div><div class="banner-orbit orbit-two"></div>
+    <div class="banner-product banner-product-main"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Featured sneakers"><span>Fresh picks</span></div>
+    <div class="banner-product banner-product-small"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=420&q=85" alt="Watch"><span>Daily essentials</span></div>
+    <div class="banner-spark spark-a">✦</div><div class="banner-spark spark-b">✧</div>
+   </div>
+   <div class="banner-pagination"><b></b><i></i><i></i></div>
+  </div>
+  <div class="market-benefits"><div><span>↗</span><b>Discover more</b><small>New finds every day</small></div><div><span>♧</span><b>Local sellers</b><small>Support small business</small></div><div><span>⌂</span><b>Easy shopping</b><small>Simple and secure orders</small></div><div><span>♡</span><b>Shop your way</b><small>Choice is always yours</small></div></div>
   <section class="section" id="categorySection"><div class="section-head"><div><h2>Shop by category</h2><p>Find what you need, faster</p></div></div><div class="categories" id="categories"></div></section>
   <section class="section"><div class="section-head"><div><h2>Discover picks</h2><p>Approved products from SASTIFY sellers</p></div><button class="textbtn" id="allProducts">See all</button></div><div class="featured" id="productGrid"><div class="empty">Loading products…</div></div></section>
   <section class="section"><div class="section-head"><div><h2>Explore shops</h2><p>Discover independent sellers</p></div></div><div class="shops" id="shopGrid"><div class="empty">Loading shops…</div></div></section>
