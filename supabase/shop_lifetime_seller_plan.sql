@@ -66,3 +66,49 @@ revoke all on function public.shop_admin_review_subscription(uuid,text) from pub
 grant execute on function public.shop_admin_review_subscription(uuid,text) to authenticated;
 notify pgrst,'reload schema';
 select id,name,fee_bdt,duration_days,product_limit,is_active from public.shop_plans where name='Lifetime';
+
+
+-- Secure owner-only RPC for saving Lifetime Seller Plan settings.
+-- This avoids direct PostgREST UPDATE policy/returning issues in the admin page.
+create or replace function public.shop_admin_update_plan_settings(
+ p_fee_bdt numeric,
+ p_product_limit integer
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare v_plan public.shop_plans%rowtype;
+begin
+ if auth.uid() is null or not public.is_sastify_owner() then
+  raise exception 'SASTIFY Owner access required' using errcode='42501';
+ end if;
+ if p_fee_bdt is null or p_fee_bdt < 0 then
+  raise exception 'Enter a valid one-time price';
+ end if;
+ if p_product_limit is null or p_product_limit = 0 or p_product_limit < -1 then
+  raise exception 'Product limit must be -1 or a positive whole number';
+ end if;
+
+ update public.shop_plans
+ set fee_bdt=p_fee_bdt, product_limit=p_product_limit, duration_days=0
+ where name='Lifetime' and is_active=true
+ returning * into v_plan;
+
+ if not found then
+  raise exception 'Active Lifetime plan was not found';
+ end if;
+
+ return jsonb_build_object(
+  'success',true,
+  'id',v_plan.id,
+  'name',v_plan.name,
+  'fee_bdt',v_plan.fee_bdt,
+  'product_limit',v_plan.product_limit
+ );
+end;
+$$;
+revoke all on function public.shop_admin_update_plan_settings(numeric,integer) from public,anon;
+grant execute on function public.shop_admin_update_plan_settings(numeric,integer) to authenticated;
+notify pgrst,'reload schema';
