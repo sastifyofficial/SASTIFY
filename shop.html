@@ -33,6 +33,45 @@
 #toast{position:fixed;z-index:100;left:50%;bottom:90px;transform:translateX(-50%);background:#172235;color:white;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:0 8px 25px #0003;display:none;max-width:calc(100% - 30px);background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 16px 48px rgba(16,32,58,.18)}
 @media(max-width:800px){.featured{grid-template-columns:repeat(3,minmax(0,1fr))}.shops{grid-template-columns:repeat(2,minmax(0,1fr))}.top-main{gap:10px}}
 @media(max-width:560px){.seller-hero{grid-template-columns:1fr;padding:18px}.seller-hero-art{grid-template-columns:repeat(4,1fr)}.seller-benefits{grid-template-columns:1fr}.plan-features{grid-template-columns:1fr}.account-menu{right:10px;top:72px}.top-main{min-height:64px;padding:8px 12px;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.brand{font-size:23px}.search{padding:3px 4px 3px 10px}.search input{font-size:13px;width:80px}.search button{padding:8px 11px;font-size:12px}.menu{font-size:25px;padding:3px}.subnav{padding:0 12px 9px}.wrap{width:calc(100% - 22px);margin:14px auto 100px}.hero{padding:18px;border-radius:18px}.hero-art{font-size:50px}.hero p{font-size:13px}.featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-info{padding:10px}.product-info h3{font-size:13px}.price{font-size:16px}.product-actions button{font-size:11px;padding:8px 3px}.shops{grid-template-columns:1fr}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head h2{font-size:18px}.bottom-inner{max-width:500px}}
+/* SASTIFY marketplace refresh: Daraz-inspired shopping patterns, original SASTIFY blue identity */
+:root{--blue:#0866ff;--ink:#172033;--muted:#68778b;--line:#e6ebf2;--soft:#f2f6fc;--card:#fff;--shadow:0 8px 28px rgba(22,48,88,.08)}
+body{background:#f2f5fa}
+.top{box-shadow:0 4px 18px rgba(21,48,90,.07)}
+.top-main{min-height:70px;gap:22px}
+.brand{font-weight:950;letter-spacing:-1.5px}
+.search{border-radius:8px;background:#f4f7fc;border:1px solid #dce5f2;padding:5px 6px 5px 15px}
+.search button,.primary{border-radius:7px}
+.menu{border-radius:8px}
+.subnav{background:#fff;border-top:1px solid #f0f2f6}
+.wrap{max-width:1240px}
+.hero{border-radius:12px;box-shadow:0 10px 28px rgba(8,102,255,.12)}
+.section{margin-top:24px}
+.section-head{align-items:end;margin-bottom:13px}
+.section-head h2{font-size:21px;letter-spacing:-.35px}
+.categories{gap:12px}
+.category{border-radius:10px;background:#fff;border:1px solid #e8edf4;box-shadow:0 3px 12px rgba(23,45,80,.04);transition:transform .18s,box-shadow .18s}
+.category:hover,.product:hover,.shop-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(23,45,80,.11)}
+.featured{gap:12px}
+.product,.shop-card{border-radius:10px;border:1px solid #e7ecf3;box-shadow:0 3px 12px rgba(23,45,80,.045);transition:transform .18s,box-shadow .18s}
+.product img{background:#f7f9fc}
+.product-info{padding:12px}
+.product-info h3{font-weight:650;line-height:1.45}
+.price{color:#0866ff;font-weight:900}
+.product-actions button{border-radius:6px}
+.shops{gap:12px}
+.shop-card{border-radius:10px}
+.account-menu{border:1px solid #e7edf5;border-radius:12px;box-shadow:0 14px 40px rgba(15,38,75,.15)}
+.menu-link{border-radius:8px}
+.panel{border-radius:12px}
+.seller-hero{border-radius:14px;box-shadow:0 12px 32px rgba(8,102,255,.14)}
+.benefit,.status-card,.plan-card{border-radius:11px;box-shadow:0 4px 16px rgba(23,45,80,.045)}
+.plan-card{border:1px solid #dfe8f5}
+.plan-price{color:var(--blue)}
+.field input,.field textarea,.field select{border-radius:7px}
+.notice{border-radius:8px}
+.bottom{border-top:1px solid #e5eaf2}
+@media(max-width:560px){.wrap{width:calc(100% - 18px)}.section-head h2{font-size:18px}.featured{gap:8px}.product{border-radius:8px}.product-info{padding:9px}}
+
 </style>
 </head>
 <body>
