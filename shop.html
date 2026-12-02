@@ -135,6 +135,19 @@ body{background:#f2f5fa}
 @media(max-width:800px){.categories-page-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.categories-page-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.categories-page-grid .cat{min-height:112px;padding:10px 5px}.categories-page-grid .cat-picture{width:56px;height:56px}.categories-toolbar .search{max-width:none;flex-basis:100%}}
 
+
+/* Seller discovery cards and searchable marketplace results */
+.shop-link{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.shop-link:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(15,45,90,.10)}
+.shop-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:17px;overflow:hidden;display:grid;place-items:center;background:#eaf2ff;color:#0866ff;font-size:21px;font-weight:850}
+.shop-avatar img{width:100%;height:100%;object-fit:cover}
+.shop-meta{min-width:0;display:flex;flex-direction:column;gap:4px}
+.shop-meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shop-meta span{font-size:12px;color:var(--muted)}
+.shop-meta .shop-handle{color:#0866ff}
+.shop-section-note{font-size:12px;color:var(--muted)}
+#categoryProductsTitle,#homeProductsTitle{transition:opacity .2s}
+
 </style>
 </head>
 <body>
@@ -167,8 +180,8 @@ body{background:#f2f5fa}
    <div class="banner-pagination"><b></b><i></i><i></i></div>
   </div>
   <div class="market-benefits"><div><span>↗</span><b>Discover more</b><small>New finds every day</small></div><div><span>♧</span><b>Local sellers</b><small>Support small business</small></div><div><span>⌂</span><b>Easy shopping</b><small>Simple and secure orders</small></div><div><span>♡</span><b>Shop your way</b><small>Choice is always yours</small></div></div>
-  <section class="section"><div class="section-head"><div><h2>Discover picks</h2><p>Approved products from SASTIFY sellers</p></div><button class="textbtn" id="allProducts">See all</button></div><div class="featured" id="productGrid"><div class="empty">Loading products…</div></div></section>
-  <section class="section"><div class="section-head"><div><h2>Explore shops</h2><p>Discover independent sellers</p></div></div><div class="shops" id="shopGrid"><div class="empty">Loading shops…</div></div></section>
+  <section class="section"><div class="section-head"><div><h2 id="homeProductsTitle">Discover picks</h2><p>All approved products from SASTIFY sellers</p></div><button class="textbtn" id="allProducts">See all</button></div><div class="featured" id="productGrid"><div class="empty">Loading products…</div></div></section>
+  <section class="section"><div class="section-head"><div><h2>Explore shops</h2><p>Top 10 seller shops on SASTIFY</p></div></div><div class="shops" id="shopGrid"><div class="empty">Loading shops…</div></div></section>
  </section>
  <section id="categoriesView">
   <section class="hero" style="margin-bottom:22px"><div><div class="eyebrow">SASTIFY MARKETPLACE</div><h1>Explore All Categories</h1><p>Browse every marketplace category, discover products and shop from local sellers.</p></div><div class="hero-art">▦</div></section>
@@ -239,8 +252,8 @@ function renderCategoryPage(rows){
 function showCategoryProducts(categoryId){
  activeCategory=categoryId||'all';
  const picked=categoryId?categories.find(c=>String(c.id)===String(categoryId)):null;
- $('categoryProductsTitle').textContent=picked?picked.name+' Products':'Discover products';
- $('categoryProductsSubtitle').textContent=picked?'Products listed in this category':'Approved products from SASTIFY sellers';
+ $('categoryProductsTitle').textContent=picked?picked.name:'Discover picks';
+ $('categoryProductsSubtitle').textContent=picked?'All approved products in '+picked.name:'All approved products from SASTIFY sellers';
  const list=categoryId?products.filter(p=>String(p.category_id)===String(categoryId)):products;
  renderProducts(list,$('categoryProductsGrid'));
  $('categoryProductsSection').scrollIntoView({behavior:'smooth',block:'start'});
@@ -248,8 +261,15 @@ function showCategoryProducts(categoryId){
 async function loadProducts(){try{const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=60');products=r.data||[]}catch(e){products=[];console.warn(e)}
  renderProducts(products.slice(0,8),$('productGrid'));if(!products.length)$('productGrid').innerHTML='<div class="empty">No approved products yet. Be the first seller to join SASTIFY Shop.</div>';
 }
-async function loadSellers(){try{const r=await api('/rest/v1/shop_public_sellers?select=user_id,shop_name,description,status&order=shop_name.asc&limit=50');sellers=r.data||[]}catch(e){sellers=[]}
- $('shopGrid').innerHTML=sellers.length?sellers.map(s=>'<article class="shop"><div class="shop-avatar">'+esc((s.shop_name||'S').slice(0,1).toUpperCase())+'</div><div><b>'+esc(s.shop_name)+'</b><span>Verified seller on SASTIFY</span></div></article>').join(''):'<div class="empty">Seller shops will appear here after approval.</div>';
+function shopCard(s){
+ const photo=s.shop_logo_url||s.avatar_url||'';
+ const handle=s.shop_username?'@'+s.shop_username:'SASTIFY Seller';
+ return '<a class="shop shop-link" href="/my-shop.html?shop='+encodeURIComponent(s.shop_slug||'')+'" aria-label="Visit '+esc(s.shop_name)+' shop"><span class="shop-avatar">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="'+esc(s.shop_name)+' profile photo">':esc((s.shop_name||'S').trim().slice(0,1).toUpperCase()))+'</span><span class="shop-meta"><b>'+esc(s.shop_name||'SASTIFY Shop')+'</b><span class="shop-handle">'+esc(handle)+'</span><span>Visit shop · Products & Inbox ↗</span></span></a>';
+}
+async function loadSellers(){
+ try{const r=await api('/rest/v1/shop_public_sellers?select=user_id,shop_name,description,status,shop_username,shop_slug,shop_logo_url,shop_cover_url&order=shop_name.asc&limit=10');sellers=r.data||[]}
+ catch(e){sellers=[];console.warn('Seller directory:',e)}
+ $('shopGrid').innerHTML=sellers.length?sellers.map(shopCard).join(''):'<div class="empty">Seller shops will appear here after approval.</div>';
 }
 async function loadPlans(){try{const r=await api('/rest/v1/shop_plans?select=id,name,fee_bdt,duration_days,product_limit&is_active=eq.true&order=fee_bdt.asc');plans=r.data||[]}catch(e){plans=[]}
  const p=plans[0],limit=p?(Number(p.product_limit)===-1?'সীমাহীন':Number(p.product_limit).toLocaleString('bn-BD')):'';
@@ -268,15 +288,31 @@ function fillAccountMenu(){const u=session?.user||{},m=u.user_metadata||{};$('me
 $('menuLogout').addEventListener('click',async()=>{try{if(session?.access_token)await fetch(API+'/auth/v1/logout',{method:'POST',headers:authHeaders()})}catch(e){}if(window.SASTIFY_AUTH)window.SASTIFY_AUTH.clear();session=null;location.href='/login.html'});
 
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
-$('allProducts').addEventListener('click',()=>{activeCategory='all';document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));renderProducts(products,$('productGrid'));$('productGrid').scrollIntoView({behavior:'smooth'})});
+$('allProducts').addEventListener('click',()=>applyHomeCategory(null));
 $('allCategories').addEventListener('click',()=>showView('categories'));
 $('categoryPageSearch').addEventListener('submit',e=>e.preventDefault());
 $('categoryPageSearchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();renderCategoryPage(categories.filter(c=>c.name.toLowerCase().includes(q)))});
 $('categoriesPageGrid').addEventListener('click',e=>{const b=e.target.closest('[data-page-cat]');if(!b)return;document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat)});
 $('showAllCategoryProducts').addEventListener('click',()=>showCategoryProducts(null));
-$('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));const list=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(list,$('productGrid'));$('productGrid').scrollIntoView({behavior:'smooth',block:'start'})});
+function applyHomeCategory(categoryId){
+ activeCategory=categoryId||'all';
+ const selected=categories.find(c=>String(c.id)===String(activeCategory));
+ $('homeProductsTitle').textContent=selected?selected.name:'Discover picks';
+ const list=selected?products.filter(p=>String(p.category_id)===String(selected.id)):products;
+ renderProducts(list,$('productGrid'));
+ document.querySelectorAll('#categories .cat').forEach(x=>x.classList.toggle('active',x.dataset.cat===String(activeCategory)));
+ $('productGrid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;applyHomeCategory(b.dataset.cat)});
 document.body.addEventListener('click',e=>{const add=e.target.closest('[data-add]');if(add)addCart(add.dataset.add);const buy=e.target.closest('[data-buy]');if(buy){addCart(buy.dataset.buy);showView('cart')}});
-$('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('searchInput').value.trim().toLowerCase();if(!q){toast('Type a product or shop name to search');return}const found=products.filter(p=>(p.title+' '+(p.description||'')).toLowerCase().includes(q));const foundShops=sellers.filter(s=>(s.shop_name+' '+(s.description||'')).toLowerCase().includes(q));$('searchSummary').textContent=found.length+' products and '+foundShops.length+' shops found for “'+$('searchInput').value.trim()+'”';renderProducts(found,$('searchProducts'));$('searchShops').innerHTML=foundShops.length?foundShops.map(s=>'<article class="shop"><div class="shop-avatar">'+esc(s.shop_name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(s.shop_name)+'</b><span>Seller shop</span></div></article>').join(''):'<div class="empty">No matching shops.</div>';$('homeView').style.display='none';$('sellPanel').style.display='none';$('ordersPanel').style.display='none';$('cartPanel').style.display='none';$('searchPanel').style.display='block';document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('active'));history.replaceState(null,'','/shop.html#search')});
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();const raw=$('searchInput').value.trim(),q=raw.toLowerCase();if(!q){toast('Type a product, shop or seller name to search');return}
+ const found=products.filter(p=>(p.title+' '+(p.description||'')).toLowerCase().includes(q));
+ const foundShops=sellers.filter(s=>(s.shop_name+' '+(s.shop_username||'')+' '+(s.description||'')).toLowerCase().includes(q));
+ $('searchSummary').textContent=found.length+' products and '+foundShops.length+' shops found for “'+raw+'”';
+ renderProducts(found,$('searchProducts'));
+ $('searchShops').innerHTML=foundShops.length?foundShops.map(shopCard).join(''):'<div class="empty">No matching shops found. Try another shop or seller name.</div>';
+ ['homeView','categoriesView','sellPanel','ordersPanel','cartPanel'].forEach(id=>$(id).style.display='none');$('searchPanel').style.display='block';
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('active'));history.replaceState(null,'','/shop.html#search')});
 async function loadMyProducts(){if(!session?.user?.id)return;try{const r=await api('/rest/v1/shop_products?select=id,title,price_bdt,stock_quantity,status&seller_id=eq.'+session.user.id+'&order=created_at.desc');$('myProducts').innerHTML=r.data?.length?r.data.map(p=>'<article class="shop"><div style="flex:1"><b>'+esc(p.title)+'</b><span>'+money(p.price_bdt)+' · Stock '+esc(p.stock_quantity)+' · '+esc(p.status)+'</span></div><button class="secondary" data-stock="'+esc(p.id)+'">Update stock</button></article>').join(''):'<div class="empty">আপনি এখনো কোনো পণ্য যোগ করেননি।</div>';$('myProducts').querySelectorAll('[data-stock]').forEach(b=>b.onclick=async()=>{const value=prompt('Enter new stock quantity');if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<0){toast('Enter a valid stock number');return}try{await api('/rest/v1/shop_products?id=eq.'+b.dataset.stock,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({stock_quantity:n})});toast('Stock updated');loadMyProducts()}catch(e){toast(e.message)}})}catch(e){$('myProducts').textContent=e.message}}
 async function submitSellerPlan(){
  if(!session?.user?.id){toast('Please sign in to your SASTIFY account first');return}
