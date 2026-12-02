@@ -6,6 +6,12 @@ alter table public.shop_categories
 alter table public.shop_categories
  add column if not exists updated_at timestamptz not null default now();
 
+update public.shop_categories set name='Fashion & Clothing' where slug='fashion';
+update public.shop_categories set name='Mobile & Electronics' where slug='electronics';
+update public.shop_categories set name='Home & Kitchen' where slug='home-living';
+update public.shop_categories set name='Beauty & Personal Care' where slug='beauty-care';
+update public.shop_categories set name='Grocery & Food' where slug='food-grocery';
+update public.shop_categories set name='Sports & Outdoors' where slug='sports';
 insert into public.shop_categories(name,slug,sort_order,description) values
 ('Fashion & Clothing','fashion-clothing',1,'Clothing, shoes, bags and fashion accessories'),
 ('Mobile & Electronics','mobile-electronics',2,'Phones, computers, gadgets and electronics'),
