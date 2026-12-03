@@ -340,7 +340,7 @@ async function loadCategories(){
 }
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
- root.innerHTML=rows.length?rows.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+(c.image_url?'<img loading="lazy" src="'+esc(c.image_url)+'" alt="'+esc(c.name)+'">':'<span class="cat-fallback">'+(categoryIcons[c.name]||'🛍️')+'</span>')+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>';
+ root.innerHTML=rows.length?rows.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+'<span class="cat-fallback">'+categoryIconSvg(c.name)+'</span>'+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>';
  $('categoryPageCount').textContent=rows.length+' categories available';
 }
 function showCategoryProducts(categoryId){
