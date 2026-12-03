@@ -151,7 +151,17 @@ body{background:#f2f5fa}
 .shop-section-note{font-size:12px;color:var(--muted)}
 #categoryProductsTitle,#homeProductsTitle{transition:opacity .2s}
 
-.category-load-error{grid-column:1/-1;padding:16px;border:1px solid #f0c9c9;border-radius:14px;background:#fff7f7;color:#9b2c2c;font-size:13px;line-height:1.6;text-align:center}.brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-decoration:none;line-height:1}.brand-word{font-size:clamp(23px,3vw,34px);font-weight:900;letter-spacing:-1.8px;color:var(--blue)}.brand-welcome{display:block;font-size:9px;line-height:1.4;font-weight:850;letter-spacing:1.15px;color:#477fe0;white-space:nowrap;animation:welcomePulse 2.8s ease-in-out infinite;text-shadow:0 0 0 rgba(8,102,255,0)}@keyframes welcomePulse{0%,100%{opacity:.62;transform:translateY(0);text-shadow:0 0 0 rgba(8,102,255,0)}50%{opacity:1;transform:translateY(-2px);text-shadow:0 0 12px rgba(8,102,255,.28)}}@media(prefers-reduced-motion:reduce){.brand-welcome{animation:none;opacity:1}}.order-success-modal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:20px;background:rgba(12,24,44,.38);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}.order-success-modal[hidden]{display:none!important}.order-success-card{width:min(420px,100%);padding:30px 24px 24px;text-align:center;border-radius:28px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);box-shadow:0 25px 80px rgba(10,25,50,.28);animation:orderPop .28s cubic-bezier(.2,.8,.2,1)}.order-success-icon{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e8fff1,#c9f7dc);color:#119653;font-size:36px;font-weight:900;box-shadow:0 8px 24px #16a05b25}.order-success-card h2{margin:0 0 10px;font-size:23px;color:#172033}.order-success-card p{margin:0 0 22px;color:#657287;font-size:14px;line-height:1.75}.order-success-card .primary{width:100%;padding:13px 18px;border-radius:13px}@keyframes orderPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}</style>
+.category-load-error{grid-column:1/-1;padding:16px;border:1px solid #f0c9c9;border-radius:14px;background:#fff7f7;color:#9b2c2c;font-size:13px;line-height:1.6;text-align:center}.brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-decoration:none;line-height:1}.brand-word{font-size:clamp(23px,3vw,34px);font-weight:900;letter-spacing:-1.8px;color:var(--blue)}.brand-welcome{display:block;font-size:9px;line-height:1.4;font-weight:850;letter-spacing:1.15px;color:#477fe0;white-space:nowrap;animation:welcomePulse 2.8s ease-in-out infinite;text-shadow:0 0 0 rgba(8,102,255,0)}@keyframes welcomePulse{0%,100%{opacity:.62;transform:translateY(0);text-shadow:0 0 0 rgba(8,102,255,0)}50%{opacity:1;transform:translateY(-2px);text-shadow:0 0 12px rgba(8,102,255,.28)}}@media(prefers-reduced-motion:reduce){.brand-welcome{animation:none;opacity:1}}.order-success-modal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:20px;background:rgba(12,24,44,.38);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}.order-success-modal[hidden]{display:none!important}.order-success-card{width:min(420px,100%);padding:30px 24px 24px;text-align:center;border-radius:28px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);box-shadow:0 25px 80px rgba(10,25,50,.28);animation:orderPop .28s cubic-bezier(.2,.8,.2,1)}.order-success-icon{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e8fff1,#c9f7dc);color:#119653;font-size:36px;font-weight:900;box-shadow:0 8px 24px #16a05b25}.order-success-card h2{margin:0 0 10px;font-size:23px;color:#172033}.order-success-card p{margin:0 0 22px;color:#657287;font-size:14px;line-height:1.75}.order-success-card .primary{width:100%;padding:13px 18px;border-radius:13px}@keyframes orderPop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* SASTIFY consistent category icons and identical bottom-tab geometry */
+.cat-picture{width:64px;height:64px;border-radius:18px;background:linear-gradient(145deg,#f8fbff,#e8f1ff);border:1px solid #dce7f6;box-shadow:0 4px 12px rgba(30,65,115,.07);display:grid;place-items:center;overflow:hidden}
+.cat-fallback{width:100%;height:100%;display:grid;place-items:center;background:transparent;color:#1765d8}
+.category-line-icon{width:34px;height:34px;display:block;stroke-width:1.75}
+.cat{gap:7px;font-size:11px;line-height:1.25}
+.bottom .bottom-inner .tab{box-sizing:border-box;width:100%;height:58px;min-height:58px;max-height:58px;margin:0;padding:6px 2px;gap:4px;display:flex;flex:0 0 auto;align-items:center;justify-content:center;flex-direction:column;line-height:1;border-radius:10px;font-size:11px}
+.bottom .bottom-inner .tab svg{box-sizing:border-box;width:23px!important;height:23px!important;min-width:23px;min-height:23px;max-width:23px;max-height:23px;flex:0 0 23px;display:block;margin:0}
+.bottom .bottom-inner .tab span{display:block;min-height:12px;height:12px;max-height:12px;margin:0;padding:0;font-size:10px!important;line-height:12px!important;font-weight:700;white-space:nowrap}
+@media(max-width:560px){.cat-picture{width:58px;height:58px}.category-line-icon{width:32px;height:32px}.bottom .bottom-inner .tab{height:58px;min-height:58px;max-height:58px}}
+</style>
 <style id="shop-welcome-style">.shop-welcome-title{width:100%;display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:22px 0 5px;margin:0 auto;overflow:hidden}.shop-welcome-title span{display:inline-block;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:.15px;color:transparent;background:linear-gradient(100deg,#075ce5 0%,#48a4ff 45%,#075ce5 100%);background-size:180% auto;background-clip:text;-webkit-background-clip:text;animation:shopWelcomeShine 5s ease-in-out infinite,shopWelcomeRise .65s ease-out both}@keyframes shopWelcomeShine{0%,100%{background-position:100% 50%}50%{background-position:0 50%}}@keyframes shopWelcomeRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.category-top{margin-top:0!important}@media(max-width:600px){.shop-welcome-title{padding:18px 0 4px}.shop-welcome-title span{font-size:15px}}@media(prefers-reduced-motion:reduce){.shop-welcome-title span{animation:none;background-position:50% 50%;opacity:1}}</style>
 <style id="sastify-global-footer-style">.sastify-global-footer{width:100%;margin:48px 0 0;padding:30px 18px 26px;text-align:center;background:#fff;border-top:1px solid #e7edf5;color:#718096;font:13px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-sizing:border-box;position:relative;z-index:1}.sastify-global-footer a{display:inline-block;color:#0866ff;font-size:21px;line-height:1.3;font-weight:900;letter-spacing:-.5px;text-decoration:none;margin-bottom:5px}.sastify-global-footer div{font-weight:650;color:#344054}.sastify-global-footer p{margin:3px 0 12px}.sastify-global-footer small{font-size:12px;color:#8792a2}@media(max-width:560px){.sastify-global-footer{margin-top:32px;padding:24px 14px 22px}.sastify-global-footer a{font-size:19px}}
 /* iOS-inspired cart and checkout surfaces */
@@ -302,20 +312,39 @@ async function init(){
 }
 function categoryIconSvg(name){
  const n=String(name||'').toLowerCase();
- let paths='<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>';
- if(/fashion|clothing|baby|kids/.test(n))paths='<path d="M8 5 5 7 3 11l4 2 2-3v9h6v-9l2 3 4-2-2-4-3-2a5 5 0 0 1-8 0z"/>';
- else if(/mobile|electronics|computer/.test(n))paths='<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/>';
- else if(/home|kitchen|furniture/.test(n))paths='<path d="m3 11 9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>';
- else if(/beauty|health|wellness/.test(n))paths='<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/>';
- else if(/grocery|food|rice|grain|vegetable|fruit|spice|fish|meat|dairy|egg/.test(n))paths='<path d="M4 10h16l-1 10H5z"/><path d="M8 10c0-4 2-6 4-6s4 2 4 6"/>';
- else if(/cow|goat|duck|chicken|pet|animal|farm|agriculture/.test(n))paths='<path d="M4 9 2 6l4 1 2-2h8l2 2 4-1-2 4v6h-3l-1 3h-2l-1-3h-2l-1 3H8l-1-3H5z"/>';
- else if(/book|stationery|office/.test(n))paths='<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/>';
- else if(/toy|game|sport/.test(n))paths='<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>';
- else if(/automotive|tool|hardware/.test(n))paths='<path d="m14 7 3-3 3 3-3 3M4 20l9-9M7 4l13 13"/>';
- else if(/jewellery|watch|bag|luggage/.test(n))paths='<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>';
- return '<svg class="category-line-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
+ const icons=[
+ [/fashion|clothing|apparel|garment/,'<path d="m8 4 4 2 4-2 5 3-2 5-3-1v9H8v-9l-3 1-2-5z"/><path d="M9 4c.5 2 1.5 3 3 3s2.5-1 3-3"/>'],
+ [/mobile|electronics|computer|laptop|phone/,'<rect x="7" y="2" width="10" height="20" rx="2.4"/><path d="M10 5h4M11 18.5h2"/>'],
+ [/home|kitchen|decor/,'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>'],
+ [/beauty|personal care|cosmetic|skin|hair|perfume/,'<path d="M9 3h6v3l2 2v13H7V8l2-2z"/><path d="M9 6h6M10 12h4"/>'],
+ [/grocery|food|supermarket/,'<path d="M4 9h16l-1 11H5z"/><path d="M8 9c0-3 1.5-5 4-5s4 2 4 5"/>'],
+ [/rice|grain|pulse|lentil/,'<path d="M12 21V4M12 8C7 8 5 5 5 3c4 0 7 2 7 5ZM12 13c5 0 7-3 7-5-4 0-7 2-7 5Z"/>'],
+ [/vegetable/,'<path d="M12 21c-5-3-7-7-6-12 4 0 6 2 6 5 0-4 2-7 6-8 1 6-1 12-6 15Z"/><path d="M12 21V9"/>'],
+ [/fruit/,'<path d="M12 8c-5-4-10 1-8 7 1 4 4 6 8 4 4 2 7 0 8-4 2-6-3-11-8-7Z"/><path d="M12 8c0-3 2-5 5-5"/>'],
+ [/spice|masala/,'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/><path d="M10 16c1 1 2 1 4 0"/>'],
+ [/fish|seafood/,'<path d="M3 12c4-6 12-7 17 0-5 7-13 6-17 0Z"/><path d="m3 12-2-4v8z"/><circle cx="15" cy="10" r="1"/>'],
+ [/meat|poultry|chicken/,'<path d="M7 5c3-3 8-2 11 1 3 3 2 8-1 11-3 3-8 3-11 0S2 9 7 5Z"/><circle cx="14" cy="11" r="2.5"/>'],
+ [/cow|cattle|goat|sheep|livestock/,'<path d="m5 8-3-3 1 7v5h4l1 3h2l1-3h3l1 3h2l1-3h3v-7l-3-3-2 2H7z"/><path d="M7 8 6 4M17 8l1-4"/>'],
+ [/duck|egg|dairy|milk/,'<path d="M8 3h8v3l2 3v12H6V9l2-3z"/><path d="M8 6h8M9 13h6"/>'],
+ [/agriculture|farming/,'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>'],
+ [/baby|kids|children/,'<circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 15c2 2 4 2 6 0"/>'],
+ [/toy|game/,'<path d="m12 3 2 6 6-2-3 6 4 4-7 1-2 5-3-6-6 1 3-6-3-5 7 1z"/>'],
+ [/book|stationery/,'<path d="M4 5a2 2 0 0 1 2-2h6v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-6v17h6a2 2 0 0 1 2 2z"/>'],
+ [/sport|outdoor|fitness/,'<circle cx="12" cy="12" r="9"/><path d="m8 4 2 5-4 3 2 6M16 4l-2 5 4 3-2 6M10 9h4"/>'],
+ [/automotive|vehicle|car/,'<path d="m5 11 2-5h10l2 5 2 2v5h-2v2h-3v-2H8v2H5v-2H3v-5z"/><path d="M6 13h12M7 16h.01M17 16h.01"/>'],
+ [/furniture/,'<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v3M19 17v3"/>'],
+ [/tool|hardware/,'<path d="m14 7 3-3 3 3-3 3M4 20l9-9M7 4l13 13"/>'],
+ [/health|wellness|medical/,'<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M8 12h8M12 8v8"/>'],
+ [/pet|animal/,'<circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="4" cy="13" r="2"/><circle cx="20" cy="13" r="2"/><path d="M12 12c-4 0-6 5-3 7 2 1 4-1 6 0 3-2 1-7-3-7Z"/>'],
+ [/jewellery|jewelry|watch/,'<circle cx="12" cy="12" r="7"/><path d="M9 2h6l1 3H8zM9 22h6l1-3H8zM12 8v4l3 2"/>'],
+ [/bag|luggage/,'<path d="M4 8h16l-1 13H5z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/>'],
+ [/office|business/,'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18M10 12v2h4v-2"/>'],
+ [/art|craft|hobby/,'<path d="m4 19 4-1L19 7l-3-3L5 15z"/><path d="m14 6 3 3M4 21h16"/>']
+ ];
+ let path='<path d="m4 7 8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/>';
+ for(const item of icons){if(item[0].test(n)){path=item[1];break}}
+ return '<svg class="category-line-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
 }
-const categoryIcons={'Fashion & Clothing':'👕','Mobile & Electronics':'📱','Home & Kitchen':'🏠','Beauty & Personal Care':'🧴','Grocery & Food':'🛒','Rice, Grains & Pulses':'🌾','Vegetables':'🥬','Fruits':'🍎','Spices & Masala':'🌶️','Fish & Seafood':'🐟','Meat & Poultry':'🍗','Cows & Cattle':'🐄','Goats & Sheep':'🐐','Ducks & Chickens':'🐓','Agriculture & Farming':'🚜','Dairy & Eggs':'🥚','Baby & Kids':'🧸','Toys & Games':'🪀','Books & Stationery':'📚','Sports & Outdoors':'⚽','Automotive':'🚗','Furniture':'🪑','Tools & Hardware':'🛠️','Health & Wellness':'💚','Pet Supplies':'🐾','Jewellery & Watches':'⌚','Bags & Luggage':'👜','Office & Business':'💼','Art, Crafts & Hobbies':'🎨','Other Products':'📦'};
 async function loadCategories(){
  let loadError=null;
  try{
@@ -333,7 +362,7 @@ async function loadCategories(){
  const emptyMessage=loadError
   ?'<div class="category-load-error">Categories could not load. Database setup or access needs attention: '+esc(loadError.message)+'. Please run the marketplace categories SQL migration in Supabase.</div>'
   :'<div class="empty">No active categories found yet. Add categories from Shop Admin → Categories.</div>';
- $('categories').innerHTML=categories.length?categories.slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+(c.image_url?'<img loading="lazy" src="'+esc(c.image_url)+'" alt="'+esc(c.name)+'">':'<span class="cat-fallback">'+categoryIconSvg(c.name)+'</span>')+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):emptyMessage;
+ $('categories').innerHTML=categories.length?categories.slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+'<span class="cat-fallback">'+categoryIconSvg(c.name)+'</span>'+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):emptyMessage;
  $('productCategory').innerHTML='<option value="">Select a category</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
  renderCategoryPage(categories);
  if(!categories.length){$('categoriesPageGrid').innerHTML=emptyMessage;$('categoryPageCount').textContent='Categories unavailable'}
