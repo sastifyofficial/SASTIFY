@@ -369,13 +369,9 @@ function categoryIconSvg(name){
 }
 function categoryPictureHtml(c){
  const name=String(c?.name||'Product category').trim();
- const slug=String(c?.slug||'').trim();
- // Every category gets a realistic photo automatically; admins can override it with image_url.
- const searchTerm=(name+' '+slug.replace(/-/g,' ')+' product').trim();
- const photo=String(c?.image_url||'').trim()||('https://loremflickr.com/240/240/'+encodeURIComponent(searchTerm));
- return '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(photo)+'" alt="'+esc(name)+'" onerror="this.onerror=null;this.remove();this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="cat-fallback">'+categoryIconSvg(name)+'</span>\')">';
+ return '<span class="cat-fallback" role="img" aria-label="'+esc(name)+'">'+categoryIconSvg(name)+'</span>';
 }
-function loadCategories(){
+async function loadCategories(){
  let loadError=null;
  try{
   const r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url&is_active=eq.true&order=sort_order.asc');
