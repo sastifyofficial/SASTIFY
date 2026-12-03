@@ -30,7 +30,7 @@ async function refreshUnderLock(){
    body:JSON.stringify({refresh_token:s.refresh_token})
   });
   const d=await r.json().catch(()=>({}));
-  if(r.ok&&d.access_token&&d.refresh_token)return save({...s,...d,user:d.user||s.user});
+  if(r.ok&&d.access_token&&d.refresh_token){const merged={...s,...d,user:d.user||s.user};merged.expires_at=Number(d.expires_at)||Math.floor(Date.now()/1000)+Number(d.expires_in||3600);return save(merged);}
   // Re-check storage in case another tab completed a refresh during the request.
   const latest=read();
   if(latest&&latest.refresh_token!==s.refresh_token&&isUsable(latest,0))return latest;
