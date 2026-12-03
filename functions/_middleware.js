@@ -42,7 +42,10 @@ export async function onRequest({ request, next }) {
     if (logo) {
       // Use only the owner's uploaded logo; don't leave the generic S monogram
       // as an alternative icon that Chrome might choose instead.
-      manifest.icons = [{ src: logo, sizes: "any", purpose: "any" }];
+      manifest.icons = [
+        { src: logo, sizes: "192x192", purpose: "any" },
+        { src: logo, sizes: "512x512", purpose: "any maskable" }
+      ];
     }
     return new Response(JSON.stringify(manifest), {
       status: response.status,
