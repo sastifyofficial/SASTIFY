@@ -1,1 +1,15 @@
-(function(){const U='https://eepluqdmtvsvhqxcvtll.supabase.co',K='sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM';function setIcon(url){if(!url||typeof url!=='string'||!/^https:\/\//i.test(url))return;['icon','shortcut icon','apple-touch-icon'].forEach(rel=>{let l=document.querySelector('link[rel="'+rel+'"]');if(!l){l=document.createElement('link');l.rel=rel;document.head.appendChild(l)}l.href=url+(url.includes('?')?'&':'?')+'v=sastify-brand'});let m=document.querySelector('link[rel="manifest"]');if(m)m.href='/manifest.webmanifest?v=sastify-brand'}fetch(U+'/rest/v1/rpc/get_published_welcome',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'}}).then(r=>r.ok?r.json():null).then(data=>{if(!data)return;const pub=data.published||data;setIcon(pub['favicon-logo']||pub.favicon_logo||'')}).catch(()=>{});})();
+(function(){
+'use strict';
+const ICON='/sastify-home-icon?v=uploaded-logo-4';
+function setIcon(){
+ ['icon','shortcut icon','apple-touch-icon'].forEach(rel=>{
+  let link=document.querySelector('link[rel="'+rel+'"]');
+  if(!link){link=document.createElement('link');link.rel=rel;document.head.appendChild(link)}
+  link.href=ICON;
+ });
+ const manifest=document.querySelector('link[rel="manifest"]');
+ if(manifest)manifest.href='/manifest.webmanifest?v=uploaded-logo-4';
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setIcon,{once:true});
+else setIcon();
+})();
