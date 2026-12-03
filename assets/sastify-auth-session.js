@@ -78,7 +78,7 @@ window.SASTIFY_AUTH={getSession,save,clear,logout,isLoggedIn:async()=>!!(await g
 getSession();
 setInterval(()=>{if(!document.hidden)getSession()},60000);
 window.addEventListener('focus',()=>getSession());
-window.addEventListener('online',()=>getSession(true));
-window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)getSession()});
+window.addEventListener('online',()=>getSession());
+window.addEventListener('storage',e=>{if(e.key!==STORAGE_KEY)return;if(!e.newValue){window.dispatchEvent(new CustomEvent('sastify:auth',{detail:{session:null,reason:'other-tab-logout'}}));return;}getSession();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)getSession()});
 })();
