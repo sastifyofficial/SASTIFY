@@ -367,7 +367,12 @@ function categoryIconSvg(name){
  for(const item of map){if(item[0].test(n)){graphic=item[1];break}}
  return '<svg class="category-line-icon category-premium-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+graphic+'</svg>';
 }
-async function loadCategories(){
+async function categoryPictureHtml(c){
+ const name=String(c?.name||'Product category').trim();
+ const photo=String(c?.image_url||'').trim()||('https://loremflickr.com/240/240/'+encodeURIComponent(name)+',product');
+ return '<img loading="lazy" decoding="async" src="'+esc(photo)+'" alt="'+esc(name)+'" onerror="this.onerror=null;this.remove();this.parentElement.insertAdjacentHTML(\'beforeend\',\'<span class="cat-fallback">'+categoryIconSvg(name)+'</span>\')">';
+}
+function loadCategories(){
  let loadError=null;
  try{
   const r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url&is_active=eq.true&order=sort_order.asc');
@@ -384,14 +389,14 @@ async function loadCategories(){
  const emptyMessage=loadError
   ?'<div class="category-load-error">Categories could not load. Database setup or access needs attention: '+esc(loadError.message)+'. Please run the marketplace categories SQL migration in Supabase.</div>'
   :'<div class="empty">No active categories found yet. Add categories from Shop Admin → Categories.</div>';
- $('categories').innerHTML=categories.length?categories.slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+'<span class="cat-fallback">'+categoryIconSvg(c.name)+'</span>'+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):emptyMessage;
+ $('categories').innerHTML=categories.length?categories.slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):emptyMessage;
  $('productCategory').innerHTML='<option value="">Select a category</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
  renderCategoryPage(categories);
  if(!categories.length){$('categoriesPageGrid').innerHTML=emptyMessage;$('categoryPageCount').textContent='Categories unavailable'}
 }
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
- root.innerHTML=rows.length?rows.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+'<span class="cat-fallback">'+categoryIconSvg(c.name)+'</span>'+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>';
+ root.innerHTML=rows.length?rows.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>';
  $('categoryPageCount').textContent=rows.length+' categories available';
 }
 function showCategoryProducts(categoryId){
