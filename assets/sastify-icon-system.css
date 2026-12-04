@@ -1,0 +1,15 @@
+/* SASTIFY Unified Icon System — iOS / Facebook-inspired */
+:root{--sastify-icon-blue:#0866ff;--sastify-icon-stroke:1.9}
+button svg,a svg,.tab svg,.menuBtn svg,.menu svg,.menu-link svg,.menuItem svg,.item svg,.nav svg,.product-action-dock svg{width:22px;height:22px;flex:0 0 auto;stroke:currentColor;stroke-width:var(--sastify-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+.tab svg,.menuBtn svg,.menu-link svg,.menuItem svg,.item svg,.nav svg{fill:none}
+button:has(>svg),a:has(>svg){-webkit-tap-highlight-color:transparent}
+.tab,.menuBtn,.menu-link,.menuItem,.item{align-items:center}
+.tab svg{width:23px;height:23px}
+.menuBtn svg,.menu svg{width:24px;height:24px}
+.product-favorite svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.product-favorite.active svg{fill:currentColor}
+.product-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.product-actions button svg{width:18px;height:18px}
+.sastify-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:0 0 auto}
+.sastify-icon svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.menuBtn:active,.tab:active,.product-actions button:active{transform:scale(.97)}
