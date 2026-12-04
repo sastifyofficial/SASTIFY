@@ -42,6 +42,38 @@ body{background:linear-gradient(180deg,#f8faff 0%,#f3f5f9 52%,#f5f6fa 100%);font
 #toast{border-radius:999px;padding:12px 19px;box-shadow:0 8px 26px rgba(0,0,0,.2);backdrop-filter:blur(15px)}
 @media(max-width:760px){.wrap{width:calc(100% - 20px);margin-top:12px}.product-layout{gap:11px}.gallery{padding:10px;border-radius:22px}.details{padding:19px;border-radius:22px}.about{padding:19px;border-radius:22px}.main-photo{max-height:390px}.actions{grid-template-columns:1fr 1fr;gap:9px}.actions button{min-height:48px;font-size:13px}.actions .order{grid-column:span 2}.delivery-rates{grid-template-columns:1fr 1fr}.bottom-inner{gap:2px}.tab{padding:6px 1px}.tab span{font-size:10px}}
 @media(max-width:360px){.delivery-rates{grid-template-columns:1fr}.qty-row{gap:8px}.share{padding:10px 12px;font-size:12px}}
+
+/* SASTIFY Apple-inspired Product Details refresh */
+:root{--blue:#0866ff;--ink:#101828;--muted:#7b8494;--line:rgba(20,35,60,.09);--bg:#f5f6f8}
+body{background:linear-gradient(180deg,#f8faff 0%,#f3f5f9 52%,#f5f6f8 100%);-webkit-font-smoothing:antialiased}
+.top{height:64px;background:rgba(255,255,255,.82);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(20,35,60,.07);box-shadow:0 6px 24px rgba(20,35,60,.035)}
+.brand{font-size:23px;letter-spacing:-1.15px}.back{font-size:13px;padding:10px 14px;border-radius:999px;background:#edf4ff}
+.wrap{margin-top:24px}.crumb{font-size:12px;letter-spacing:.01em;color:#8a93a2}
+.gallery,.details,.about{border:1px solid rgba(255,255,255,.92);border-radius:24px;box-shadow:0 12px 40px rgba(28,45,75,.065),0 2px 8px rgba(28,45,75,.025)}
+.gallery{padding:16px;background:rgba(255,255,255,.9)}.main-photo{border-radius:18px;background:linear-gradient(145deg,#f7f9fc,#eef2f7)}
+.thumb{border-radius:14px;background:#f2f4f8}.thumb.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,102,255,.1)}
+.details{padding:26px;background:rgba(255,255,255,.96)}.title{font-size:clamp(24px,3vw,32px);font-weight:780;letter-spacing:-.9px;line-height:1.16}
+.price{font-size:32px;letter-spacing:-1.1px}.compare{font-size:16px}.stock{border-radius:999px;padding:8px 13px;background:#eaf8f0}
+.option{margin-top:23px}.option label{font-size:13px;color:#667085;letter-spacing:.015em;margin-bottom:11px}
+.chip{border:1px solid #e4e8ef;background:#f8f9fb;border-radius:999px;padding:10px 17px;font-weight:650;transition:.18s ease}
+.chip.selected{border-color:var(--blue);background:#eaf2ff;color:#075ce5;box-shadow:0 0 0 3px rgba(8,102,255,.08)}
+.qty-control{border:1px solid #e5e9f0;border-radius:999px;padding:4px;background:#f7f8fa}.qty-control button{border-radius:50%;width:34px;height:34px;background:#fff;color:#344054;box-shadow:0 1px 3px rgba(16,24,40,.08)}.qty-control input{background:transparent}
+.share{border:0;background:#f0f5ff;color:#075ce5;border-radius:999px;padding:11px 16px}
+.total{margin:22px 0;padding:17px 18px;border:1px solid #e3edff;border-radius:18px;background:linear-gradient(135deg,#f5f9ff,#edf4ff)}.total strong{font-size:25px;letter-spacing:-.6px}
+.actions{grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.actions button{min-height:50px;border-radius:16px;padding:13px 12px;font-size:13px;font-weight:750;border:1px solid #e5e9f0;background:#f8f9fb;color:#27364b;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.actions button:active,.share:active,.chip:active{transform:scale(.975)}
+.actions .order{background:linear-gradient(180deg,#1478ff,#0663ed);border-color:#0663ed;color:white;box-shadow:0 7px 16px rgba(8,102,255,.2)}
+.actions .add-cart{background:#101828;color:#fff;border-color:#101828;box-shadow:0 7px 16px rgba(16,24,40,.13)}
+.actions .favorite{background:#fff;border-color:#e8eaf0}.actions .favorite.active{color:#e11d48;border-color:#ffd5df;background:#fff5f7}
+.actions #inboxButton{background:#f0f5ff;border-color:#e1ebff;color:#075ce5}
+.about{padding:23px;background:#fff}.about h2{font-size:19px;letter-spacing:-.4px}.description{color:#596579;line-height:1.85}
+.sellerline{color:#8992a1}.sellerline a{color:#0866ff}
+.bottom{background:rgba(255,255,255,.82);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-top:1px solid rgba(20,35,60,.08);padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+.tab{background:transparent;border-radius:14px;min-height:49px;gap:4px;transition:background .16s,color .16s}.tab svg{width:22px;height:22px;stroke-width:1.85}.tab span{font-size:10px;font-weight:650;letter-spacing:.01em}.tab:active{background:#eef4ff}.tab.active{color:#0866ff}
+.sastify-global-footer{background:rgba(255,255,255,.8);border-top:1px solid rgba(20,35,60,.07)}
+@media(max-width:760px){.wrap{width:calc(100% - 20px);margin-top:12px}.product-layout{gap:10px}.gallery{padding:9px;border-radius:21px}.details{padding:19px 16px;border-radius:21px}.main-photo{border-radius:15px;max-height:430px}.title{font-size:24px}.price{font-size:30px}.about{padding:19px 17px;border-radius:21px}.actions{grid-template-columns:1fr 1fr;gap:9px}.actions button{min-height:49px;border-radius:15px;font-size:12px}.bottom-inner{gap:3px}.tab{min-height:48px}.tab span{font-size:10px}}
+@media(min-width:761px){.product-layout{gap:28px}.gallery{position:sticky;top:84px}}
 </style><link rel="icon" type="image/svg+xml" href="/app-icon.svg?v=global-1">
 <link rel="apple-touch-icon" href="/app-icon.svg?v=global-1">
 <link rel="shortcut icon" href="/app-icon.svg?v=global-1">
