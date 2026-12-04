@@ -53,14 +53,16 @@ self.addEventListener('push', event => {
     payload = { body: event.data ? event.data.text() : '' };
   }
 
-  const title = payload.title || 'SASTIFY';
+  const title = String(payload.title || 'SASTIFY').slice(0, 100);
   const options = {
-    body: payload.body || 'You have a new notification.',
+    body: String(payload.body || 'You have a new notification.').slice(0, 240),
     icon: payload.icon || '/app-icon.svg',
     badge: payload.badge || '/app-icon.svg',
     tag: payload.tag || 'sastify-notification',
-    data: { url: payload.url || '/' },
-    renotify: Boolean(payload.renotify)
+    data: { url: payload.url || '/', notificationId: payload.notification_id || null },
+    renotify: Boolean(payload.renotify),
+    timestamp: Number(payload.timestamp) || Date.now(),
+    ...(payload.image ? { image: payload.image } : {})
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
