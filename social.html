@@ -70,7 +70,7 @@ button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transpar
 @media(min-width:900px){.wrap{margin-top:22px}.post{padding:22px 24px 16px}.quick{padding:16px 19px}}
 @media(max-width:560px){.top-main{min-height:62px;padding:7px 12px;grid-template-columns:auto minmax(0,1fr) auto;gap:9px}.brand{font-size:24px;letter-spacing:-1.2px}.search{height:40px;padding-left:10px;gap:5px}.search input{font-size:12px}.search button{padding:7px 9px;font-size:11px}.menuBtn{width:36px;height:40px}.menuBtn svg{width:27px}.menu{top:68px;right:9px}.wrap{width:calc(100% - 16px);margin:10px auto 20px}.quick{padding:11px;border-radius:17px}.quick-action{min-height:48px;padding:7px 9px;font-size:13px;gap:8px}.quick-action svg{width:25px;height:25px}.composer{gap:8px;margin-top:10px}.avatar{width:38px;height:38px}.composer-trigger{height:43px;font-size:14px;padding:0 13px}.plus{width:43px;height:43px}.feed{margin-top:13px;gap:13px}.post{border-radius:19px;padding:14px 13px 12px}.post-head{gap:9px}.post-avatar{width:47px;height:47px}.post-author b{font-size:15px}.post-meta{font-size:11px}.post-text{font-size:17px;margin:15px 0 11px}.post-media{border-radius:17px;max-height:520px}.post-stats{font-size:12px;padding:11px 1px 9px}.post-action{min-height:46px;font-size:12px;gap:5px;border-radius:12px}.post-action svg{width:20px;height:20px}.comment-box .avatar{width:34px;height:34px}.comment-input{height:39px;font-size:13px}.bottom-inner{gap:1px}.tab svg{width:25px;height:25px}.tab.profile-tab img{width:34px;height:34px}.tab{font-size:9px}}
 </style>
-<link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=1"></head>
+<link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=2"><style id="sastify-social-tabs-final-fix">.bottom-inner>a.profile-tab span,.social-bottom-inner>a:has(img) span{display:none!important}.bottom-inner>a.profile-tab,.social-bottom-inner>a:has(img){gap:0!important}.bottom-inner>a.active,.social-tab.active,.bottom a.active{background:transparent!important;box-shadow:none!important;border-radius:0!important}.bottom-inner>a.active::after,.social-tab.active::after,.bottom a.active::after{display:none!important;content:none!important}</style></head>
 <body>
 <header class="top"><div class="top-main">
 <a class="brand" href="/social.html">SASTIFY</a>
@@ -100,7 +100,7 @@ button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transpar
 <nav class="bottom" aria-label="Social navigation"><div class="bottom-inner">
 <a class="tab active" href="/social.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
 <a class="tab" href="/friends.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 2.7-5.7 6.5-5.7s6 2 6.5 5.7M17 5.5a3.5 3.5 0 0 1 0 6.8M17 15c2.5.5 4 2 4.5 5"/></svg><span>Friends</span></a>
-<a class="tab profile-tab" href="/profile.html?from=social" aria-label="Your profile"><img id="tabAvatar" alt="Profile"><span>Profile</span></a>
+<a class="tab profile-tab" href="/profile.html?from=social" aria-label="Your profile"><img id="tabAvatar" alt="Profile"></a>
 <a class="tab" href="/messenger.html"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.1 2 1.5 6.3 1.5 11.7c0 3 1.4 5.6 3.8 7.4V22l3.5-1.9c1 .3 2.1.5 3.2.5 5.8 0 10.5-4.3 10.5-9.6S17.8 2 12 2Zm1.1 12.9-2.7-2.9-5.2 2.9 5.7-6.1 2.8 2.9 5.1-2.9-5.7 6.1Z"/></svg><span>Messenger</span></a>
 <a class="tab" href="/notifications.html"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notification</span></a>
 </div></nav>
@@ -153,4 +153,4 @@ $('logout').onclick=async()=>{try{await window.SASTIFY_AUTH.logout()}catch(_){}l
 init();
 })();
 </script>
-</body></html>
+<script src="/assets/sastify-social-avatar.js?v=1" defer></script></body></html>
