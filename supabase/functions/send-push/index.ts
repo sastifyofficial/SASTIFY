@@ -8,7 +8,7 @@ const cors = {
 };
 
 const clean = (value: unknown, max = 180) =>
-  String(value ?? "").replace(/[\\u0000-\\u001f\\u007f]/g, " ").trim().slice(0, max);
+  String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 
 function buildNotification(body: Record<string, unknown>) {
   const type = clean(body.type || "general", 40).toLowerCase();
@@ -50,7 +50,7 @@ function buildNotification(body: Record<string, unknown>) {
   const preview = privatePreview ? "You have a new message." : (message || fallback);
   return {
     title,
-    body: clean(body.body && body.message ? body.body : preview, 240),
+    body: clean(preview, 240),
     url: target,
     icon: "/app-icon.svg",
     badge: "/app-icon.svg",
