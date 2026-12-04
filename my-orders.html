@@ -75,7 +75,7 @@ async function loadOrders(){
  try{
   if(!session?.user?.id){location.replace('/login.html?returnTo='+encodeURIComponent('/my-orders.html'));return}
   const rows=await api('/rest/v1/shop_orders?select=id,order_number,total_bdt,payment_method,payment_status,order_status,created_at,shipping_name,shipping_phone,shipping_address,buyer_id&buyer_id=eq.'+encodeURIComponent(session.user.id)+'&order=created_at.desc&limit=100');
-  if(!rows?.length){$('orders').innerHTML='<div class="empty"><div class="empty-icon">🛍️</div><b>No orders yet</b>Your ordered products and delivery updates will appear here.<a class="shop-btn" href="/shop.html">Explore Shop</a></div>';return}
+  if(!rows?.length){$('orders').innerHTML='<div class="empty"><div class="empty-icon"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.5-5h-15z"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></div><b>No orders yet</b>Your ordered products and delivery updates will appear here.<a class="shop-btn" href="/shop.html">Explore Shop</a></div>';return}
   const ids=rows.map(o=>o.id),items=await api('/rest/v1/shop_order_items?select=id,order_id,product_id,product_title,unit_price_bdt,quantity,line_total_bdt,selected_color,selected_size&order_id=in.'+encodeURIComponent('('+ids.join(',')+')'));
   const pids=[...new Set((items||[]).map(i=>i.product_id).filter(Boolean))];let pmap={};
   if(pids.length){const ps=await api('/rest/v1/shop_products?select=id,image_url,image_urls&id=in.'+encodeURIComponent('('+pids.join(',')+')'));(ps||[]).forEach(p=>pmap[p.id]=p)}
