@@ -57,3 +57,35 @@ main.wrap,.wrap,main.container,.container,.page-wrap,.page-content,.main-content
   padding-left:12px!important;padding-right:12px!important;
  }
 }
+
+/* SASTIFY Social: normalize every page header to the full viewport */
+.top,.nav{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+ box-sizing:border-box!important;padding-left:clamp(12px,2.2vw,24px)!important;
+ padding-right:clamp(12px,2.2vw,24px)!important;
+}
+.top-main,.topline{
+ width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+ min-width:0!important;box-sizing:border-box!important;
+}
+.top-main{grid-template-columns:auto minmax(0,1fr) auto!important}
+.topline{display:flex!important;align-items:center!important;justify-content:space-between!important}
+.top .brand,.nav .brand,.topline .brand,.topline .heading{
+ min-width:0!important;flex:0 1 auto!important;white-space:nowrap!important;
+}
+.top .brand,.nav .brand,.topline .brand{font-size:clamp(21px,2.4vw,27px)!important;line-height:1.15!important}
+.top .back{flex:0 0 auto!important;white-space:nowrap!important;font-size:13px!important}
+.top .menuBtn,.top .hamb,.nav .menuBtn,.topline .menuBtn,.topline .hamb{
+ width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+ padding:0!important;display:grid!important;place-items:center!important;flex:0 0 42px!important;
+}
+.top .menuBtn svg,.top .hamb svg,.nav .menuBtn svg,.topline .menuBtn svg,.topline .hamb svg{
+ width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important;
+}
+.top .search,.top .searchbar{min-width:0!important}
+@media(max-width:560px){
+ .top,.nav{padding-left:12px!important;padding-right:12px!important}
+ .top-main{gap:9px!important}
+ .top .brand,.nav .brand,.topline .brand{font-size:22px!important;letter-spacing:-.8px!important}
+ .top .back{font-size:12px!important}
+}
