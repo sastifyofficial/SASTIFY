@@ -11,3 +11,15 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .bottom-inner>a span,.social-tab span,.bottom a span{display:block!important;max-width:100%!important;font-size:10px!important;line-height:12px!important;font-weight:650!important;overflow:visible!important;text-overflow:clip!important}
 @media(min-width:700px){.bottom-inner>a,.social-tab,.bottom a{min-height:59px!important;height:59px!important}.bottom-inner>a svg,.social-tab svg,.bottom a svg{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important}}
 @media(max-width:360px){.bottom-inner>a span,.social-tab span,.bottom a span{font-size:9px!important}.bottom-inner>a,.social-tab,.bottom a{min-height:55px!important;height:55px!important}}
+
+/* Final shared Social navigation geometry */
+.bottom,.social-bottom{padding:5px max(8px,env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom))!important}
+.bottom-inner,.social-bottom-inner{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important}
+.bottom-inner>a,.social-tab,.bottom a{height:61px!important;min-height:61px!important;gap:3px!important;padding:3px 1px!important}
+.bottom-inner>a svg,.social-tab svg,.bottom a svg{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;max-width:25px!important;max-height:25px!important}
+.bottom-inner>a span,.social-tab span,.bottom a span{display:block!important;font-size:10px!important;line-height:12px!important;font-weight:650!important}
+.bottom-inner>a.profile-tab,.social-tab.profile-tab,.bottom a.profile-tab{gap:2px!important}
+.bottom-inner>a.profile-tab img,.social-tab.profile-tab img,.bottom a.profile-tab img{width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;max-width:29px!important;max-height:29px!important;opacity:0;transition:none!important}
+.bottom-inner>a.profile-tab img.avatar-ready,.social-tab.profile-tab img.avatar-ready,.bottom a.profile-tab img.avatar-ready{opacity:1}
+.bottom-inner>a.active,.social-tab.active,.bottom a.active{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.bottom-inner>a.active::after,.social-tab.active::after,.bottom a.active::after{content:none!important;display:none!important}
