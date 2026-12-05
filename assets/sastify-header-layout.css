@@ -1,0 +1,36 @@
+/* SASTIFY shared header and control alignment — Social + Shop */
+:root{--sastify-control-size:42px}
+html,body{max-width:100%;overflow-x:hidden}
+header.top,header.nav,.top,.nav{
+ width:100%!important;max-width:none!important;box-sizing:border-box!important;
+ margin-left:0!important;margin-right:0!important;
+}
+header.top,.top{padding-left:clamp(12px,2.2vw,28px)!important;padding-right:clamp(12px,2.2vw,28px)!important}
+header.nav,.nav{padding-left:clamp(12px,2.2vw,28px)!important;padding-right:clamp(12px,2.2vw,28px)!important}
+.top-main,.top-inner,.topline,.top-actions{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;
+}
+.top-main{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important}
+.top-inner,.topline{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,1.5vw,18px)!important}
+.top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important}
+.brand,.logo,.wordmark{flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important;line-height:1.15!important;font-size:clamp(21px,2.5vw,28px)!important;letter-spacing:-.045em!important}
+.top-title,.heading{min-width:0!important}
+.top .back,.top a.back,.top-inner .back{flex:0 0 auto!important;white-space:nowrap!important;font-size:13px!important}
+header.top button,header.nav button,.top button,.nav button,.menuBtn,.menu-button,.menuButton,.hamb{
+ box-sizing:border-box!important;min-width:var(--sastify-control-size)!important;
+ min-height:var(--sastify-control-size)!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+}
+header.top button svg,header.nav button svg,.top button svg,.nav button svg,
+.menuBtn svg,.menu-button svg,.menuButton svg,.hamb svg{
+ width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;flex:none!important;
+}
+.top .search,.top .searchbar,.top .searchbox{min-width:0!important;max-width:100%!important}
+@media(max-width:560px){
+ header.top,.top,header.nav,.nav{padding-left:12px!important;padding-right:12px!important}
+ .top-main{grid-template-columns:auto minmax(0,1fr) auto!important;gap:8px!important}
+ .brand,.logo,.wordmark{font-size:21px!important;letter-spacing:-.8px!important}
+ .top .back,.top a.back,.top-inner .back{font-size:12px!important;padding:8px 10px!important}
+ header.top button,header.nav button,.top button,.nav button,.menuBtn,.menu-button,.menuButton,.hamb{min-width:40px!important;min-height:40px!important}
+}
