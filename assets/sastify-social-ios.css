@@ -1,0 +1,18 @@
+/* SASTIFY Social — unified iPhone-inspired interface */
+:root{--sastify-ios-blue:#0866ff;--sastify-ios-ink:#172033;--sastify-ios-muted:#778397;--sastify-ios-line:#e8edf4;--sastify-ios-surface:#fff;--sastify-ios-bg:#f5f7fb}
+html{ -webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",sans-serif!important;color:var(--sastify-ios-ink)}
+button,input,textarea,select{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:where(.top,.nav,header.top,header.nav){background:rgba(255,255,255,.92)!important;-webkit-backdrop-filter:saturate(180%) blur(22px)!important;backdrop-filter:saturate(180%) blur(22px)!important;border-bottom:1px solid rgba(20,35,60,.09)!important}
+:where(.brand,.heading){letter-spacing:-.045em!important;font-weight:800!important}
+:where(.hamb,.menuBtn,.menu-button,.menuBtn,.icon-btn){border:1px solid rgba(20,35,60,.08)!important;border-radius:14px!important;background:#f4f6fa!important;box-shadow:0 1px 2px rgba(20,35,60,.04)!important}
+:where(.wrap,.container,.page-wrap){box-sizing:border-box}
+:where(.card,.post,.section,.person,.request-card,.suggestion-card,.friend,.notification,.notice,.empty){border-radius:18px}
+:where(input,textarea,select,.searchbar,.search){border-radius:14px}
+:where(button,.action,.pill){transition:background-color .16s ease,transform .16s ease,box-shadow .16s ease}
+:where(button,.action):active{transform:scale(.98)}
+:where(.action.primary,.searchbar button){background:var(--sastify-ios-blue)!important;border-radius:12px!important;box-shadow:0 2px 6px rgba(8,102,255,.16)}
+:where(.menu,.friends-menu,.accountMenu){border:1px solid rgba(20,35,60,.08)!important;border-radius:18px!important;box-shadow:0 16px 42px rgba(20,35,60,.14)!important;overflow:hidden}
+:where(.bottom,.social-bottom){background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:saturate(180%) blur(24px)!important;backdrop-filter:saturate(180%) blur(24px)!important;border-top:1px solid rgba(20,35,60,.09)!important}
+@media(min-width:1000px){body{scrollbar-gutter:stable}}
