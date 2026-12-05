@@ -18,7 +18,9 @@ drop policy if exists social_friend_requests_send_own on public.social_friend_re
 create policy social_friend_requests_send_own on public.social_friend_requests for insert to authenticated with check(sender_id=auth.uid() and status='pending');
 drop policy if exists social_friend_requests_update_participant on public.social_friend_requests;
 create policy social_friend_requests_update_participant on public.social_friend_requests for update to authenticated using(sender_id=auth.uid() or receiver_id=auth.uid()) with check((sender_id=auth.uid() and status in ('pending','cancelled')) or (receiver_id=auth.uid() and status in ('accepted','declined')));
-grant select,insert,update on public.social_friend_requests to authenticated;
+grant select,insert,update,delete on public.social_friend_requests to authenticated;
+drop policy if exists social_friend_requests_remove_accepted on public.social_friend_requests;
+create policy social_friend_requests_remove_accepted on public.social_friend_requests for delete to authenticated using(status='accepted' and (sender_id=auth.uid() or receiver_id=auth.uid()));
 revoke all on public.social_friend_requests from anon;
 
 create table if not exists public.social_conversations (
