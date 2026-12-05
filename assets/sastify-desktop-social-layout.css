@@ -1,0 +1,29 @@
+/* SASTIFY desktop three-column Social layout. Mobile keeps the existing app layout. */
+.desktop-social-layout{display:block;min-height:0}
+.desktop-social-sidebar{display:none}
+@media(min-width:1000px){
+ html,body{height:100%;overflow:hidden!important}
+ body{display:flex!important;flex-direction:column!important;min-height:100vh!important;padding-bottom:0!important}
+ body>.top,body>header.nav{flex:0 0 auto!important;position:relative!important;top:auto!important}
+ .desktop-social-layout{display:grid!important;grid-template-columns:minmax(220px,260px) minmax(420px,1fr) minmax(220px,280px)!important;gap:22px!important;width:100%!important;max-width:1600px!important;margin:0 auto!important;padding:16px 22px 0!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+ .desktop-social-sidebar{display:block!important;min-width:0!important;height:100%!important;overflow:hidden!important;align-self:stretch!important}
+ .desktop-social-center{min-width:0!important;height:100%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important;padding:0 2px 28px!important}
+ .desktop-social-center>.wrap{width:100%!important;max-width:100%!important;margin:0 auto 24px!important;padding:0!important}
+ .desktop-side-card{background:#fff;border:1px solid #e7edf5;border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 3px 14px rgba(20,44,80,.035)}
+ .desktop-side-title{font-size:14px;font-weight:850;color:#202b3b;margin:0 0 12px}
+ .desktop-side-link{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;color:#334155;font-size:14px;font-weight:700;text-decoration:none}
+ .desktop-side-link:hover{background:#f2f6fc}
+ .desktop-side-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#edf4ff;color:#0866ff;font-size:17px;flex:none}
+ .desktop-side-muted{font-size:12px;line-height:1.55;color:#78869a}
+ .desktop-social-layout .bottom{position:fixed!important;left:0!important;right:0!important;bottom:0!important}
+ .desktop-social-layout .bottom-inner{width:min(760px,100%)!important}
+ body>.bottom{flex:0 0 auto!important}
+}
+@media(min-width:1000px) and (max-width:1180px){
+ .desktop-social-layout{grid-template-columns:minmax(190px,220px) minmax(380px,1fr) minmax(190px,220px)!important;gap:14px!important;padding-left:14px!important;padding-right:14px!important}
+}
+@media(max-width:999px){
+ .desktop-social-layout{display:block!important}
+ .desktop-social-sidebar{display:none!important}
+ .desktop-social-center{height:auto!important;overflow:visible!important}
+}
