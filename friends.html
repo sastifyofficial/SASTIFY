@@ -36,4 +36,4 @@ $('toggleSearch').onclick=()=>{$('searchBox').hidden=!$('searchBox').hidden;if(!
 $('friendSearch').oninput=draw;document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('requestsSection').hidden=active!=='requests';$('suggestionsSection').hidden=active!=='suggestions';$('friendsSection').hidden=active!=='friends'});
 (async()=>{session=await window.SASTIFY_AUTH.getSession();if(!session?.access_token){location.replace('/login.html?returnTo=/friends.html');return}me=session.user.id;await refresh()})();
 })();
-</script><script src="/assets/sastify-social-avatar.js?v=2" defer></script></body></html>
+</script><script src="/assets/sastify-social-avatar.js?v=3"></script></body></html>
