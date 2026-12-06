@@ -365,6 +365,11 @@ body{background:#f2f5fa}
  }
 }
 
+/* Fast category thumbnails: reserve space and paint instantly while photos load */
+.cat-picture,.cat-picture .cat-photo{background:#f2f5f9!important}
+.cat-picture .cat-photo>img{background:#f2f5f9!important;content-visibility:visible}
+.cat-picture .cat-photo-fallback{background:#f2f5f9!important}
+
 </style><link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"></head>
 <body>
 <header class="top">
@@ -532,7 +537,7 @@ function categoryPictureHtml(c){
  const id=(photos.find(x=>x[0].test(n))||[])[1]||'photo-1542291026-7eec264c27ff';
  const src=photo||('https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=480&h=480&q=85');
  const fallback=categoryIconSvg(name);
- return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="cat-photo-fallback" style="display:none">'+fallback+'</span></span>';
+ return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="cat-photo-fallback" style="display:none">'+fallback+'</span></span>';
 }
 async function loadCategories(){
  let loadError=null;
