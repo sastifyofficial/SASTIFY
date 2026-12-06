@@ -189,13 +189,15 @@ function media(p){if(!p.media_url)return'';const u=esc(p.media_url);return p.med
 function initPinnedDetails(){
  const host=$('pinnedProfileDetails'),groups=document.querySelector('.s-about-groups');
  const meta=session.user.user_metadata||{};
+ const privacy=meta.about_privacy||{};
  const pinned=Array.isArray(meta.pinned_about_fields)?meta.pinned_about_fields:[];
  const map={birthday:'profileBirthday',gender:'profileGender',pronouns:'aboutPronouns',languages:'aboutLanguages',relationship:'aboutRelationship',interests:'aboutInterests',workplace:'aboutWork',jobTitle:'aboutJob',college:'aboutCollege',school:'aboutSchool',education:'aboutEducation',city:'aboutCity',hometown:'aboutHometown',country:'aboutCountry',mobile:'profilePhone',website:'aboutWebsite',socialLinks:'aboutSocialLinks'};
  const items=pinned.map(key=>{const el=$(map[key]);return el&&el.textContent.trim()&&el.textContent.trim()!=='Not added'?{label:el.parentElement.querySelector('span')?.textContent||key,value:el.textContent.trim()}:null}).filter(Boolean);
  host.innerHTML=items.map(x=>'<span class="pinned-detail"><b>'+esc(x.label)+'</b> '+esc(x.value)+'</span>').join('');
  host.hidden=!items.length;
  // Hide every field that has no value, and hide its category when it becomes empty.
- document.querySelectorAll('.s-about-grid>div').forEach(box=>{const b=box.querySelector('b');box.hidden=!b||!b.textContent.trim()||b.textContent.trim()==='Not added'});
+ const fieldPrivacy={email:'email',mobile:'mobile',website:'website',socialLinks:'socialLinks',gender:'gender',pronouns:'pronouns',languages:'languages',workplace:'workplace',jobTitle:'jobTitle',school:'school',education:'education',country:'country',city:'city',hometown:'hometown',college:'college',relationship:'relationship',birthday:'birthday',family:'family',bio:'bio',interests:'interests'};
+ document.querySelectorAll('.s-about-grid>div').forEach(box=>{const b=box.querySelector('b');const key=Object.keys(fieldPrivacy).find(k=>fieldPrivacy[k]===b?.id || (k==='email'&&b?.id==='profileEmail') || (k==='mobile'&&b?.id==='profilePhone'));const privateHidden=key&&privacy[key]==='only_me'&&session.user.id!==uid;box.hidden=!b||!b.textContent.trim()||b.textContent.trim()==='Not added'||!!privateHidden});
  document.querySelectorAll('.s-about-group').forEach(group=>{group.hidden=!group.querySelector('.s-about-grid>div:not([hidden])')});
  const more=$('aboutSeeMore');
  if(more){
