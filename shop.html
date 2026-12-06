@@ -328,6 +328,14 @@ body{background:#f2f5fa}
 }
 @media(prefers-reduced-motion:reduce){.cat-picture,.cat{transition:none!important;animation:none!important}}
 
+/* Real product photography for marketplace category tiles */
+.cat-picture{overflow:hidden!important}
+.cat-fallback.cat-photo{position:relative;display:grid!important;place-items:center!important;background:#f7f8fa!important;color:#53657d!important;overflow:hidden!important}
+.cat-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;padding:0!important;border-radius:inherit!important;background:#f7f8fa!important}
+.cat-photo-fallback{position:absolute;inset:0;display:grid;place-items:center;background:#f5f7fa}
+.cat-photo-fallback .category-line-icon{width:30px;height:30px;opacity:.65}
+.categories-page-grid .cat-photo>img{border-radius:inherit!important}
+
 </style><link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"></head>
 <body>
 <header class="top">
@@ -468,7 +476,10 @@ function categoryIconSvg(name){
 }
 function categoryPictureHtml(c){
  const name=String(c?.name||'Product category').trim();
- return '<span class="cat-fallback" role="img" aria-label="'+esc(name)+'">'+categoryIconSvg(name)+'</span>';
+ const photo=String(c?.image_url||'').trim();
+ const fallback=categoryIconSvg(name);
+ const src=photo||('https://loremflickr.com/320/320/'+encodeURIComponent(name.replace(/&/g,' ').replace(/[^a-z0-9 ]/gi,' ').trim().replace(/\\s+/g,',')));
+ return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="cat-photo-fallback" style="display:none">'+fallback+'</span></span>';
 }
 async function loadCategories(){
  let loadError=null;
