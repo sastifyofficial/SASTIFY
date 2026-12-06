@@ -336,6 +336,15 @@ body{background:#f2f5fa}
 .cat-photo-fallback .category-line-icon{width:30px;height:30px;opacity:.65}
 .categories-page-grid .cat-photo>img{border-radius:inherit!important}
 
+/* Ensure actual category product photographs render edge-to-edge */
+.cat-picture{overflow:hidden!important;position:relative!important;background:#fff!important}
+.cat-picture .cat-fallback.cat-photo{display:block!important;position:relative!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#fff!important}
+.cat-picture .cat-photo>img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;padding:0!important;border:0!important;border-radius:inherit!important;background:#fff!important}
+.cat-picture .cat-photo-fallback{position:absolute;inset:0;display:grid;place-items:center;background:#f4f6fa}
+.categories-page-grid .cat-picture{width:76px!important;height:76px!important;border-radius:18px!important}
+.categories-page-grid .cat-picture .cat-photo>img{object-fit:cover!important}
+@media(max-width:560px){.categories-page-grid .cat-picture{width:68px!important;height:68px!important}}
+
 </style><link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"></head>
 <body>
 <header class="top">
@@ -476,10 +485,34 @@ function categoryIconSvg(name){
 }
 function categoryPictureHtml(c){
  const name=String(c?.name||'Product category').trim();
+ const n=name.toLowerCase();
+ const photos=[
+  [/fashion|clothing|apparel|garment|dress|shirt/,'photo-1521572163474-6864f9cf17ab'],
+  [/mobile|electronics|computer|laptop|phone|gadget/,'photo-1511707171634-5f897ff02aa9'],
+  [/home|kitchen|cookware|furniture|decor/,'photo-1556911220-bff31c812dba'],
+  [/beauty|personal care|cosmetic|skin|hair|perfume/,'photo-1596462502278-27bfdc403348'],
+  [/grocery|food|supermarket/,'photo-1542838132-92c53300491e'],
+  [/book|stationery|education|office/,'photo-1544947950-fa07a98d237f'],
+  [/rice|grain|pulse|lentil/,'photo-1586201375761-83865001e31c'],
+  [/vegetable|produce/,'photo-1540420773420-3366772f4999'],
+  [/fruit/,'photo-1610832958506-aa56368176cf'],
+  [/spice|masala/,'photo-1596040033229-a9821ebd058d'],
+  [/fish|seafood/,'photo-1510130387422-82bed34b37e9'],
+  [/meat|poultry|chicken|beef/,'photo-1607623814075-e51df1bdc82f'],
+  [/watch|clock/,'photo-1523275335684-37898b6baf30'],
+  [/shoe|footwear|sandal/,'photo-1542291026-7eec264c27ff'],
+  [/bag|luggage/,'photo-1553062407-98eeb64c6a62'],
+  [/jewellery|jewelry|accessor/,'photo-1611652022419-a9419f74343d'],
+  [/baby|toy|kids|child/,'photo-1566576912321-d58ddd7a6088'],
+  [/sport|fitness|gym/,'photo-1517836357463-d25dfeac3438'],
+  [/pet|animal/,'photo-1583337130417-3346a1be7dee'],
+  [/automotive|car|vehicle|motorcycle/,'photo-1492144534655-ae79c964c9d7']
+ ];
  const photo=String(c?.image_url||'').trim();
+ const id=(photos.find(x=>x[0].test(n))||[])[1]||'photo-1542291026-7eec264c27ff';
+ const src=photo||('https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=480&h=480&q=85');
  const fallback=categoryIconSvg(name);
- const src=photo||('https://loremflickr.com/320/320/'+encodeURIComponent(name.replace(/&/g,' ').replace(/[^a-z0-9 ]/gi,' ').trim().replace(/\\s+/g,',')));
- return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="cat-photo-fallback" style="display:none">'+fallback+'</span></span>';
+ return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="cat-photo-fallback" style="display:none">'+fallback+'</span></span>';
 }
 async function loadCategories(){
  let loadError=null;
