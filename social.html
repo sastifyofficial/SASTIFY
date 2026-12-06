@@ -111,7 +111,7 @@ button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transpar
 <div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card">
 <div class="modal-head"><b id="modalTitle">Create post</b><button class="close" id="closeModal" aria-label="Close">×</button></div>
 <textarea id="postText" maxlength="5000" placeholder="What's on your mind?"></textarea>
-<div class="file-row"><span>Add photo or video</span><input id="postFile" type="file" accept="image/*,video/*"></div>
+<div class="file-row"><span>Add photo or video</span><input id="postFile" type="file" accept="image/*,video/*" data-sastify-crop data-crop-ratio="free"></div>
 <div class="status" id="postStatus"></div><button class="publish" id="publishPost">Post</button>
 </div></div>
 <script>
@@ -157,4 +157,4 @@ $('logout').onclick=async()=>{try{await window.SASTIFY_AUTH.logout()}catch(_){}l
 init();
 })();
 </script>
-<script src="/assets/sastify-social-avatar.js?v=2"></script></body></html>
+<script src="/assets/sastify-social-avatar.js?v=2"></script><script src="/assets/sastify-media-editor.js?v=1"></script></body></html>
