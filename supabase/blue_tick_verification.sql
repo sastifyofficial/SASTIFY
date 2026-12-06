@@ -56,7 +56,7 @@ create or replace function public.blue_tick_apply(
  p_transaction_id text,p_payment_proof_url text default null
 ) returns jsonb language plpgsql security definer set search_path=''
 as $$
-declare actor uuid:=auth.uid(); fee integer; app_id uuid;
+declare actor uuid:=auth.uid(); fee integer; app_id uuid; receiving_number text;
 begin
  if actor is null then raise exception 'Please sign in to apply' using errcode='42501'; end if;
  if exists(select 1 from public.blue_tick_applications a where a.user_id=actor and a.status='pending') then
