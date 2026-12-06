@@ -87,8 +87,8 @@ body{padding-bottom:82px}.bottom{position:fixed;left:0;right:0;bottom:0;z-index:
 </section>
 </aside><div class="desktop-social-center"><main class="wrap profile-redesign-stage" aria-label="My profile">
 <section class="s-profile-card">
- <div class="s-cover" id="profileCover"><a class="s-edit s-cover-edit" href="/settings.html" aria-label="Edit cover photo">✎</a></div>
- <div class="s-profile-head"><div class="s-avatar-wrap"><img class="s-avatar" id="profileAvatarVisible" alt=""><a class="s-edit s-avatar-edit" href="/settings.html" aria-label="Edit profile photo">✎</a></div>
+ <div class="s-cover" id="profileCover"><a class="s-edit s-cover-edit" href="/settings.html" aria-label="Edit cover photo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></a></div>
+ <div class="s-profile-head"><div class="s-avatar-wrap"><img class="s-avatar" id="profileAvatarVisible" alt=""><a class="s-edit s-avatar-edit" href="/settings.html" aria-label="Edit profile photo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></a></div>
  <h1 class="s-name"><span id="profileDisplayName">SASTIFY Member</span><span class="s-verified" id="profileVerified" aria-label="Verified" hidden><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#0866ff" stroke-width="2"/><path d="m8 12.2 2.6 2.6 5.5-5.7" fill="none" stroke="#0866ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
  <p class="s-handle" id="profileHandle"></p>
  <p class="s-bio" id="profileBio">Welcome to SASTIFY.</p><div class="s-pinned-details" id="pinnedProfileDetails" hidden></div>
@@ -143,6 +143,20 @@ body{padding-bottom:82px}.bottom{position:fixed;left:0;right:0;bottom:0;z-index:
 .about-group-more{display:none!important}.s-about-groups.about-expanded .about-group-more{display:block!important}.about-personal-group{display:block!important}.s-about-groups .about-extra{display:block!important}.s-about-grid>div{position:relative;padding-right:62px}.about-pin{position:absolute;right:9px;top:9px;border:0;background:#edf5ff;color:#0866ff;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer}.about-pin.is-pinned{background:#0866ff;color:#fff}.s-pinned-details{max-width:760px;margin:12px auto 16px;padding:0 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.s-pinned-details[hidden]{display:none}.pinned-detail{display:flex;gap:6px;align-items:center;padding:7px 11px;background:#f1f6ff;border:1px solid #e0ebff;border-radius:12px;font-size:13px;color:#26364d}.pinned-detail b{font-weight:750}.about-see-more{display:block;margin:14px auto 0}
 
 /* Facebook-style one-line About details */
+/* Refined compact profile header */
+.s-profile-card{overflow:hidden}
+.s-cover{height:clamp(145px,24vw,255px)!important;background-position:center 42%!important;border-radius:22px 22px 0 0}
+.s-profile-head{padding:0 20px 18px!important}
+.s-avatar-wrap{width:136px!important;height:136px!important;margin:-66px auto 8px!important;padding:6px!important;z-index:2}
+.s-avatar{border-radius:50%!important;object-fit:cover!important}
+.s-edit{width:36px!important;height:36px!important;border-radius:50%!important;display:grid!important;place-items:center!important;color:#0866ff!important;background:rgba(255,255,255,.96)!important;box-shadow:0 2px 9px rgba(0,0,0,.18)!important;border:1px solid rgba(220,228,238,.9)!important;font-size:0!important}
+.s-edit svg{display:block;width:19px;height:19px}
+.s-cover-edit{right:14px!important;bottom:14px!important}
+.s-avatar-edit{right:0!important;bottom:3px!important}
+.s-name{margin:5px 0 2px!important}
+.s-bio{margin:8px auto 13px!important}
+@media(max-width:560px){.profile-redesign-stage{padding:8px 10px 24px!important}.s-profile-card{border-radius:18px!important}.s-cover{height:150px!important;border-radius:18px 18px 0 0}.s-avatar-wrap{width:118px!important;height:118px!important;margin:-57px auto 7px!important}.s-profile-head{padding:0 14px 14px!important}.s-edit{width:33px!important;height:33px!important}}
+
 /* Flat Facebook-like About list: no cards or label prefixes for contact values */
 .s-about-groups{gap:18px!important}
 .s-about-group{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
