@@ -283,6 +283,51 @@ body{background:#f2f5fa}
 .payment-destination strong{font-size:17px;color:#075fe8;overflow-wrap:anywhere}
 .proof-status{font-size:11px;color:#64748b}
 .payment-proof-card .primary{width:100%}
+/* iPhone-inspired category icons: clean SF-style outline, subtle blue accent */
+.cat-picture{
+ width:62px!important;height:62px!important;flex:0 0 62px!important;
+ border-radius:19px!important;
+ background:linear-gradient(150deg,#ffffff 0%,#f4f6fa 100%)!important;
+ border:1px solid #e6eaf0!important;
+ box-shadow:0 3px 10px rgba(24,42,68,.055),inset 0 1px 0 #fff!important;
+ display:grid!important;place-items:center!important;overflow:hidden;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important
+}
+.cat-fallback{
+ display:grid!important;place-items:center!important;width:100%;height:100%;
+ color:#526b8e!important;background:transparent!important
+}
+.category-line-icon.category-premium-icon{
+ width:34px!important;height:34px!important;
+ stroke:#426b9f!important;stroke-width:1.65!important;
+ fill:none!important;filter:none!important
+}
+.category-line-icon.category-premium-icon [fill="currentColor"]{fill:#dce8f7!important;fill-opacity:.58}
+.cat{gap:9px!important;color:#394657!important;font-weight:650!important;letter-spacing:-.18px}
+.cat-name{font-size:12px!important;line-height:1.3!important;font-weight:650!important;color:#394657!important}
+.cat:hover .cat-picture,.cat.active .cat-picture{
+ transform:translateY(-2px)!important;border-color:#c8d7eb!important;
+ box-shadow:0 6px 14px rgba(36,75,125,.09),inset 0 1px 0 #fff!important
+}
+.cat.active .cat-name{color:#245fa8!important}
+.categories-page-grid .cat{
+ border:1px solid #e9edf3!important;border-radius:19px!important;
+ background:linear-gradient(160deg,#fff,#fbfcfe)!important;
+ box-shadow:0 3px 12px rgba(24,42,68,.035)!important;
+ min-height:126px!important
+}
+.categories-page-grid .cat-picture{width:62px!important;height:62px!important;border-radius:19px!important}
+@media(max-width:560px){
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 9px!important}
+ .home-categories .cat{min-height:104px!important}
+ .categories-page-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+ .categories-page-grid .cat{min-height:118px!important;padding:11px 5px!important}
+ .cat-picture,.categories-page-grid .cat-picture{width:58px!important;height:58px!important;flex-basis:58px!important;border-radius:18px!important}
+ .category-line-icon.category-premium-icon{width:32px!important;height:32px!important}
+ .cat-name{font-size:11.5px!important}
+}
+@media(prefers-reduced-motion:reduce){.cat-picture,.cat{transition:none!important;animation:none!important}}
+
 </style><link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"></head>
 <body>
 <header class="top">
