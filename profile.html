@@ -102,12 +102,12 @@ body{padding-bottom:82px}.bottom{position:fixed;left:0;right:0;bottom:0;z-index:
 <div class="s-about-group about-group-more"><h3>Basic information</h3><div class="s-about-grid">
 <div><span>Gender</span><b id="profileGender">Not added</b></div><div><span>Pronouns</span><b id="aboutPronouns">Not added</b></div><div><span>Languages</span><b id="aboutLanguages">Not added</b></div></div></div>
 <div class="s-about-group about-group-more"><h3>Work and education</h3><div class="s-about-grid">
-<div class="about-extra"><span>Workplace</span><b id="aboutWork">Not added</b></div><div class="about-extra"><span>Job title</span><b id="aboutJob">Not added</b></div><div class="about-extra"><span>College / University</span><b id="aboutCollege">Not added</b></div><div class="about-extra"><span>School</span><b id="aboutSchool">Not added</b></div><div class="about-extra"><span>Education level</span><b id="aboutEducation">Not added</b></div></div></div>
+<div class="about-extra"><span>Workplace</span><b id="aboutWork">Not added</b></div><div class="about-extra"><span>Job title</span><b id="aboutJob">Not added</b></div><div class="about-extra"><span>School</span><b id="aboutSchool">Not added</b></div><div class="about-extra"><span>Education level</span><b id="aboutEducation">Not added</b></div></div></div>
 <div class="s-about-group about-group-more"><h3>Places lived</h3><div class="s-about-grid">
 <div><span>Country</span><b id="aboutCountry">Not added</b></div></div></div>
 <div class="s-about-group about-personal-group"><h3>Personal details</h3><div class="s-about-grid">
-<div><span>Current city</span><b id="aboutCity">Not added</b></div><div><span>Hometown</span><b id="aboutHometown">Not added</b></div><div><span>Birthday</span><b id="profileBirthday">Not added</b></div>
-<div class="about-extra"><span>Relationship status</span><b id="aboutRelationship">Not added</b></div><div class="about-extra"><span>Family members</span><b id="aboutFamily">Not added</b></div><div><span>About me</span><b id="aboutBio">Not added</b></div><div class="about-extra"><span>Interests</span><b id="aboutInterests">Not added</b></div></div></div>
+<div><span>Current city</span><b id="aboutCity">Not added</b></div><div><span>Hometown</span><b id="aboutHometown">Not added</b></div><div><span>College / University</span><b id="aboutCollege">Not added</b></div><div><span>Relationship status</span><b id="aboutRelationship">Not added</b></div>
+<div class="about-extra"><span>Birthday</span><b id="profileBirthday">Not added</b></div><div class="about-extra"><span>Family members</span><b id="aboutFamily">Not added</b></div><div class="about-extra"><span>About me</span><b id="aboutBio">Not added</b></div><div class="about-extra"><span>Interests</span><b id="aboutInterests">Not added</b></div></div></div>
 </div><button class="about-see-more" id="aboutSeeMore" type="button" aria-expanded="false">See more details <span aria-hidden="true">⌄</span></button></div><div class="s-post-composer"><div class="s-composer-title">Create a post</div><textarea id="profilePostText" maxlength="5000" placeholder="What would you like to share?"></textarea><div class="s-composer-tools"><label class="s-upload-label">Photo / Video<input id="profilePostFile" type="file" accept="image/*,video/*"></label><button id="profilePublish" type="button">Post</button></div><p id="profilePostStatus" aria-live="polite"></p></div><div id="profilePostsList" class="s-post-list"><p class="s-empty">Loading posts…</p></div></section>
  <section class="s-profile-panel" id="photos"><div class="s-about"><h2>Photos</h2><div id="profilePhotosGrid" class="s-media-grid"><p class="s-empty">Loading photos…</p></div></div></section>
  <section class="s-profile-panel" id="reels"><div class="s-about"><h2>Reels</h2><div id="profileReelsGrid" class="s-media-grid s-reels-grid"><p class="s-empty">Loading Reels…</p></div></div></section>
@@ -141,6 +141,25 @@ body{padding-bottom:82px}.bottom{position:fixed;left:0;right:0;bottom:0;z-index:
 @media(max-width:560px){.profile-redesign-stage{padding:10px 0 24px!important}.s-profile-card{border-radius:0;border-left:0;border-right:0}.s-cover{height:190px}.s-avatar-wrap{width:132px;height:132px;margin-top:-67px}.s-profile-head{padding-left:15px;padding-right:15px}.s-profile-actions{gap:8px}.s-action{min-width:0;flex:1;padding:12px 8px;font-size:14px}.s-stats{padding:15px 4px}.s-stats b{font-size:22px}.s-about,.s-content-placeholder{padding:19px 15px}}
 </style><style id="sastify-profile-redesign-stage-style">.profile-redesign-stage{min-height:calc(100vh - 180px);margin:0 auto!important}.profile-legacy-data{display:none!important}@media(min-width:1000px){.profile-redesign-stage{min-height:calc(100vh - 170px)}}\n.about-extra{display:none!important}.s-about-groups.about-expanded .about-extra{display:block!important}.about-see-more{margin-top:14px;padding:10px 15px;border:0;border-radius:12px;background:#edf5ff;color:#0866ff;font-size:14px;font-weight:750;cursor:pointer}.about-see-more span{display:inline-block;margin-left:5px;transition:transform .2s}.s-about-groups.about-expanded+.about-see-more span{transform:rotate(180deg)}\n
 .about-group-more{display:none!important}.s-about-groups.about-expanded .about-group-more{display:block!important}.about-personal-group{display:block!important}.s-about-groups .about-extra{display:block!important}.s-about-grid>div{position:relative;padding-right:62px}.about-pin{position:absolute;right:9px;top:9px;border:0;background:#edf5ff;color:#0866ff;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer}.about-pin.is-pinned{background:#0866ff;color:#fff}.s-pinned-details{max-width:760px;margin:12px auto 16px;padding:0 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.s-pinned-details[hidden]{display:none}.pinned-detail{display:flex;gap:6px;align-items:center;padding:7px 11px;background:#f1f6ff;border:1px solid #e0ebff;border-radius:12px;font-size:13px;color:#26364d}.pinned-detail b{font-weight:750}.about-see-more{display:block;margin:14px auto 0}
+
+/* Facebook-style one-line About details */
+.s-about-groups{display:flex;flex-direction:column;gap:12px}
+.s-about-group{padding:14px 16px;border:1px solid #e8edf4;border-radius:16px;background:#fff}
+.s-about-group h3{margin:0 0 8px;font-size:15px;font-weight:750;color:#263244}
+.s-about-grid{display:flex!important;flex-direction:column;gap:0!important}
+.s-about-grid>div{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px;padding:9px 2px!important;border:0!important;border-bottom:1px solid #eef1f5!important;border-radius:0!important;background:transparent!important}
+.s-about-grid>div:last-child{border-bottom:0!important}
+.s-about-grid span{margin:0!important;flex:0 0 42%;font-size:13px!important;color:#7b8492!important}
+.s-about-grid b{flex:1;text-align:right;font-size:14px!important;font-weight:650;color:#253247!important;overflow-wrap:anywhere}
+.s-about-grid>div[hidden],.s-about-group[hidden]{display:none!important}
+.s-about-groups .about-extra{display:none!important}
+.s-about-groups.about-expanded .about-extra{display:flex!important}
+.s-about-groups .about-group-more{display:none!important}
+.s-about-groups.about-expanded .about-group-more{display:block!important}
+.s-about-groups .about-personal-group{display:block!important}
+.s-about-grid>div{position:static!important;padding-right:2px!important}
+.about-see-more{margin:12px 0 0!important;padding:8px 2px!important;background:transparent!important;color:#0866ff!important;font-weight:700}
+@media(max-width:560px){.s-about-group{padding:12px!important}.s-about-grid>div{gap:10px;min-height:40px}.s-about-grid span{flex-basis:40%;font-size:12px!important}.s-about-grid b{font-size:13px!important}}
 </style></div></div><nav class="bottom" id="profileBottomNav" aria-label="Main navigation"><div class="bottom-inner" id="profileBottomLinks"></div></nav><script>
 const experience=new URLSearchParams(location.search).get('from')==='social'?'social':'shop';
 document.getElementById('profileBrand').href=experience==='social'?'/social.html':'/shop.html';
