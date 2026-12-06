@@ -108,7 +108,17 @@ body{overflow-x:hidden}
 @media(max-width:600px){.app-download{padding:38px 0}.app-download-card{padding:22px 18px;gap:15px;align-items:flex-start;border-radius:19px}.app-download-icon{width:58px;height:58px;background:transparent;border:0;border-radius:0;box-shadow:none}.app-download-icon img{width:58px;height:58px;background:transparent;border:0;border-radius:0;box-shadow:none}.app-download-copy h2{font-size:21px}.app-download-copy p{font-size:13px}.app-soon{font-size:13px;padding:10px 12px}}
 </style>
 <script>window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();window.sastifyDeferredInstallPrompt=null;});</script>
-<link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"></head>
+<link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><script>
+/* Start fetching the editable brand assets as early as possible. */
+window.SASTIFY_WELCOME_DATA_PROMISE=(async()=>{try{
+ const endpoint='https://eepluqdmtvsvhqxcvtll.supabase.co/rest/v1/rpc/get_published_welcome';
+ const key=String.fromCharCode(115,98,95,112,117,98,108,105,115,104,97,98,108,101,95,73,121,78,84,55,111,88,56,102,106,68,48,101,106,109,88,115,87,78,57,121,65,95,48,57,104,66,70,107,98,77);
+ const response=await fetch(endpoint,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'}});
+ if(!response.ok)return null;
+ const data=await response.json();return data&&typeof data==='object'?data:null;
+ }catch(_){return null}})();
+</script>
+</head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="loader" id="loader"><div class="loader-inner"><div class="loader-mark" aria-hidden="true"><img id="loading-logo" alt="" hidden></div>SASTIFY</div></div>
@@ -143,12 +153,9 @@ document.getElementById('forgot').addEventListener('click',async()=>{const email
 
 <script>
 (async()=>{
- const endpoint='https://eepluqdmtvsvhqxcvtll.supabase.co/rest/v1/rpc/get_published_welcome';
- const key=String.fromCharCode(115,98,95,112,117,98,108,105,115,104,97,98,108,101,95,73,121,78,84,55,111,88,56,102,106,68,48,101,106,109,88,115,87,78,57,121,65,95,48,57,104,66,70,107,98,77);
  try{
-  const response=await fetch(endpoint,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'}});
-  if(!response.ok)return;
-  const data=await response.json();if(!data||typeof data!=='object')return;
+  const data=await (window.SASTIFY_WELCOME_DATA_PROMISE||Promise.resolve(null));
+  if(!data||typeof data!=='object')return;
   document.querySelectorAll('[data-editable-text]').forEach(el=>{const v=data[el.dataset.editableText];if(typeof v==='string'&&v.trim().length){el.textContent=v;}});
   document.querySelectorAll('img[data-editable-image]').forEach(el=>{const v=data[el.dataset.editableImage];if(typeof v==='string'&&/^https:\/\//i.test(v))el.src=v;});
   const validImageUrl=v=>typeof v==='string'&&/^https:\/\//i.test(v);
