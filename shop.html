@@ -542,13 +542,13 @@ function categoryPictureHtml(c){
 async function loadCategories(){
  let loadError=null;
  try{
-  const r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url&is_active=eq.true&order=sort_order.asc');
+  const r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url,parent_id&is_active=eq.true&order=sort_order.asc');
   categories=r.data||[];
  }catch(firstError){
   loadError=firstError;
   // Older database installations may not yet have image_url; keep category names visible.
   try{
-   const r=await api('/rest/v1/shop_categories?select=id,name,slug&is_active=eq.true&order=sort_order.asc');
+   const r=await api('/rest/v1/shop_categories?select=id,name,slug,parent_id&is_active=eq.true&order=sort_order.asc');
    categories=r.data||[];
    loadError=null;
   }catch(secondError){categories=[];loadError=secondError}
@@ -557,14 +557,19 @@ async function loadCategories(){
   ?'<div class="category-load-error">Categories could not load. Database setup or access needs attention: '+esc(loadError.message)+'. Please run the marketplace categories SQL migration in Supabase.</div>'
   :'<div class="empty">No active categories found yet. Add categories from Shop Admin → Categories.</div>';
  $('categories').innerHTML=categories.length?categories.slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):emptyMessage;
- $('productCategory').innerHTML='<option value="">Select a category</option>'+categories.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');
- renderCategoryPage(categories);
+ $('productCategory').innerHTML='<option value="">Select a category</option>'+categories.filter(c=>!categoryChildren(c.id).length).map(c=>'<option value="'+esc(c.id)+'">'+esc(categoryLabel(c))+'</option>').join('');
+ categoryPageParent=null;renderCategoryPage(categoryChildren(null));
  if(!categories.length){$('categoriesPageGrid').innerHTML=emptyMessage;$('categoryPageCount').textContent='Categories unavailable'}
 }
+let categoryPageParent=null,homeCategoryParent=null;
+function categoryChildren(parentId){return categories.filter(c=>String(c.parent_id||'')===String(parentId||''))}
+function categoryLabel(c){const p=categories.find(x=>String(x.id)===String(c.parent_id));return p?p.name+' › '+c.name:c.name}
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
- root.innerHTML=rows.length?rows.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>';
- $('categoryPageCount').textContent=rows.length+' categories available';
+ const parent=categoryPageParent?categories.find(c=>String(c.id)===String(categoryPageParent)):null;
+ const list=rows||categoryChildren(categoryPageParent);
+ root.innerHTML=(parent?'<button class="secondary" data-page-back>← All categories</button>':'')+(list.length?list.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>');
+ $('categoryPageCount').textContent=(parent?parent.name+' · ':'')+list.length+' categories available';
 }
 function showCategoryProducts(categoryId){
  activeCategory=categoryId||'all';
@@ -665,7 +670,7 @@ $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
 $('allCategories').addEventListener('click',()=>showView('categories'));
 $('categoryPageSearch').addEventListener('submit',e=>e.preventDefault());
 $('categoryPageSearchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();renderCategoryPage(categories.filter(c=>c.name.toLowerCase().includes(q)))});
-$('categoriesPageGrid').addEventListener('click',e=>{const b=e.target.closest('[data-page-cat]');if(!b)return;document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat)});
+$('categoriesPageGrid').addEventListener('click',e=>{if(e.target.closest('[data-page-back]')){categoryPageParent=null;renderCategoryPage(categoryChildren(null));return}const b=e.target.closest('[data-page-cat]');if(!b)return;const children=categoryChildren(b.dataset.pageCat);if(children.length){categoryPageParent=b.dataset.pageCat;renderCategoryPage(children);return}document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat)});
 $('showAllCategoryProducts').addEventListener('click',()=>showCategoryProducts(null));
 function applyHomeCategory(categoryId){
  activeCategory=categoryId||'all';
@@ -676,7 +681,7 @@ function applyHomeCategory(categoryId){
  document.querySelectorAll('#categories .cat').forEach(x=>x.classList.toggle('active',x.dataset.cat===String(activeCategory)));
  $('productGrid').scrollIntoView({behavior:'smooth',block:'start'});
 }
-$('categories').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;applyHomeCategory(b.dataset.cat)});
+$('categories').addEventListener('click',e=>{if(e.target.closest('[data-home-back]')){homeCategoryParent=null;$('categories').innerHTML=categoryChildren(null).slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join('');return}const b=e.target.closest('[data-cat]');if(!b)return;const children=categoryChildren(b.dataset.cat);if(children.length){homeCategoryParent=b.dataset.cat;const root=$('categories');root.innerHTML='<button class="secondary" data-home-back>← All categories</button>'+children.map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join('');return}applyHomeCategory(b.dataset.cat)});
 document.body.addEventListener('click',e=>{const favorite=e.target.closest('[data-favorite]');if(favorite){e.preventDefault();e.stopPropagation();toggleFavorite(favorite.dataset.favorite);return}const card=e.target.closest('[data-open-product]');if(card&&!e.target.closest('[data-add],[data-buy]')){location.href='/product.html?id='+encodeURIComponent(card.dataset.openProduct);return}const add=e.target.closest('[data-add]');if(add){e.preventDefault();e.stopPropagation();addCart(add.dataset.add)}const buy=e.target.closest('[data-buy]');if(buy){e.preventDefault();e.stopPropagation();addCart(buy.dataset.buy);showView('cart')}});
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();const raw=$('searchInput').value.trim(),q=raw.toLowerCase();if(!q){toast('Type a product, shop or seller name to search');return}
  const found=products.filter(p=>(p.title+' '+(p.description||'')).toLowerCase().includes(q));
