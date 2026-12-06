@@ -356,6 +356,15 @@ body{background:#f2f5fa}
  .categories-page-grid .cat-name{font-size:10px!important;line-height:1.2!important;overflow-wrap:anywhere}
 }
 
+/* Keep Home and All Categories grids consistent on mobile */
+@media(max-width:560px){
+ .categories,
+ .categories-page-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;
+ }
+}
+
 </style><link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"></head>
 <body>
 <header class="top">
