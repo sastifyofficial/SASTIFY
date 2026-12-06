@@ -342,7 +342,7 @@ body{background:#f2f5fa}
    <div class="field"><label for="productPrice">Price (BDT) *</label><input id="productPrice" type="number" min="1" step="0.01"></div>
    <div class="field"><label for="productStock">Stock Quantity *</label><input id="productStock" type="number" min="0" step="1" value="1"></div>
    <div class="field full"><label for="productProduct Description">Product Description</label><textarea id="productProduct Description" maxlength="3000"></textarea></div>
-   <div class="field full"><label for="productImage">Product Image (JPG, PNG or WebP; max 5 MB)</label><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp"></div>
+   <div class="field full"><label for="productImage">Product Image (JPG, PNG or WebP; max 5 MB)</label><input id="productImage" type="file" accept="image/jpeg,image/png,image/webp" data-sastify-crop data-crop-ratio="1:1"></div>
   </div><div class="formactions"><button class="primary" id="submitProduct">Submit Product for Review</button></div></section>
  </section>
  <section class="panel" id="inboxPanel"><h2>Inbox</h2><p class="hint">Messages with shops and sellers about products you are interested in.</p><div id="inboxList" class="empty">Log in to view your messages.</div></section>
@@ -768,4 +768,4 @@ if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')show
 init();
 setInterval(()=>{if(session?.user?.id&&$('sellerDecisionModal')&&!$('sellerDecisionModal').hidden&&$('sellerDecisionStatus').textContent.includes('PENDING'))loadSellerState()},20000);
 </script>
-<footer class="sastify-global-footer"><a href="/" aria-label="SASTIFY Home">SASTIFY</a><div>Smart Shopping &amp; Social Networking Platform</div><p>Connect with people. Discover products. Shop smarter.</p><small>© 2026 SASTIFY. All rights reserved.</small></footer></body></html>
+<footer class="sastify-global-footer"><a href="/" aria-label="SASTIFY Home">SASTIFY</a><div>Smart Shopping &amp; Social Networking Platform</div><p>Connect with people. Discover products. Shop smarter.</p><small>© 2026 SASTIFY. All rights reserved.</small></footer><script src="/assets/sastify-media-editor.js?v=1"></script></body></html>
