@@ -359,7 +359,17 @@ async function init(){
 function categoryIconSvg(name){
  const n=String(name||'').toLowerCase().replace(/&/g,' and ');
  const map=[
- [/fashion|clothing|apparel|garment/,'<path d="M8 5.2 12 7l4-1.8 4.4 3-2.1 5-2.5-1V21H8.2v-8.8l-2.5 1-2.1-5z" fill="currentColor" opacity=".16"/><path d="M8 5.2 12 7l4-1.8 4.4 3-2.1 5-2.5-1V21H8.2v-8.8l-2.5 1-2.1-5z"/><path d="M9.1 5.7c.4 2 1.3 3 2.9 3s2.5-1 2.9-3" />'],
+ [/^\\s*shoes|footwear|sneaker|sandals?/,'<path d="M3 14c3 0 5-1 7-4l2 3 7 2c1 .3 2 1.2 2 2.5V20H3z" fill="currentColor" opacity=".14"/><path d="M3 14c3 0 5-1 7-4l2 3 7 2c1 .3 2 1.2 2 2.5V20H3zM7 16h2m2-1h2"/>'],
+ [/nightwear|nightwear|sleepwear|pyjama|pajama|night dress/,'<path d="M8 4 12 6l4-2 4 3-2 5-2-1v10H8V11l-2 1-2-5z" fill="currentColor" opacity=".14"/><path d="M8 4 12 6l4-2 4 3-2 5-2-1v10H8V11l-2 1-2-5zM16.8 3.2a3 3 0 1 0 3.8 3.8 3.3 3.3 0 0 1-3.8-3.8Z"/>'],
+ [/panties|underwear|briefs|lingerie/,'<path d="M5 5h14l-1 14-6-4-6 4z" fill="currentColor" opacity=".14"/><path d="M5 5h14l-1 14-6-4-6 4zM5 5l3 8m11-8-3 8"/>'],
+ [/bras?|bralettes?/,'<path d="M4 7c3-3 6-3 8 1 2-4 5-4 8-1l-1 10h-6l-1-5-1 5H5z" fill="currentColor" opacity=".14"/><path d="M4 7c3-3 6-3 8 1 2-4 5-4 8-1l-1 10h-6l-1-5-1 5H5zM4 7 3 18m17-11 1 11"/>'],
+ [/salwar|kameez|three\\s*piece/,'<path d="m8 3 4 2 4-2 4 3-2 5-2-1v11H8V10l-2 1-2-5z" fill="currentColor" opacity=".14"/><path d="m8 3 4 2 4-2 4 3-2 5-2-1v11H8V10l-2 1-2-5zM12 5v16M10 9h4"/>'],
+ [/dresses?|gowns?/,'<path d="M9 3h6l1 4 4 4-3 10H7L4 11l4-4z" fill="currentColor" opacity=".14"/><path d="M9 3h6l1 4 4 4-3 10H7L4 11l4-4zM9 3c0 2 1 3 3 3s3-1 3-3M8 13h8"/>'],
+ [/jeans|trousers|pants/,'<path d="M7 3h10l2 18h-6l-1-8-1 8H5z" fill="currentColor" opacity=".14"/><path d="M7 3h10l2 18h-6l-1-8-1 8H5zM12 3v10"/>'],
+ [/^tops?$|t-shirt|tee|shirt/,'<path d="m8 4 4 2 4-2 5 4-2 5-3-1v9H8v-9l-3 1-2-5z" fill="currentColor" opacity=".14"/><path d="m8 4 4 2 4-2 5 4-2 5-3-1v9H8v-9l-3 1-2-5zM9 4c0 2 1 3 3 3s3-1 3-3"/>'],
+ [/kurti/,'<path d="m8 3 4 2 4-2 4 3-2 5-2-1v11H8V10l-2 1-2-5z" fill="currentColor" opacity=".14"/><path d="m8 3 4 2 4-2 4 3-2 5-2-1v11H8V10l-2 1-2-5zM12 5v16M10 9h4"/>'],
+ [/saree|sari/,'<path d="M6 3h12l-2 5 4 13H5l4-13z" fill="currentColor" opacity=".14"/><path d="M6 3h12l-2 5 4 13H5l4-13zM9 8l7 13M8 12h9"/>'],
+ [/fashion|clothing|apparel|garment/,'<path d="M8 5.2 12 7l4-1.8 4.4 3-2.1 5-2.5-1V21H8.2v-8.8l-2.5 1-2.1-5z" fill="currentColor" opacity=".16"/><path d="M8 5.2 12 7l4-1.8 4.4 3-2.1 5-2.5-1V21H8.2v-8.8l-2.5 1-2.1-5z"/><path d="M9.1 5.7c.4 2 1.3 3 2.9 3s2.5-1 2.9-3" />'], [/fashion|clothing|apparel|garment/,'<path d="M8 5.2 12 7l4-1.8 4.4 3-2.1 5-2.5-1V21H8.2v-8.8l-2.5 1-2.1-5z" fill="currentColor" opacity=".16"/><path d="M8 5.2 12 7l4-1.8 4.4 3-2.1 5-2.5-1V21H8.2v-8.8l-2.5 1-2.1-5z"/><path d="M9.1 5.7c.4 2 1.3 3 2.9 3s2.5-1 2.9-3" />'],
  [/mobile|electronics|computer|laptop|phone|gadget/,'<rect x="6.7" y="2" width="10.6" height="20" rx="2.6" fill="currentColor" opacity=".14"/><rect x="6.7" y="2" width="10.6" height="20" rx="2.6"/><path d="M10 5h4M11 18.5h2"/>'],
  [/home|kitchen|decor/,'<path d="m2.5 10.5 9.5-7.8 9.5 7.8v9.2a1.3 1.3 0 0 1-1.3 1.3H3.8a1.3 1.3 0 0 1-1.3-1.3z" fill="currentColor" opacity=".15"/><path d="m2.5 10.5 9.5-7.8 9.5 7.8M4.5 9v11h15V9M9 20v-6h6v6"/>'],
  [/beauty|personal care|cosmetic|skin|hair|perfume/,'<path d="M9 2.5h6v3l2.4 2.3V21H6.6V7.8L9 5.5z" fill="currentColor" opacity=".16"/><path d="M9 2.5h6v3l2.4 2.3V21H6.6V7.8L9 5.5zM9 5.5h6M9 12h6"/>'],
@@ -393,58 +403,10 @@ function categoryIconSvg(name){
 }
 function categoryPictureHtml(c){
  const name=String(c?.name||'Product category').trim();
- const n=name.toLowerCase();
- const photos=[
-  [/fashion|clothing|apparel|garment|dress|shirt/,'photo-1521572163474-6864f9cf17ab'],
-  [/mobile|electronics|computer|laptop|phone|gadget/,'photo-1511707171634-5f897ff02aa9'],
-  [/home|kitchen|cookware|furniture|decor/,'photo-1556911220-bff31c812dba'],
-  [/beauty|personal care|cosmetic|skin|hair|perfume/,'photo-1596462502278-27bfdc403348'],
-  [/grocery|food|supermarket/,'photo-1542838132-92c53300491e'],
-  [/book|stationery|education|office/,'photo-1544947950-fa07a98d237f'],
-  [/rice|grain|pulse|lentil/,'photo-1586201375761-83865001e31c'],
-  [/vegetable|produce/,'photo-1540420773420-3366772f4999'],
-  [/fruit/,'photo-1610832958506-aa56368176cf'],
-  [/spice|masala/,'photo-1596040033229-a9821ebd058d'],
-  [/fish|seafood/,'photo-1510130387422-82bed34b37e9'],
-  [/meat|poultry|chicken|beef/,'photo-1607623814075-e51df1bdc82f'],
-  [/watch|clock/,'photo-1523275335684-37898b6baf30'],
-  [/shoe|footwear|sandal/,'photo-1542291026-7eec264c27ff'],
-  [/bag|luggage/,'photo-1553062407-98eeb64c6a62'],
-  [/jewellery|jewelry|accessor/,'photo-1611652022419-a9419f74343d'],
-  [/baby|toy|kids|child/,'photo-1566576912321-d58ddd7a6088'],
-  [/sport|fitness|gym/,'photo-1517836357463-d25dfeac3438'],
-  [/pet|animal/,'photo-1583337130417-3346a1be7dee'],
-  [/automotive|car|vehicle|motorcycle/,'photo-1492144534655-ae79c964c9d7']
- ];
  const photo=String(c?.image_url||'').trim();
- const id=(photos.find(x=>x[0].test(n))||[])[1]||'photo-1542291026-7eec264c27ff';
- const src=photo||('https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=480&h=480&q=85');
- const fallback=categoryIconSvg(name);
- return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="cat-photo-fallback" style="display:none">'+fallback+'</span></span>';
+ if(photo)return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(photo)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="cat-photo-fallback" style="display:none">'+categoryIconSvg(name)+'</span></span>';
+ return '<span class="cat-fallback cat-photo cat-icon-only" role="img" aria-label="'+esc(name)+'">'+categoryIconSvg(name)+'</span>';
 }
-async function loadCategories(){
- let loadError=null;
- try{
-  const r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url,parent_id&is_active=eq.true&order=sort_order.asc');
-  categories=r.data||[];
- }catch(firstError){
-  loadError=firstError;
-  // Older database installations may not yet have image_url; keep category names visible.
-  try{
-   const r=await api('/rest/v1/shop_categories?select=id,name,slug,parent_id&is_active=eq.true&order=sort_order.asc');
-   categories=r.data||[];
-   loadError=null;
-  }catch(secondError){categories=[];loadError=secondError}
- }
- const emptyMessage=loadError
-  ?'<div class="category-load-error">Categories could not load. Database setup or access needs attention: '+esc(loadError.message)+'. Please run the marketplace categories SQL migration in Supabase.</div>'
-  :'<div class="empty">No active categories found yet. Add categories from Shop Admin → Categories.</div>';
- $('categories').innerHTML=categories.length?categories.slice(0,(window.innerWidth<=560?8:16)).map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):emptyMessage;
- $('productCategory').innerHTML='<option value="">Select a category</option>'+categories.filter(c=>!categoryChildren(c.id).length).map(c=>'<option value="'+esc(c.id)+'">'+esc(categoryLabel(c))+'</option>').join('');
- categoryPageParent=null;renderCategoryPage(categoryChildren(null));
- if(!categories.length){$('categoriesPageGrid').innerHTML=emptyMessage;$('categoryPageCount').textContent='Categories unavailable'}
-}
-let categoryPageParent=null,homeCategoryParent=null;
 function categoryChildren(parentId){return categories.filter(c=>String(c.parent_id||'')===String(parentId||''))}
 function categoryLabel(c){const p=categories.find(x=>String(x.id)===String(c.parent_id));return p?p.name+' › '+c.name:c.name}
 function renderCategoryPage(rows){
