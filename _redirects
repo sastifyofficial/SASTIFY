@@ -1,4 +1,2 @@
 # Cloudflare Pages clean URLs automatically map /shop to shop.html and /shop-admin to shop-admin.html.
 # Do not add explicit .html rewrites here; they can conflict with clean-URL canonicalization.
-/profile /social.html 302
-/profile.html /social.html 302
