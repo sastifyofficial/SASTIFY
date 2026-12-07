@@ -378,7 +378,7 @@ async function loadCategories(){
 }
 async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
- await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const categoryParam=new URLSearchParams(location.search).get('category');if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
+ await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const params=new URLSearchParams(location.search);const categoryParam=params.get('category');const openingCategories=params.get('view')==='categories'||location.hash==='#categories';if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));if(!openingCategories)$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
  updateCartBadge();refreshInboxBadge();fillAccountMenu();if(new URLSearchParams(location.search).get('view')==='categories'||location.hash==='#categories')showView('categories');else if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#inbox')showView('inbox');else if(location.hash==='#favorites')showView('favorites');
  const buyId=new URLSearchParams(location.search).get('buy');if(buyId&&products.some(p=>p.id===buyId)){const qty=Math.max(1,Math.min(50,Number(new URLSearchParams(location.search).get('qty'))||1));const existing=cart.find(x=>x.id===buyId);if(existing)existing.quantity=Math.min(Number(products.find(p=>p.id===buyId).stock_quantity)||50,qty);else cart.push({id:buyId,quantity:qty});updateCartBadge();showView('cart')}
 }
@@ -459,20 +459,21 @@ function renderCategoryPage(rows){
  root.innerHTML=(parent?'<button class="secondary" data-page-back>← All categories</button>':'')+(list.length?list.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>');
  $('categoryPageCount').textContent=(parent?parent.name+' · ':'')+list.length+' categories available';
 }
-function showCategoryProducts(categoryId){
+function showCategoryProducts(categoryId,scrollToProducts=false){
  activeCategory=categoryId||'all';
  const picked=categoryId?categories.find(c=>String(c.id)===String(categoryId)):null;
  $('categoryProductsTitle').textContent=picked?picked.name:'Discover picks';
  $('categoryProductsSubtitle').textContent=picked?'All approved products in '+picked.name:'All approved products from SASTIFY sellers';
  const list=categoryId?products.filter(p=>String(p.category_id)===String(categoryId)):products;
  renderProducts(list,$('categoryProductsGrid'));
- $('categoryProductsSection').scrollIntoView({behavior:'smooth',block:'start'});
+
 }
 async function loadProducts(){
  let loadError=null;
  try{
   const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=500');
   products=r.data||[];
+  if(scrollToProducts)$('categoryProductsSection').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){products=[];loadError=e;console.warn('SASTIFY product catalog:',e)}
  renderProducts(products,$('productGrid'));
  if(loadError){$('productGrid').innerHTML='<div class="category-load-error">Products could not load: '+esc(loadError.message)+'. Please check the Shop database access SQL migration.</div>'}
@@ -558,8 +559,8 @@ $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
 $('allCategories').addEventListener('click',()=>showView('categories'));
 $('categoryPageSearch').addEventListener('submit',e=>e.preventDefault());
 $('categoryPageSearchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();renderCategoryPage(categories.filter(c=>c.name.toLowerCase().includes(q)))});
-$('categoriesPageGrid').addEventListener('click',e=>{if(e.target.closest('[data-page-back]')){categoryPageParent=null;renderCategoryPage(categoryChildren(null));return}const b=e.target.closest('[data-page-cat]');if(!b)return;const children=categoryChildren(b.dataset.pageCat);if(children.length){categoryPageParent=b.dataset.pageCat;renderCategoryPage(children);return}document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat)});
-$('showAllCategoryProducts').addEventListener('click',()=>showCategoryProducts(null));
+$('categoriesPageGrid').addEventListener('click',e=>{if(e.target.closest('[data-page-back]')){categoryPageParent=null;renderCategoryPage(categoryChildren(null));return}const b=e.target.closest('[data-page-cat]');if(!b)return;const children=categoryChildren(b.dataset.pageCat);if(children.length){categoryPageParent=b.dataset.pageCat;renderCategoryPage(children);return}document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat,true)});
+$('showAllCategoryProducts').addEventListener('click',()=>showCategoryProducts(null,true));
 function applyHomeCategory(categoryId){
  activeCategory=categoryId||'all';
  const selected=categories.find(c=>String(c.id)===String(activeCategory));
