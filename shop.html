@@ -380,13 +380,48 @@ function categoryIconSvg(name){
  else if(/sport|fitness|gym/.test(n))p='<circle cx="12" cy="12" r="9"/><path d="m8 4 2 5-4 3 2 6M16 4l-2 5 4 3-2 6"/>';
  else if(/pet|animal/.test(n))p='<circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="4" cy="13" r="2"/><circle cx="20" cy="13" r="2"/><path d="M12 12c-4 0-6 5-3 7 2 1 4-1 6 0 3-2 1-7-3-7Z"/>';
  else if(/fashion|clothing|apparel|garment/.test(n))p='<path d="M8 5.2 12 7l4-1.8 4.4 3-2.1 5-2.5-1V21H8.2v-8.8l-2.5 1-2.1-5zM9 5.7c.4 2 1.3 3 3 3s2.5-1 3-3"/>';
- return '<svg class="category-line-icon category-premium-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+p.replace(/^<path d="|\/>$/g,'')+'" /></svg>';
+ return '<svg class="category-line-icon category-premium-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 }
 function categoryPictureHtml(c){
  const name=String(c&&c.name?c.name:'Product category').trim();
+ const n=name.toLowerCase();
+ const photos=[
+  [/shoe|footwear|sneaker|sandal/,'photo-1542291026-7eec264c27ff'],
+  [/nightwear|sleepwear|pyjama|pajama/,'photo-151 sleepwear'],
+  [/panties|underwear|briefs|lingerie/,'photo-1583847268964-b28dc8f51f92'],
+  [/bra|bralette/,'photo-1595341888016-a392ef81b7de'],
+  [/salwar|kameez|three piece/,'photo-1583391733956-6c78276477e1'],
+  [/dress|gown/,'photo-1595777457583-95e059d581b8'],
+  [/jean|trouser|pants/,'photo-1542272604-787c3835535d'],
+  [/tops?|t-shirt|tee|shirt/,'photo-1521572163474-6864f9cf17ab'],
+  [/kurti/,'photo-1583391733956-6c78276477e1'],
+  [/saree|sari/,'photo-1610030469983-98e550d6193c'],
+  [/fashion|clothing|apparel|garment/,'photo-1529139574466-a303027c1d8b'],
+  [/mobile|electronics|computer|laptop|phone|gadget/,'photo-1511707171634-5f897ff02aa9'],
+  [/home|kitchen|cookware|furniture|decor/,'photo-1556911220-bff31c812dba'],
+  [/beauty|personal care|cosmetic|skin|hair|perfume/,'photo-1596462502278-27bfdc403348'],
+  [/grocery|food|supermarket/,'photo-1542838132-92c53300491e'],
+  [/book|stationery|education|office/,'photo-1544947950-fa07a98d237f'],
+  [/rice|grain|pulse|lentil/,'photo-1586201375761-83865001e31c'],
+  [/vegetable|produce/,'photo-1540420773420-3366772f4999'],
+  [/fruit/,'photo-1610832958506-aa56368176cf'],
+  [/spice|masala/,'photo-1596040033229-a9821ebd058d'],
+  [/fish|seafood/,'photo-1510130387422-82bed34b37e9'],
+  [/meat|poultry|chicken|beef/,'photo-1607623814075-e51df1bdc82f'],
+  [/watch|clock/,'photo-1523275335684-37898b6baf30'],
+  [/bag|luggage/,'photo-1553062407-98eeb64c6a62'],
+  [/jewellery|jewelry|accessor/,'photo-1611652022419-a9419f74343d'],
+  [/baby|toy|kids|child/,'photo-1566576912321-d58ddd7a6088'],
+  [/sport|fitness|gym/,'photo-1517836357463-d25dfeac3438'],
+  [/pet|animal/,'photo-1583337130417-3346a1be7dee'],
+  [/automotive|car|vehicle|motorcycle/,'photo-1492144534655-ae79c964c9d7']
+ ];
  const photo=String(c&&c.image_url?c.image_url:'').trim();
- if(photo)return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(photo)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="cat-photo-fallback" style="display:none">'+categoryIconSvg(name)+'</span></span>';
- return '<span class="cat-fallback cat-photo cat-icon-only" role="img" aria-label="'+esc(name)+'">'+categoryIconSvg(name)+'</span>';
+ const id=(photos.find(x=>x[0].test(n))||[])[1];
+ const fallback=categoryIconSvg(name);
+ const src=photo||(id?'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=480&h=480&q=85':'');
+ if(src)return '<span class="cat-fallback cat-photo" role="img" aria-label="'+esc(name)+'"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="cat-photo-fallback" style="display:none">'+fallback+'</span></span>';
+ return '<span class="cat-fallback cat-photo cat-icon-only" role="img" aria-label="'+esc(name)+'">'+fallback+'</span>';
 }
 
 function categoryChildren(parentId){return categories.filter(c=>String(c.parent_id||'')===String(parentId||''))}
