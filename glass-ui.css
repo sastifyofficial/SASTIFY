@@ -1,0 +1,44 @@
+/* SASTIFY shared subtle glass UI — light theme */
+:root{
+ --sastify-glass-bg:rgba(255,255,255,.78);
+ --sastify-glass-border:rgba(255,255,255,.88);
+ --sastify-glass-shadow:0 8px 28px rgba(28,43,65,.065),inset 0 1px rgba(255,255,255,.92);
+ --sastify-glass-blur:10px;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .panel,.card,.post,.product,.product-card,.order-card,.order-product,.checkout-card,
+ .payment-proof-card,.delivery-card,.detail-card,.status-card,.plan-card,
+ .success-card,.app-download-card,.desktop-side-card,.banner-product,
+ .decision-card,.order-success-card{
+  background:var(--sastify-glass-bg)!important;
+  border:1px solid var(--sastify-glass-border)!important;
+  box-shadow:var(--sastify-glass-shadow)!important;
+  -webkit-backdrop-filter:blur(var(--sastify-glass-blur)) saturate(130%);
+  backdrop-filter:blur(var(--sastify-glass-blur)) saturate(130%);
+ }
+}
+.modal,.detail-modal,.order-success-modal,.photo-lightbox,.lightbox,
+[role="dialog"],.popup,.popup-backdrop,.modal-backdrop{
+ -webkit-backdrop-filter:blur(5px) saturate(115%)!important;
+ backdrop-filter:blur(5px) saturate(115%)!important;
+}
+.modal-card,.sf-dialog,.decision-card,.order-success-card,.detail-card,
+.lightbox-content,.photo-lightbox .lightbox-content{
+ background:rgba(255,255,255,.9)!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:0 16px 44px rgba(25,38,58,.14),inset 0 1px rgba(255,255,255,.95)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(140%)!important;
+ backdrop-filter:blur(14px) saturate(140%)!important;
+}
+.post,.product,.product-card,.order-card,.checkout-card,.delivery-card,.detail-card{
+ border-radius:18px!important;
+}
+button,.btn,.action-button{ -webkit-tap-highlight-color:transparent }
+@media(prefers-reduced-motion:no-preference){
+ .panel,.card,.post,.product,.product-card,.order-card,.checkout-card{
+  transition:box-shadow .18s ease,border-color .18s ease,background .18s ease;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
