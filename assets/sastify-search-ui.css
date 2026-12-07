@@ -1,0 +1,28 @@
+/* SASTIFY shared search field — consistent Social + Shop design */
+:root{--s-search-border:rgba(125,145,170,.22);--s-search-bg:rgba(255,255,255,.72);--s-search-text:#182231;--s-search-muted:#8490a0}
+form.search,.searchbar,.searchbox,.top .search,.categories-toolbar .search{
+ box-sizing:border-box!important;min-height:44px!important;height:44px!important;
+ display:flex!important;align-items:center!important;gap:9px!important;
+ padding:4px 6px 4px 14px!important;border:1px solid var(--s-search-border)!important;
+ border-radius:999px!important;background:var(--s-search-bg)!important;
+ color:var(--s-search-muted)!important;box-shadow:0 3px 14px rgba(28,48,78,.045),inset 0 1px 0 rgba(255,255,255,.7)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(145%)!important;backdrop-filter:blur(9px) saturate(145%)!important;
+}
+form.search input, .searchbar input,.searchbox input,.top .search input,.categories-toolbar .search input{
+ min-width:0!important;flex:1!important;height:100%!important;border:0!important;outline:0!important;
+ background:transparent!important;color:var(--s-search-text)!important;font:500 14px/1.2 inherit!important;
+ box-shadow:none!important;padding:0!important;
+}
+form.search input::placeholder,.searchbar input::placeholder,.searchbox input::placeholder,.top .search input::placeholder,.categories-toolbar .search input::placeholder{color:var(--s-search-muted)!important;opacity:1}
+form.search>svg,.searchbar>svg,.searchbox>svg,.top .search>svg,.top .search>span,.categories-toolbar .search>span{
+ flex:none!important;color:#78879a!important;opacity:.9!important
+}
+form.search button,.searchbar button,.categories-toolbar .search button{
+ flex:none!important;min-height:34px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;
+ background:rgba(8,102,255,.10)!important;color:#0866ff!important;font-size:12px!important;font-weight:750!important;
+}
+@media(max-width:560px){
+ form.search,.searchbar,.searchbox,.top .search,.categories-toolbar .search{height:41px!important;min-height:41px!important;padding-left:11px!important;gap:7px!important}
+ form.search input,.searchbar input,.searchbox input,.top .search input,.categories-toolbar .search input{font-size:12px!important}
+ form.search button,.searchbar button,.categories-toolbar .search button{min-height:31px!important;padding:0 10px!important;font-size:11px!important}
+}
