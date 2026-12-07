@@ -42,3 +42,27 @@ button,.btn,.action-button{ -webkit-tap-highlight-color:transparent }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Shared overlays and remaining app surfaces */
+.dialog,.modal-overlay,.modal-backdrop,.popup-overlay,.dialog-backdrop,
+.sheet-overlay,.drawer-overlay,.confirm-overlay,.alert-overlay{
+ background:rgba(18,24,34,.22)!important;
+ -webkit-backdrop-filter:blur(5px) saturate(115%)!important;
+ backdrop-filter:blur(5px) saturate(115%)!important;
+}
+.dialog,.dialog-card,.confirm-card,.member-panel,.order,.order-card,
+.order-list,.login-card,.signup-card,.searchbox{
+ background:rgba(255,255,255,.82)!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:0 8px 28px rgba(28,43,65,.065),inset 0 1px rgba(255,255,255,.92)!important;
+ -webkit-backdrop-filter:blur(10px) saturate(130%)!important;
+ backdrop-filter:blur(10px) saturate(130%)!important;
+}
+[role="dialog"],[aria-modal="true"]{
+ background:rgba(255,255,255,.91)!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ border-radius:22px!important;
+ box-shadow:0 16px 44px rgba(25,38,58,.14),inset 0 1px rgba(255,255,255,.95)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(140%)!important;
+ backdrop-filter:blur(14px) saturate(140%)!important;
+}
