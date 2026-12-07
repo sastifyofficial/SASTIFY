@@ -27,3 +27,24 @@
  .desktop-social-sidebar{display:none!important}
  .desktop-social-center{height:auto!important;overflow:visible!important}
 }
+
+
+/* Desktop layout refinement — compact, balanced spacing across SASTIFY Social */
+@media(min-width:1000px){
+ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body{display:block!important;min-height:100vh!important;padding-bottom:0!important}
+ .desktop-social-layout{display:grid!important;grid-template-columns:minmax(230px,270px) minmax(0,1fr) minmax(230px,270px)!important;gap:18px!important;width:min(100% - 40px,1540px)!important;max-width:1540px!important;margin:0 auto!important;padding:18px 0 34px!important;min-height:0!important;height:auto!important;overflow:visible!important}
+ .desktop-social-layout:not(:has(>.desktop-social-sidebar)){display:block!important;width:min(100% - 48px,1280px)!important}
+ .desktop-social-layout:has(>.desktop-social-sidebar):not(:has(>.desktop-social-sidebar~.desktop-social-right)){grid-template-columns:minmax(230px,270px) minmax(0,1fr)!important}
+ .desktop-social-sidebar{height:auto!important;max-height:none!important;overflow:visible!important;align-self:start!important;position:sticky;top:88px}
+ .desktop-social-center{height:auto!important;min-height:0!important;overflow:visible!important;padding:0 0 28px!important}
+ .desktop-social-center>.wrap{width:100%!important;max-width:100%!important;margin:0 auto 20px!important;padding:0!important}
+ .desktop-side-card{margin-bottom:12px!important;padding:14px!important}
+ .desktop-side-title{margin-bottom:9px!important}
+ .desktop-side-link{padding:8px!important;min-height:38px}
+ .desktop-social-layout .bottom{position:static!important}
+ body>.bottom{position:fixed!important;left:0!important;right:0!important;bottom:0!important}
+}
+@media(min-width:1000px) and (max-width:1250px){
+ .desktop-social-layout{grid-template-columns:minmax(205px,230px) minmax(0,1fr) minmax(205px,230px)!important;gap:14px!important;width:calc(100% - 28px)!important}
+}
