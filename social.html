@@ -324,7 +324,7 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 </div>
 <div class="composer"><img class="avatar" id="myAvatar" alt=""><button class="composer-trigger" id="openComposer">What's on your mind?</button><button class="plus" id="plusPost" aria-label="Create post"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
 </section>
-<section class="feed" id="feed" aria-live="polite"><div class="empty"><b>Your Social Feed</b>Loading posts…</div></section>
+<section class="feed" id="feed" aria-live="polite"></section>
 </main></div><aside class="desktop-social-sidebar" aria-label="Community information"><section class="desktop-side-card"><h2 class="desktop-side-title">SASTIFY Community</h2><p class="desktop-side-muted">Connect with people, share moments and discover your community.</p></section><section class="desktop-side-card"><h2 class="desktop-side-title">Explore SASTIFY</h2><a class="desktop-side-link" href="/shop.html"><span class="desktop-side-icon">▣</span>Switch to Shop</a><a class="desktop-side-link" href="/settings.html"><span class="desktop-side-icon">⚙</span>Settings</a></section></aside></div>
 <nav class="bottom" aria-label="Social navigation"><div class="bottom-inner"><a class="tab active" href="/social.html" ><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="tab" href="/friends.html" ><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 2.7-5.7 6.5-5.7s6 2 6.5 5.7M17 5.5a3.5 3.5 0 0 1 0 6.8M17 15c2.5.5 4 2 4.5 5"/></svg><span>Friends</span></a><a class="tab" href="/profile.html?from=social" role="link"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg><span>Profile</span></a><a class="tab" href="/messenger.html" ><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>Messenger</span></a><a class="tab" href="/notifications.html" ><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notification</span></a></div></nav>
 <div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card">
@@ -342,36 +342,43 @@ const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.
 function avatar(){return profile.avatar_url||profile.profile_photo_url||session?.user?.user_metadata?.avatar_url||session?.user?.user_metadata?.profile_photo_url||fallback}
 function setAvatar(){['myAvatar','tabAvatar','menuAvatar'].forEach(id=>{const el=$(id);if(el)el.src=avatar();});}
 async function rest(path,options={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let r;try{r=await fetch(API+'/rest/v1/'+path,{...options,signal:controller.signal,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(options.headers||{})}})}catch(e){if(e.name==='AbortError')throw Error('Feed request timed out');throw e}finally{clearTimeout(timer)};if(!r.ok)throw Error(await r.text());return r.status===204?null:r.json()}
+let reactions=[],comments=[];
+const feedCacheKey=()=> 'sastify_social_feed_cache_'+(session?.user?.id||'guest');
+function saveFeedCache(){try{localStorage.setItem(feedCacheKey(),JSON.stringify({posts,reactions,comments,verified:[...verifiedAuthorIds],savedAt:Date.now()}))}catch(_){}}
+function restoreFeedCache(){
+ try{const c=JSON.parse(localStorage.getItem(feedCacheKey())||'null');if(!c||!Array.isArray(c.posts))return false;
+ posts=c.posts;reactions=Array.isArray(c.reactions)?c.reactions:[];comments=Array.isArray(c.comments)?c.comments:[];verifiedAuthorIds=new Set(c.verified||[]);
+ const hidden=readPostIds('sastify_hidden_posts');posts=posts.filter(p=>!hidden.includes(p.id));draw();return posts.length>0;
+ }catch(_){return false}
+}
 async function init(){
  try{session=await window.SASTIFY_AUTH.getSession()}catch(e){}
  if(!session?.access_token){location.replace('/login.html?returnTo='+encodeURIComponent('/social.html'));return}
  const u=session.user||{},m=u.user_metadata||{};profile={...m};
  $('menuName').textContent=m.full_name||m.name||'SASTIFY Member';$('menuUsername').textContent=m.username?'@'+m.username:(u.email||'Your account');setAvatar();
- // Prefer the saved public profile record when available; metadata remains the fallback.
- try{const rows=await rest('profiles?select=*&id=eq.'+encodeURIComponent(u.id)+'&limit=1');if(rows?.[0]){profile={...profile,...rows[0]};setAvatar();}}catch(_){}
+ // Paint the last feed immediately; refresh it from Supabase in the background.
+ restoreFeedCache();
+ rest('profiles?select=*&id=eq.'+encodeURIComponent(u.id)+'&limit=1').then(rows=>{if(rows?.[0]){profile={...profile,...rows[0]};setAvatar();}}).catch(()=>{});
  await loadPosts();
 }
-let reactions=[],comments=[];
 async function loadPosts(){
  try{
-  posts=await rest('social_posts?select=id,author_id,author_name,author_avatar,content,media_url,media_type,created_at&order=created_at.desc&limit=30')||[];
-  const hidden=readPostIds('sastify_hidden_posts');posts=posts.filter(p=>!hidden.includes(p.id));
-  verifiedAuthorIds=new Set();
-  const ids=[...new Set(posts.map(x=>x.author_id).filter(Boolean))];
-  if(ids.length){try{const rows=await rest('profiles?select=id,is_verified&id=in.('+ids.join(',')+')');(rows||[]).forEach(x=>{if(x.is_verified===true)verifiedAuthorIds.add(x.id)})}catch(_){}}
-  reactions=[];comments=[];
-  const postIds=posts.map(p=>p.id);
-  if(postIds.length){
-   const list='('+postIds.join(',')+')';
-   const results=await Promise.allSettled([
-    rest('social_post_reactions?select=post_id,user_id,reaction_type&post_id=in.'+list),
-    rest('social_post_comments?select=id,post_id,author_id,author_name,author_avatar,content,created_at&post_id=in.'+list+'&order=created_at.asc&limit=1000')
-   ]);
-   if(results[0].status==='fulfilled')reactions=results[0].value||[];
-   if(results[1].status==='fulfilled')comments=results[1].value||[];
-  }
+  const fresh=await rest('social_posts?select=id,author_id,author_name,author_avatar,content,media_url,media_type,created_at&order=created_at.desc&limit=30')||[];
+  const hidden=readPostIds('sastify_hidden_posts');posts=fresh.filter(p=>!hidden.includes(p.id));
+  // Render the new post order as soon as the primary feed request returns.
   draw();
- }catch(e){$('feed').innerHTML='<div class="empty"><b>Your Social Feed</b>Posts are taking too long to load. Check your connection and try again.<br><button type="button" id="retryFeed">Try again</button></div>';const retry=$('retryFeed');if(retry)retry.onclick=()=>{$('feed').innerHTML='<div class="empty"><b>Your Social Feed</b>Loading posts…</div>';loadPosts()};}
+  const ids=[...new Set(posts.map(x=>x.author_id).filter(Boolean))],postIds=posts.map(p=>p.id),list=postIds.length?'('+postIds.join(',')+')':null;
+  const jobs=[];
+  if(ids.length)jobs.push(rest('profiles?select=id,is_verified&id=in.('+ids.join(',')+')').then(rows=>{verifiedAuthorIds=new Set((rows||[]).filter(x=>x.is_verified===true).map(x=>x.id))}).catch(()=>{}));
+  if(list){
+   jobs.push(rest('social_post_reactions?select=post_id,user_id,reaction_type&post_id=in.'+list).then(rows=>{reactions=rows||[]}).catch(()=>{}));
+   jobs.push(rest('social_post_comments?select=id,post_id,author_id,author_name,author_avatar,content,created_at&post_id=in.'+list+'&order=created_at.asc&limit=1000').then(rows=>{comments=rows||[]}).catch(()=>{}));
+  }else{reactions=[];comments=[];verifiedAuthorIds=new Set()}
+  await Promise.all(jobs);saveFeedCache();draw();
+ }catch(e){
+  if(!posts.length){$('feed').innerHTML='<div class="empty"><b>Your Social Feed</b>Could not refresh right now. Check your connection and try again.<br><button type="button" id="retryFeed">Try again</button></div>'}
+  const retry=$('retryFeed');if(retry)retry.onclick=()=>loadPosts();
+ }
 }
 const REACTION_TYPES={Like:{emoji:'👍',label:'Like'},Love:{emoji:'❤️',label:'Love'},Care:{emoji:'🥰',label:'Care'},Haha:{emoji:'😂',label:'Haha'},Wow:{emoji:'😮',label:'Wow'},Sad:{emoji:'😢',label:'Sad'},Angry:{emoji:'😡',label:'Angry'}};
 /* SASTIFY native-looking dialogs replaced with iPhone glass modal */
