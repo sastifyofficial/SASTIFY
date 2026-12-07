@@ -350,6 +350,32 @@ async function api(path,opts={}){
  }catch(e){if(e.name==='AbortError')throw Error('Supabase request timed out after 15 seconds');throw e}
  finally{clearTimeout(timeout)}
 }
+async function loadCategories(){
+ let loadError=null;
+ try{
+  const r=await api('/rest/v1/shop_categories?select=id,name,slug,parent_id,image_url,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
+  categories=Array.isArray(r.data)?r.data:[];
+ }catch(e){
+  loadError=e;
+  categories=[];
+  console.error('SASTIFY category catalog failed:',e);
+ }
+ const count=$('categoryPageCount');
+ if(loadError){
+  const msg='Categories could not load: '+esc(loadError.message);
+  if($('categoriesPageGrid'))$('categoriesPageGrid').innerHTML='<div class="category-load-error">'+msg+'</div>';
+  if($('categories'))$('categories').innerHTML='<div class="category-load-error">'+msg+'</div>';
+  if(count)count.textContent='Category loading failed';
+  return;
+ }
+ categoryPageParent=null;
+ homeCategoryParent=null;
+ renderCategoryPage(categoryChildren(null));
+ if($('categories')){
+  const homeRows=categoryChildren(null).slice(0,(window.innerWidth<=560?8:16));
+  $('categories').innerHTML=homeRows.map(c=>'<button class="cat" data-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join('');
+ }
+}
 async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const categoryParam=new URLSearchParams(location.search).get('category');if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
