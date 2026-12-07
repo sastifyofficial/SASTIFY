@@ -194,6 +194,10 @@ body{background:#fff!important;color:#101114!important}
 .post-menu-pop button>span{flex:1}
 .post-menu-pop button.danger{color:#d93645}
 .post-menu-divider{height:1px;background:#eceef0;margin:5px 4px}
+/* Comment owner controls */
+.comment-item{position:relative;padding-right:28px!important}
+.comment-delete{position:absolute;right:0;top:2px;width:27px;height:27px;border:0;border-radius:50%;background:transparent;color:#777b82;font-size:18px;line-height:1;cursor:pointer}
+.comment-delete:hover,.comment-delete:focus{background:#f1f2f3;color:#d93645}
 </style>
 <link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=5"><link rel="stylesheet" href="/assets/sastify-desktop-social-layout.css?v=1"><link rel="stylesheet" href="/assets/sastify-social-ios.css?v=1"><style id="profile-tab-click-fix">.social-bottom,.social-bottom-inner{pointer-events:auto!important;z-index:999!important}.social-tab[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style></head>
 <body>
@@ -300,7 +304,7 @@ function draw(){
   postReactions.forEach(r=>counts[r.reaction_type]=(counts[r.reaction_type]||0)+1);
   const total=postReactions.length,commentList=comments.filter(c=>c.post_id===p.id),commentCount=commentList.length;
   const reactionSummary=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,3).map(k=>'<span class="reaction-dot">'+(REACTION_TYPES[k]?.emoji||'👍')+'</span>').join('');
-  const commentHtml=commentList.slice(-3).map(c=>'<div class="comment-item"><img src="'+esc(c.author_avatar||fallback)+'" alt=""><div><b>'+esc(c.author_name||'SASTIFY Member')+'</b><p>'+esc(c.content)+'</p></div></div>').join('');
+  const commentHtml=commentList.slice(-3).map(c=>'<div class="comment-item" data-comment-id="'+esc(c.id)+'"><img src="'+esc(c.author_avatar||fallback)+'" alt=""><div><b>'+esc(c.author_name||'SASTIFY Member')+'</b><p>'+esc(c.content)+'</p></div>'+(c.author_id===session.user.id?'<button type="button" class="comment-delete" data-delete-comment="'+esc(c.id)+'" aria-label="Delete comment" title="Delete comment">···</button>':'')+'</div>').join('');
   const chosen=mine&&REACTION_TYPES[mine.reaction_type]?mine.reaction_type:null;
   const reactionOptions=Object.entries(REACTION_TYPES).map(([key,val])=>'<button type="button" class="reaction-choice" data-reaction="'+key+'" aria-label="'+val.label+'">'+val.emoji+'<span>'+val.label+'</span></button>').join('');
   return '<article class="post" data-post="'+esc(p.id)+'"><div class="post-head"><div class="post-avatar"><img src="'+pic+'" alt=""></div><div class="post-author"><b>'+name+(verifiedAuthorIds.has(p.author_id)?' <span class="s-social-verified" aria-label="Verified"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#0866ff" stroke-width="2"/><path d="m8 12.2 2.6 2.6 5.5-5.7" fill="none" stroke="#0866ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'')+'</b><div class="post-meta">'+esc(timeAgo(p.created_at))+' · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17.9V18h-2v1.9A8 8 0 0 1 4.1 13H6v-2H4.1A8 8 0 0 1 11 4.1V6h2V4.1a8 8 0 0 1 6.9 6.9H18v2h1.9a8 8 0 0 1-6.9 6.9Z"/></svg></div></div><div class="post-menu"><button class="more" type="button" aria-label="More options" aria-expanded="false">•••</button><div class="post-menu-pop"><button type="button" data-post-menu="save">☆ <span>Save post</span></button><button type="button" data-post-menu="copy">↗ <span>Copy link</span></button><button type="button" data-post-menu="hide">⊖ <span>Hide post</span></button>' +(p.author_id===session.user.id?'<div class="post-menu-divider"></div><button type="button" data-post-menu="edit">✎ <span>Edit post</span></button><button type="button" class="danger" data-post-menu="delete">⌫ <span>Delete post</span></button>':'<div class="post-menu-divider"></div><button type="button" class="danger" data-post-menu="report">⚑ <span>Report post</span></button>') + '</div></div></div>'+(p.content?'<p class="post-text">'+esc(p.content)+'</p>':'')+media+
@@ -314,6 +318,8 @@ document.querySelectorAll('[data-action="react"]').forEach(b=>b.onclick=()=>{con
  document.querySelectorAll('[data-reaction]').forEach(b=>b.onclick=()=>saveReaction(b.closest('.post').dataset.post,b.dataset.reaction));
  document.querySelectorAll('[data-action="comment"],[data-focus-comment]').forEach(b=>b.onclick=()=>b.closest('.post').querySelector('.comment-input').focus());
  document.querySelectorAll('[data-comment-form]').forEach(form=>form.onsubmit=e=>{e.preventDefault();sendComment(form.closest('.post').dataset.post,form)});
+ document.querySelectorAll('[data-delete-comment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteComment;if(!id||!confirm('এই কমেন্টটি ডিলেট করবেন?'))return;try{await rest('social_post_comments?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});comments=comments.filter(c=>c.id!==id);draw()}catch(_){alert('কমেন্ট ডিলেট করা যায়নি। আবার চেষ্টা করুন।')}});
+
  document.querySelectorAll('[data-action="share"]').forEach(b=>b.onclick=async()=>{const url=location.origin+'/social.html#post-'+b.closest('.post').dataset.post;try{if(navigator.share)await navigator.share({title:'SASTIFY post',url});else await navigator.clipboard.writeText(url);}catch(_){}});
 }
 async function saveReaction(postId,type){
