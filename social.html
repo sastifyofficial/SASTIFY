@@ -123,7 +123,7 @@ const $=id=>document.getElementById(id);let session=null,profile={},posts=[],ver
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="100%" height="100%" fill="#eaf0f8"/><circle cx="40" cy="29" r="14" fill="#9aabc1"/><path d="M12 75c3-18 13-27 28-27s25 9 28 27" fill="#9aabc1"/></svg>');
 function avatar(){return profile.avatar_url||profile.profile_photo_url||session?.user?.user_metadata?.avatar_url||session?.user?.user_metadata?.profile_photo_url||fallback}
-function setAvatar(){['myAvatar','tabAvatar','menuAvatar'].forEach(id=>$(id).src=avatar());}
+function setAvatar(){['myAvatar','tabAvatar','menuAvatar'].forEach(id=>{const el=$(id);if(el)el.src=avatar();});}
 async function rest(path,options={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let r;try{r=await fetch(API+'/rest/v1/'+path,{...options,signal:controller.signal,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(options.headers||{})}})}catch(e){if(e.name==='AbortError')throw Error('Feed request timed out');throw e}finally{clearTimeout(timer)};if(!r.ok)throw Error(await r.text());return r.status===204?null:r.json()}
 async function init(){
  try{session=await window.SASTIFY_AUTH.getSession()}catch(e){}
