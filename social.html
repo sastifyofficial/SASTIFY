@@ -229,6 +229,63 @@ body{background:#fff!important;color:#101114!important}
 .sf-dialog-actions .sf-dialog-ok{background:linear-gradient(180deg,#258bff,#0872ed);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 5px 14px rgba(0,105,230,.2)}
 .sf-dialog-actions .sf-dialog-ok.danger{background:linear-gradient(180deg,#ff6470,#e83b4d);box-shadow:0 5px 14px rgba(220,45,65,.18)}
 @media(prefers-reduced-motion:reduce){.sf-dialog-backdrop,.sf-dialog{transition:none}}
+
+/* Refined light glass: softer blur and translucent social post cards */
+.sf-dialog-backdrop{
+ background:rgba(18,22,30,.22)!important;
+ backdrop-filter:blur(7px)!important;
+ -webkit-backdrop-filter:blur(7px)!important;
+}
+.sf-dialog{
+ background:rgba(255,255,255,.88)!important;
+ backdrop-filter:blur(16px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
+ border-color:rgba(255,255,255,.78)!important;
+ box-shadow:0 18px 48px rgba(20,30,50,.16),inset 0 1px rgba(255,255,255,.92)!important;
+}
+/* Glass-style feed cards */
+body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!important}
+.feed{gap:14px!important}
+.post{
+ position:relative!important;
+ background:rgba(255,255,255,.76)!important;
+ border:1px solid rgba(255,255,255,.92)!important;
+ border-bottom:1px solid rgba(220,226,235,.82)!important;
+ border-radius:22px!important;
+ padding:17px 15px 15px!important;
+ margin:0 0 14px!important;
+ box-shadow:0 7px 24px rgba(34,48,70,.055),inset 0 1px rgba(255,255,255,.95)!important;
+ backdrop-filter:blur(12px) saturate(135%)!important;
+ -webkit-backdrop-filter:blur(12px) saturate(135%)!important;
+ overflow:visible!important;
+}
+.post:before{display:none!important}
+.post-head{padding:0!important}
+.post-text{color:#171b22!important}
+.post-media{
+ border:1px solid rgba(255,255,255,.8)!important;
+ box-shadow:0 5px 18px rgba(25,35,50,.08)!important;
+}
+.post-stats{border-color:rgba(220,226,235,.65)!important}
+.post-actions .post-action{border-radius:12px!important;transition:background .16s ease,transform .16s ease!important}
+.post-actions .post-action:hover{background:rgba(235,241,249,.72)!important}
+.post-menu-pop,.comment-menu{
+ background:rgba(255,255,255,.92)!important;
+ backdrop-filter:blur(14px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(145%)!important;
+ border-color:rgba(255,255,255,.85)!important;
+ box-shadow:0 12px 30px rgba(30,42,60,.13)!important;
+}
+.comment-item>div{background:rgba(242,245,249,.78)!important}
+.comment-input{background:rgba(241,244,248,.82)!important}
+@media(max-width:560px){
+ .post{padding:15px 12px 13px!important;border-radius:19px!important;margin-bottom:12px!important}
+ .post-text{margin-left:49px!important}
+ .post-media{width:calc(100% - 49px)!important;margin-left:49px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .sf-dialog,.sf-dialog-backdrop{transition:none!important}
+}
 </style>
 <link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=5"><link rel="stylesheet" href="/assets/sastify-desktop-social-layout.css?v=1"><link rel="stylesheet" href="/assets/sastify-social-ios.css?v=1"><style id="profile-tab-click-fix">.social-bottom,.social-bottom-inner{pointer-events:auto!important;z-index:999!important}.social-tab[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style></head>
 <body>
