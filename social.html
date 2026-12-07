@@ -214,6 +214,21 @@ body{background:#fff!important;color:#101114!important}
 .comment-menu button{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:#fff;text-align:left;font-size:12px;color:#292c31;cursor:pointer}
 .comment-menu button:hover{background:#f3f4f5}
 .comment-menu .comment-delete{position:static;width:100%;height:auto;border-radius:7px;color:#d93645;font-size:12px;line-height:normal}
+/* iPhone-inspired translucent glass dialogs */
+.sf-dialog-backdrop{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(12,16,25,.34);backdrop-filter:blur(13px) saturate(145%);-webkit-backdrop-filter:blur(13px) saturate(145%);opacity:0;transition:opacity .18s ease}
+.sf-dialog-backdrop.show{opacity:1}
+.sf-dialog{width:min(100%,360px);padding:23px 21px 18px;border:1px solid rgba(255,255,255,.62);border-radius:27px;background:rgba(250,252,255,.78);backdrop-filter:blur(32px) saturate(180%);-webkit-backdrop-filter:blur(32px) saturate(180%);box-shadow:0 22px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.8);text-align:center;transform:translateY(10px) scale(.97);transition:transform .2s cubic-bezier(.2,.8,.2,1);color:#17191e}
+.sf-dialog-backdrop.show .sf-dialog{transform:translateY(0) scale(1)}
+.sf-dialog-icon{width:38px;height:38px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.8);color:#0875ed;font-size:19px;font-weight:700}
+.sf-dialog-title{margin:0 0 7px;font-size:18px;font-weight:700;letter-spacing:-.35px}
+.sf-dialog-message{margin:0 auto 19px;max-width:290px;color:#515761;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.sf-dialog-input{width:100%;height:43px;margin:0 0 17px;padding:0 13px;border:1px solid rgba(120,130,145,.24);border-radius:13px;background:rgba(255,255,255,.7);color:#17191e;font-size:15px;outline:none}
+.sf-dialog-input:focus{border-color:#1683ff;box-shadow:0 0 0 3px rgba(22,131,255,.12)}
+.sf-dialog-actions{display:flex;gap:9px}
+.sf-dialog-actions button{flex:1;min-height:42px;border:1px solid rgba(255,255,255,.65);border-radius:13px;background:rgba(255,255,255,.64);color:#176bd0;font-size:14px;font-weight:650;cursor:pointer}
+.sf-dialog-actions .sf-dialog-ok{background:linear-gradient(180deg,#258bff,#0872ed);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 5px 14px rgba(0,105,230,.2)}
+.sf-dialog-actions .sf-dialog-ok.danger{background:linear-gradient(180deg,#ff6470,#e83b4d);box-shadow:0 5px 14px rgba(220,45,65,.18)}
+@media(prefers-reduced-motion:reduce){.sf-dialog-backdrop,.sf-dialog{transition:none}}
 </style>
 <link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=5"><link rel="stylesheet" href="/assets/sastify-desktop-social-layout.css?v=1"><link rel="stylesheet" href="/assets/sastify-social-ios.css?v=1"><style id="profile-tab-click-fix">.social-bottom,.social-bottom-inner{pointer-events:auto!important;z-index:999!important}.social-tab[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style></head>
 <body>
@@ -301,16 +316,41 @@ async function loadPosts(){
  }catch(e){$('feed').innerHTML='<div class="empty"><b>Your Social Feed</b>Posts are taking too long to load. Check your connection and try again.<br><button type="button" id="retryFeed">Try again</button></div>';const retry=$('retryFeed');if(retry)retry.onclick=()=>{$('feed').innerHTML='<div class="empty"><b>Your Social Feed</b>Loading posts…</div>';loadPosts()};}
 }
 const REACTION_TYPES={Like:{emoji:'👍',label:'Like'},Love:{emoji:'❤️',label:'Love'},Care:{emoji:'🥰',label:'Care'},Haha:{emoji:'😂',label:'Haha'},Wow:{emoji:'😮',label:'Wow'},Sad:{emoji:'😢',label:'Sad'},Angry:{emoji:'😡',label:'Angry'}};
+/* SASTIFY native-looking dialogs replaced with iPhone glass modal */
+function sastifyDialog({title='SASTIFY',message='',kind='alert',value='',placeholder='',confirmText='Continue',cancelText='Cancel',danger=false}={}){
+ return new Promise(resolve=>{
+  const old=document.querySelector('.sf-dialog-backdrop');if(old)old.remove();
+  const wrap=document.createElement('div');wrap.className='sf-dialog-backdrop';
+  const panel=document.createElement('section');panel.className='sf-dialog';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+  const icon=kind==='confirm'?'?':kind==='prompt'?'✎':'✓';
+  panel.innerHTML='<div class="sf-dialog-icon">'+icon+'</div><h3 class="sf-dialog-title"></h3><p class="sf-dialog-message"></p>'+(kind==='prompt'?'<input class="sf-dialog-input" type="text" maxlength="2000">':'')+'<div class="sf-dialog-actions"></div>';
+  panel.querySelector('.sf-dialog-title').textContent=title;
+  panel.querySelector('.sf-dialog-message').textContent=message;
+  const input=panel.querySelector('.sf-dialog-input');if(input){input.value=value;input.placeholder=placeholder}
+  const actions=panel.querySelector('.sf-dialog-actions');
+  const finish=result=>{wrap.classList.remove('show');setTimeout(()=>wrap.remove(),160);document.removeEventListener('keydown',keyHandler);resolve(result)};
+  const keyHandler=e=>{if(e.key==='Escape')finish(kind==='prompt'?null:kind==='confirm'?false:undefined);if(e.key==='Enter'&&kind==='prompt'){e.preventDefault();finish(input.value)}};
+  if(kind!=='alert'){const cancel=document.createElement('button');cancel.className='sf-dialog-cancel';cancel.textContent=cancelText;cancel.onclick=()=>finish(kind==='prompt'?null:false);actions.appendChild(cancel)}
+  const ok=document.createElement('button');ok.className='sf-dialog-ok'+(danger?' danger':'');ok.textContent=confirmText;ok.onclick=()=>finish(kind==='prompt'?input.value:kind==='confirm'?true:undefined);actions.appendChild(ok);
+  wrap.appendChild(panel);document.body.appendChild(wrap);
+  requestAnimationFrame(()=>{wrap.classList.add('show');if(input)input.focus();else ok.focus()});
+  wrap.addEventListener('click',e=>{if(e.target===wrap)finish(kind==='prompt'?null:kind==='confirm'?false:undefined)});
+  document.addEventListener('keydown',keyHandler);
+ });
+}
+const sfAlert=(message,title='SASTIFY')=>sastifyDialog({title,message,kind:'alert',confirmText:'OK'});
+const sfConfirm=(message,title='Confirm action',danger=false)=>sastifyDialog({title,message,kind:'confirm',confirmText:danger?'Delete':'Continue',cancelText:'Cancel',danger});
+const sfPrompt=(message,value='',title='Edit')=>sastifyDialog({title,message,kind:'prompt',value,placeholder:'Write here…',confirmText:'Save',cancelText:'Cancel'});
 function readPostIds(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(_){return[]}}
 function writePostIds(k,v){try{localStorage.setItem(k,JSON.stringify([...new Set(v)]))}catch(_){}}
 async function handlePostMenu(card,action){
  const id=card?.dataset.post;if(!id)return;const post=posts.find(p=>p.id===id);if(!post)return;
  if(action==='save'){const a=readPostIds('sastify_saved_posts');const n=a.includes(id)?a.filter(x=>x!==id):[...a,id];writePostIds('sastify_saved_posts',n);const l=card.querySelector('[data-post-menu="save"] span');if(l)l.textContent=n.includes(id)?'Remove from saved':'Save post';return}
- if(action==='copy'){const url=location.origin+'/social.html#post-'+id;try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(url);else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}alert('Post link copied.')}catch(_){alert(url)}return}
- if(action==='hide'){if(!confirm('এই পোস্টটি আপনার ফিড থেকে লুকাবেন?'))return;writePostIds('sastify_hidden_posts',[...readPostIds('sastify_hidden_posts'),id]);posts=posts.filter(p=>p.id!==id);draw();return}
- if(action==='edit'){const c=prompt('পোস্টটি সম্পাদনা করুন:',post.content||'');if(c===null)return;if(!c.trim()&&!post.media_url){alert('পোস্টে লেখা অথবা ছবি/ভিডিও থাকতে হবে।');return}try{await rest('social_posts?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({content:c.trim(),updated_at:new Date().toISOString()})});post.content=c.trim();draw()}catch(_){alert('পোস্ট সম্পাদনা করা যায়নি।')}return}
- if(action==='delete'){if(!confirm('এই পোস্টটি স্থায়ীভাবে মুছে ফেলবেন?'))return;try{await rest('social_posts?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});posts=posts.filter(p=>p.id!==id);reactions=reactions.filter(x=>x.post_id!==id);comments=comments.filter(x=>x.post_id!==id);draw()}catch(_){alert('পোস্ট মুছে ফেলা যায়নি।')}return}
- if(action==='report'){const reason=prompt('কেন এই পোস্টটি রিপোর্ট করছেন? (Spam, harassment, inappropriate content ইত্যাদি)');if(!reason||!reason.trim())return;try{await rest('social_post_reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({post_id:id,reporter_id:session.user.id,reported_user_id:post.author_id,reason:reason.trim()})});alert('রিপোর্ট জমা হয়েছে। ধন্যবাদ।')}catch(_){alert('রিপোর্ট জমা হয়নি। Supabase-এ social_post_reports SQL migration চালাতে হবে।')}}
+ if(action==='copy'){const url=location.origin+'/social.html#post-'+id;try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(url);else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}await sfAlert('Post link copied.','Copied')}catch(_){await sfAlert(url,'Post link')}return}
+ if(action==='hide'){if(!await sfConfirm('এই পোস্টটি আপনার ফিড থেকে লুকাবেন?','Hide post'))return;writePostIds('sastify_hidden_posts',[...readPostIds('sastify_hidden_posts'),id]);posts=posts.filter(p=>p.id!==id);draw();return}
+ if(action==='edit'){const c=await sfPrompt('পোস্টটি সম্পাদনা করুন:',post.content||'','Edit post');if(c===null)return;if(!c.trim()&&!post.media_url){await sfAlert('পোস্টে লেখা অথবা ছবি/ভিডিও থাকতে হবে।','Post required');return}try{await rest('social_posts?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({content:c.trim(),updated_at:new Date().toISOString()})});post.content=c.trim();draw()}catch(_){await sfAlert('পোস্ট সম্পাদনা করা যায়নি।','Error')}return}
+ if(action==='delete'){if(!await sfConfirm('এই পোস্টটি স্থায়ীভাবে মুছে ফেলবেন?','Delete post',true))return;try{await rest('social_posts?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});posts=posts.filter(p=>p.id!==id);reactions=reactions.filter(x=>x.post_id!==id);comments=comments.filter(x=>x.post_id!==id);draw()}catch(_){await sfAlert('পোস্ট মুছে ফেলা যায়নি।','Error')}return}
+ if(action==='report'){const reason=await sfPrompt('কেন এই পোস্টটি রিপোর্ট করছেন? (Spam, harassment, inappropriate content ইত্যাদি)','', 'Report post');if(!reason||!reason.trim())return;try{await rest('social_post_reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({post_id:id,reporter_id:session.user.id,reported_user_id:post.author_id,reason:reason.trim()})});await sfAlert('রিপোর্ট জমা হয়েছে। ধন্যবাদ।','Report submitted')}catch(_){await sfAlert('রিপোর্ট জমা হয়নি। Supabase-এ social_post_reports SQL migration চালাতে হবে।','Report failed')}}
 }
 function draw(){
  if(!posts.length){$('feed').innerHTML='<div class="empty"><b>Your feed starts here</b>Share a photo, video or thought with the SASTIFY community.</div>';return}
@@ -335,9 +375,9 @@ document.querySelectorAll('[data-action="react"]').forEach(b=>b.onclick=()=>{con
  document.querySelectorAll('[data-action="comment"],[data-focus-comment]').forEach(b=>b.onclick=()=>b.closest('.post').querySelector('.comment-input').focus());
  document.querySelectorAll('[data-comment-form]').forEach(form=>form.onsubmit=e=>{e.preventDefault();sendComment(form.closest('.post').dataset.post,form)});
  document.querySelectorAll('.comment-more').forEach(b=>b.onclick=e=>{e.stopPropagation();const wrap=b.closest('.comment-owner-actions');document.querySelectorAll('.comment-owner-actions.open').forEach(x=>{if(x!==wrap)x.classList.remove('open')});wrap.classList.toggle('open');b.setAttribute('aria-expanded',wrap.classList.contains('open')?'true':'false')});
- document.querySelectorAll('[data-delete-comment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteComment;if(!id||!confirm('এই কমেন্টটি ডিলেট করবেন?'))return;try{await rest('social_post_comments?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
- document.querySelectorAll('[data-edit-comment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.editComment;const c=comments.find(x=>x.id===id);if(!c)return;const next=prompt('আপনার কমেন্ট সম্পাদনা করুন:',c.content||'');if(next===null)return;if(!next.trim()){alert('কমেন্ট খালি রাখা যাবে না।');return}try{await rest('social_post_comments?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({content:next.trim(),updated_at:new Date().toISOString()})});c.content=next.trim();draw()}catch(_){alert('কমেন্ট সম্পাদনা করা যায়নি। আবার চেষ্টা করুন।')}});
- comments=comments.filter(c=>c.id!==id);draw()}catch(_){alert('কমেন্ট ডিলেট করা যায়নি। আবার চেষ্টা করুন।')}});
+ document.querySelectorAll('[data-delete-comment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteComment;if(!id||!await sfConfirm('এই কমেন্টটি ডিলেট করবেন?','Delete comment',true))return;try{await rest('social_post_comments?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
+ document.querySelectorAll('[data-edit-comment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.editComment;const c=comments.find(x=>x.id===id);if(!c)return;const next=await sfPrompt('আপনার কমেন্ট সম্পাদনা করুন:',c.content||'','Edit comment');if(next===null)return;if(!next.trim()){await sfAlert('কমেন্ট খালি রাখা যাবে না।','Comment required');return}try{await rest('social_post_comments?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({content:next.trim(),updated_at:new Date().toISOString()})});c.content=next.trim();draw()}catch(_){await sfAlert('কমেন্ট সম্পাদনা করা যায়নি। আবার চেষ্টা করুন।','Error')}});
+ comments=comments.filter(c=>c.id!==id);draw()}catch(_){await sfAlert('কমেন্ট ডিলেট করা যায়নি। আবার চেষ্টা করুন।','Error')}});
 
  document.querySelectorAll('[data-action="share"]').forEach(b=>b.onclick=async()=>{const url=location.origin+'/social.html#post-'+b.closest('.post').dataset.post;try{if(navigator.share)await navigator.share({title:'SASTIFY post',url});else await navigator.clipboard.writeText(url);}catch(_){}});
 }
@@ -353,7 +393,7 @@ async function saveReaction(postId,type){
    if(result?.[0])reactions.push(result[0]);else reactions.push({post_id:postId,user_id:session.user.id,reaction_type:type});
   }
   draw();
- }catch(e){alert('Reaction could not be saved. Please check the Social Reactions SQL setup.');}
+ }catch(e){await sfAlert('Reaction could not be saved. Please check the Social Reactions SQL setup.','Reaction failed');}
 }
 async function sendComment(postId,form){
  const input=form.querySelector('.comment-input'),content=input.value.trim(),button=form.querySelector('.send');
@@ -364,7 +404,7 @@ async function sendComment(postId,form){
   const result=await rest('social_post_comments',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({post_id:postId,author_id:u.id,author_name:profile.full_name||profile.name||m.full_name||m.name||'SASTIFY Member',author_avatar:avatar()===fallback?null:avatar(),content})});
   if(result?.[0])comments.push(result[0]);
   input.value='';draw();
- }catch(e){alert('Comment could not be sent. Please check the Social Comments SQL setup.');}
+ }catch(e){await sfAlert('Comment could not be sent. Please check the Social Comments SQL setup.','Comment failed');}
  finally{button.disabled=false;}
 }
 function timeAgo(v){const n=Math.max(0,Date.now()-new Date(v).getTime());if(n<60000)return'Just now';if(n<3600000)return Math.floor(n/60000)+' min ago';if(n<86400000)return Math.floor(n/3600000)+' hr ago';return new Date(v).toLocaleDateString();}
@@ -376,7 +416,7 @@ $('publishPost').onclick=async()=>{const content=$('postText').value.trim(),file
 const u=session.user,m=u.user_metadata||{};await rest('social_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:u.id,author_name:profile.full_name||profile.name||m.full_name||m.name||'SASTIFY Member',author_avatar:avatar()===fallback?null:avatar(),content,media_url,media_type})});$('postText').value='';$('postFile').value='';closeComposer();await loadPosts();}catch(e){status.textContent='Post could not be published. '+(String(e.message||e).includes('social_posts')?'Please run the Social Feed SQL setup first.':'Please check database/storage setup.');}finally{btn.disabled=false;}};
 $('searchForm').onsubmit=e=>{e.preventDefault();const q=$('searchInput').value.trim();if(q)location.href='/search.html?q='+encodeURIComponent(q);};
 const menu=$('accountMenu'),mb=$('menuButton');mb.onclick=e=>{e.stopPropagation();menu.classList.toggle('open');mb.setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')};document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}if(!e.target.closest('.post-menu'))document.querySelectorAll('.post-menu.open').forEach(x=>{x.classList.remove('open');x.querySelector('.more')?.setAttribute('aria-expanded','false')})});
-$('appDownloadMenu').onclick=e=>{e.preventDefault();menu.classList.remove('open');alert('The official SASTIFY Android app download will be available here.');};
+$('appDownloadMenu').onclick=async e=>{e.preventDefault();menu.classList.remove('open');await sfAlert('The official SASTIFY Android app download will be available here.','Coming soon');};
 $('logout').onclick=async()=>{try{await window.SASTIFY_AUTH.logout()}catch(_){}location.href='/';};
 init();
 })();
