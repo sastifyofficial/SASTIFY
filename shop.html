@@ -467,7 +467,6 @@ async function loadProducts(){
  try{
   const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=500');
   products=r.data||[];
-  if(scrollToProducts)$('categoryProductsSection').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){products=[];loadError=e;console.warn('SASTIFY product catalog:',e)}
  renderProducts(products,$('productGrid'));
  if(loadError){$('productGrid').innerHTML='<div class="category-load-error">Products could not load: '+esc(loadError.message)+'. Please check the Shop database access SQL migration.</div>'}
