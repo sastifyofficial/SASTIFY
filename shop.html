@@ -462,20 +462,32 @@ function isRemovedFashionCategory(c){
   slug==='fashion' || slug==='fashion-clothing' ||
   slug.startsWith('fashion-') || slug.startsWith('men-') || slug.startsWith('women-');
 }
+function dedupeOtherCategories(rows){
+ const list=(rows||[]).filter(c=>!isRemovedFashionCategory(c));
+ const otherProducts=list.find(c=>categoryNameKey(c)==='other products');
+ if(!otherProducts)return list.filter(c=>categoryNameKey(c)!=='other');
+ return list.filter(c=>categoryNameKey(c)!=='other'||String(c.parent_id||'')!==String(otherProducts.parent_id||''));
+}
 function categoryChildren(parentId){
- if(parentId)return categories.filter(c=>String(c.parent_id||'')===String(parentId)&&!isRemovedFashionCategory(c));
- return categories.filter(c=>!c.parent_id&&!isRemovedFashionCategory(c));
+ const rows=parentId?categories.filter(c=>String(c.parent_id||'')===String(parentId)):categories.filter(c=>!c.parent_id);
+ return dedupeOtherCategories(rows);
 }
 function categoryLabel(c){return c.name}
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
  const parent=categoryPageParent?categories.find(c=>String(c.id)===String(categoryPageParent)):null;
- const list=(rows||categoryChildren(categoryPageParent)).filter(c=>!isRemovedFashionCategory(c));
+ const list=dedupeOtherCategories(rows||categoryChildren(categoryPageParent));
  root.innerHTML=(parent?'<button class="secondary" data-page-back>← All categories</button>':'')+(list.length?list.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>');
  $('categoryPageCount').textContent=(parent?parent.name+' · ':'')+list.length+' categories available';
 }
 function categoryBranchIds(categoryId){
  const ids=new Set([String(categoryId)]);
+ const selected=categories.find(c=>String(c.id)===String(categoryId));
+ if(selected){
+  const siblingOther=categories.filter(c=>String(c.parent_id||'')===String(selected.parent_id||''));
+  const selectedIsOther=categoryNameKey(selected)==='other'||categoryNameKey(selected)==='other products';
+  if(selectedIsOther)siblingOther.filter(c=>categoryNameKey(c)==='other'||categoryNameKey(c)==='other products').forEach(c=>ids.add(String(c.id)));
+ }
  let changed=true;
  while(changed){
   changed=false;
@@ -589,7 +601,7 @@ $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoVi
 $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
 $('allCategories').addEventListener('click',()=>showView('categories'));
 $('categoryPageSearch').addEventListener('submit',e=>e.preventDefault());
-$('categoryPageSearchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();renderCategoryPage(categories.filter(c=>!isRemovedFashionCategory(c)&&c.name.toLowerCase().includes(q)))});
+$('categoryPageSearchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();renderCategoryPage(dedupeOtherCategories(categories.filter(c=>c.name.toLowerCase().includes(q))))});
 $('categoriesPageGrid').addEventListener('click',e=>{if(e.target.closest('[data-page-back]')){categoryPageParent=null;renderCategoryPage(categoryChildren(null));return}const b=e.target.closest('[data-page-cat]');if(!b)return;document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat,true)});
 $('showAllCategoryProducts').addEventListener('click',()=>showCategoryProducts(null,true));
 function applyHomeCategory(categoryId){
