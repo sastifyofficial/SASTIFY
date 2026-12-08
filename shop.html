@@ -445,7 +445,7 @@ function categoryPictureHtml(c){
  return '<span class="cat-fallback cat-photo cat-icon-only" role="img" aria-label="'+esc(name)+'">'+fallback+'</span>';
 }
 
-function isFashionCategory(c){return /^(fashion(?:\\s*(?:&|and)\\s*clothing)?|clothing)$/i.test(String(c&&c.name||'').trim())}
+function isFashionCategory(c){return /^(fashion(?:\s*(?:&|and)\s*clothing)?|clothing)$/i.test(String(c&&c.name||'').trim())}
 function isGenderGroup(c){return /^(man|men|mens|woman|women|womens)$/i.test(String(c&&c.name||'').trim())}
 function categoryChildren(parentId){
  if(parentId){
