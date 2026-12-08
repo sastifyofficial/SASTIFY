@@ -445,20 +445,34 @@ function categoryPictureHtml(c){
  return '<span class="cat-fallback cat-photo cat-icon-only" role="img" aria-label="'+esc(name)+'">'+fallback+'</span>';
 }
 
-function isFashionCategory(c){return /^(fashion(?:\s*(?:&|and)\s*clothing)?|fashion\s*&\s*clothing|clothing)$/i.test(String(c&&c.name||'').trim())}
+function isFashionCategory(c){return /^(fashion(?:\\s*(?:&|and)\\s*clothing)?|clothing)$/i.test(String(c&&c.name||'').trim())}
+function isGenderGroup(c){return /^(man|men|mens|woman|women|womens)$/i.test(String(c&&c.name||'').trim())}
 function categoryChildren(parentId){
  if(parentId){
   const parent=categories.find(c=>String(c.id)===String(parentId));
-  if(parent&&isFashionCategory(parent))return [];
+  if(parent&&(isFashionCategory(parent)||isGenderGroup(parent)))return [];
   return categories.filter(c=>String(c.parent_id||'')===String(parentId));
  }
- const fashionParents=categories.filter(c=>!c.parent_id&&isFashionCategory(c));
- const fashionIds=new Set(fashionParents.map(c=>String(c.id)));
+ const fashionRoots=categories.filter(c=>isFashionCategory(c));
+ const fashionIds=new Set(fashionRoots.map(c=>String(c.id)));
  const regularRoots=categories.filter(c=>!c.parent_id&&!isFashionCategory(c));
- const fashionItems=categories.filter(c=>fashionIds.has(String(c.parent_id||'')));
- return [...regularRoots,...fashionItems];
+ const flattened=[];
+ const visited=new Set();
+ const walk=id=>{
+  categories.filter(c=>String(c.parent_id||'')===String(id)).forEach(child=>{
+   const key=String(child.id);
+   if(visited.has(key))return;
+   visited.add(key);
+   if(isGenderGroup(child)){walk(child.id);return;}
+   if(isFashionCategory(child)){walk(child.id);return;}
+   flattened.push(child);
+   walk(child.id);
+  });
+ };
+ fashionRoots.forEach(root=>walk(root.id));
+ return [...regularRoots,...flattened];
 }
-function categoryLabel(c){const p=categories.find(x=>String(x.id)===String(c.parent_id));return p&&!isFashionCategory(p)?p.name+' › '+c.name:c.name}
+function categoryLabel(c){const p=categories.find(x=>String(x.id)===String(c.parent_id));return p&&!isFashionCategory(p)&&!isGenderGroup(p)?p.name+' › '+c.name:c.name}
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
  const parent=categoryPageParent?categories.find(c=>String(c.id)===String(categoryPageParent)):null;
