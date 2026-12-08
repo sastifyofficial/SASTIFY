@@ -446,44 +446,20 @@ function categoryPictureHtml(c){
 }
 
 function categoryNameKey(c){
- return String(c&&c.name||'').replace(/&amp;|&#0*38;|&#x0*26;/gi,'&').replace(/\\s+/g,' ').trim().toLowerCase();
+ return String(c&&c.name||'').replace(/&amp;|&#0*38;|&#x0*26;/gi,'&').replace(/\s+/g,' ').trim().toLowerCase();
 }
-function isHiddenCategoryGroup(c){
- const n=categoryNameKey(c);
- return n==='fashion'||n==='fashion & clothing'||n==='fashion and clothing'||n==='clothing'||n==='man'||n==='men'||n==='mens'||n==='woman'||n==='women'||n==='womens';
-}
+const removedFashionCategoryNames=new Set([
+ 'fashion','fashion & clothing','fashion and clothing','clothing',
+ 'man','men','mens','woman','women','womens',
+ 'shoes','watches','belts & wallets','saree','three piece','kurti','tops',
+ 'jeans & trousers','dresses & gowns','salwar & kameez','bras & bralettes',
+ 'panties & underwear','nightwear','bags','watches & jewellery'
+]);
 function categoryChildren(parentId){
- if(parentId){
-  const parent=categories.find(c=>String(c.id)===String(parentId));
-  if(parent&&isHiddenCategoryGroup(parent))return [];
-  return categories.filter(c=>String(c.parent_id||'')===String(parentId));
- }
- const groupRoots=categories.filter(isHiddenCategoryGroup);
- const flattened=[];
- const visited=new Set();
- const walk=id=>{
-  categories.filter(c=>String(c.parent_id||'')===String(id)).forEach(child=>{
-   const key=String(child.id);
-   if(visited.has(key))return;
-   visited.add(key);
-   if(isHiddenCategoryGroup(child)){walk(child.id);return;}
-   flattened.push(child);
-   walk(child.id);
-  });
- };
- groupRoots.forEach(group=>walk(group.id));
- const regularRoots=categories.filter(c=>!c.parent_id&&!isHiddenCategoryGroup(c));
- const preferred=['shoes','watches','belts & wallets','saree','three piece','kurti','tops','jeans & trousers','dresses & gowns','salwar & kameez','bras & bralettes','panties & underwear','nightwear','bags','watches & jewellery'];
- const all=[...regularRoots,...flattened];
- return all.sort((a,b)=>{
-  const ai=preferred.indexOf(categoryNameKey(a)),bi=preferred.indexOf(categoryNameKey(b));
-  return (ai<0?9999:ai)-(bi<0?9999:bi);
- });
+ if(parentId)return categories.filter(c=>String(c.parent_id||'')===String(parentId)&&!removedFashionCategoryNames.has(categoryNameKey(c)));
+ return categories.filter(c=>!c.parent_id&&!removedFashionCategoryNames.has(categoryNameKey(c)));
 }
-function categoryLabel(c){
- const p=categories.find(x=>String(x.id)===String(c.parent_id));
- return p&&!isHiddenCategoryGroup(p)?p.name+' › '+c.name:c.name;
-}
+function categoryLabel(c){return c.name}
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
  const parent=categoryPageParent?categories.find(c=>String(c.id)===String(categoryPageParent)):null;
