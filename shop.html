@@ -463,7 +463,7 @@ function categoryLabel(c){return c.name}
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
  const parent=categoryPageParent?categories.find(c=>String(c.id)===String(categoryPageParent)):null;
- const list=rows||categoryChildren(categoryPageParent);
+ const list=(rows||categoryChildren(categoryPageParent)).filter(c=>!removedFashionCategoryNames.has(categoryNameKey(c)));
  root.innerHTML=(parent?'<button class="secondary" data-page-back>← All categories</button>':'')+(list.length?list.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>');
  $('categoryPageCount').textContent=(parent?parent.name+' · ':'')+list.length+' categories available';
 }
