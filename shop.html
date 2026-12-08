@@ -446,24 +446,19 @@ function categoryPictureHtml(c){
 }
 
 function categoryNameKey(c){
- return String(c&&c.name||'').replace(/&amp;/gi,'&').replace(/&#38;/g,'&').replace(/\\s+/g,' ').trim().toLowerCase();
+ return String(c&&c.name||'').replace(/&amp;|&#0*38;|&#x0*26;/gi,'&').replace(/\\s+/g,' ').trim().toLowerCase();
 }
-function isFashionCategory(c){
+function isHiddenCategoryGroup(c){
  const n=categoryNameKey(c);
- return n==='fashion'||n==='fashion & clothing'||n==='fashion and clothing'||n==='clothing';
-}
-function isGenderGroup(c){
- const n=categoryNameKey(c);
- return n==='man'||n==='men'||n==='mens'||n==='woman'||n==='women'||n==='womens';
+ return n==='fashion'||n==='fashion & clothing'||n==='fashion and clothing'||n==='clothing'||n==='man'||n==='men'||n==='mens'||n==='woman'||n==='women'||n==='womens';
 }
 function categoryChildren(parentId){
  if(parentId){
   const parent=categories.find(c=>String(c.id)===String(parentId));
-  if(parent&&(isFashionCategory(parent)||isGenderGroup(parent)))return [];
+  if(parent&&isHiddenCategoryGroup(parent))return [];
   return categories.filter(c=>String(c.parent_id||'')===String(parentId));
  }
- const specialRoots=categories.filter(isFashionCategory);
- const hiddenIds=new Set(specialRoots.map(c=>String(c.id)));
+ const groupRoots=categories.filter(isHiddenCategoryGroup);
  const flattened=[];
  const visited=new Set();
  const walk=id=>{
@@ -471,13 +466,13 @@ function categoryChildren(parentId){
    const key=String(child.id);
    if(visited.has(key))return;
    visited.add(key);
-   if(isFashionCategory(child)||isGenderGroup(child)){walk(child.id);return;}
+   if(isHiddenCategoryGroup(child)){walk(child.id);return;}
    flattened.push(child);
    walk(child.id);
   });
  };
- specialRoots.forEach(root=>walk(root.id));
- const regularRoots=categories.filter(c=>!c.parent_id&&!isFashionCategory(c)&&!isGenderGroup(c));
+ groupRoots.forEach(group=>walk(group.id));
+ const regularRoots=categories.filter(c=>!c.parent_id&&!isHiddenCategoryGroup(c));
  const preferred=['shoes','watches','belts & wallets','saree','three piece','kurti','tops','jeans & trousers','dresses & gowns','salwar & kameez','bras & bralettes','panties & underwear','nightwear','bags','watches & jewellery'];
  const all=[...regularRoots,...flattened];
  return all.sort((a,b)=>{
@@ -487,7 +482,7 @@ function categoryChildren(parentId){
 }
 function categoryLabel(c){
  const p=categories.find(x=>String(x.id)===String(c.parent_id));
- return p&&!isFashionCategory(p)&&!isGenderGroup(p)?p.name+' › '+c.name:c.name;
+ return p&&!isHiddenCategoryGroup(p)?p.name+' › '+c.name:c.name;
 }
 function renderCategoryPage(rows){
  const root=$('categoriesPageGrid');if(!root)return;
