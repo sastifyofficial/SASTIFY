@@ -470,7 +470,14 @@ function categoryChildren(parentId){
   });
  };
  fashionRoots.forEach(root=>walk(root.id));
- return [...regularRoots,...flattened];
+ const preferred=['shoes','watches','belts & wallets','saree','three piece','kurti','tops','jeans & trousers','dresses & gowns','salwar & kameez','bras & bralettes','panties & underwear','nightwear','bags','watches & jewellery'];
+ const all=[...regularRoots,...flattened];
+ return all.sort((a,b)=>{
+  const an=String(a.name||'').trim().toLowerCase(),bn=String(b.name||'').trim().toLowerCase();
+  const ai=preferred.indexOf(an),bi=preferred.indexOf(bn);
+  const ar=ai<0?Number.MAX_SAFE_INTEGER:ai,br=bi<0?Number.MAX_SAFE_INTEGER:bi;
+  return ar-br;
+ });
 }
 function categoryLabel(c){const p=categories.find(x=>String(x.id)===String(c.parent_id));return p&&!isFashionCategory(p)&&!isGenderGroup(p)?p.name+' › '+c.name:c.name}
 function renderCategoryPage(rows){
