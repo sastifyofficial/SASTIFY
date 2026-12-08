@@ -474,14 +474,31 @@ function renderCategoryPage(rows){
  root.innerHTML=(parent?'<button class="secondary" data-page-back>← All categories</button>':'')+(list.length?list.map(c=>'<button class="cat" data-page-cat="'+esc(c.id)+'"><span class="cat-picture">'+categoryPictureHtml(c)+'</span><span class="cat-name">'+esc(c.name)+'</span></button>').join(''):'<div class="empty">No categories found.</div>');
  $('categoryPageCount').textContent=(parent?parent.name+' · ':'')+list.length+' categories available';
 }
+function categoryBranchIds(categoryId){
+ const ids=new Set([String(categoryId)]);
+ let changed=true;
+ while(changed){
+  changed=false;
+  categories.forEach(c=>{
+   if(c.parent_id!=null&&ids.has(String(c.parent_id))&&!ids.has(String(c.id))){
+    ids.add(String(c.id));changed=true;
+   }
+  });
+ }
+ return ids;
+}
 function showCategoryProducts(categoryId,scrollToProducts=false){
  activeCategory=categoryId||'all';
  const picked=categoryId?categories.find(c=>String(c.id)===String(categoryId)):null;
  $('categoryProductsTitle').textContent=picked?picked.name:'Discover picks';
- $('categoryProductsSubtitle').textContent=picked?'All approved products in '+picked.name:'All approved products from SASTIFY sellers';
- const list=categoryId?products.filter(p=>String(p.category_id)===String(categoryId)):products;
+ $('categoryProductsSubtitle').textContent=picked?'Products in '+picked.name+' and its subcategories':'All approved products from SASTIFY sellers';
+ const branch=categoryId?categoryBranchIds(categoryId):null;
+ const list=categoryId?products.filter(p=>branch.has(String(p.category_id))):products;
  renderProducts(list,$('categoryProductsGrid'));
-
+ if(!list.length)$('categoryProductsGrid').innerHTML='<div class="empty">এই ক্যাটাগরিতে এখনো কোনো পণ্য নেই।</div>';
+ if(scrollToProducts){
+  requestAnimationFrame(()=> $('categoryProductsSection').scrollIntoView({behavior:'smooth',block:'start'}));
+ }
 }
 async function loadProducts(){
  let loadError=null;
@@ -573,13 +590,14 @@ $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
 $('allCategories').addEventListener('click',()=>showView('categories'));
 $('categoryPageSearch').addEventListener('submit',e=>e.preventDefault());
 $('categoryPageSearchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();renderCategoryPage(categories.filter(c=>!isRemovedFashionCategory(c)&&c.name.toLowerCase().includes(q)))});
-$('categoriesPageGrid').addEventListener('click',e=>{if(e.target.closest('[data-page-back]')){categoryPageParent=null;renderCategoryPage(categoryChildren(null));return}const b=e.target.closest('[data-page-cat]');if(!b)return;const children=categoryChildren(b.dataset.pageCat);if(children.length){categoryPageParent=b.dataset.pageCat;renderCategoryPage(children);return}document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat,true)});
+$('categoriesPageGrid').addEventListener('click',e=>{if(e.target.closest('[data-page-back]')){categoryPageParent=null;renderCategoryPage(categoryChildren(null));return}const b=e.target.closest('[data-page-cat]');if(!b)return;document.querySelectorAll('#categoriesPageGrid .cat').forEach(x=>x.classList.toggle('active',x===b));showCategoryProducts(b.dataset.pageCat,true)});
 $('showAllCategoryProducts').addEventListener('click',()=>showCategoryProducts(null,true));
 function applyHomeCategory(categoryId){
  activeCategory=categoryId||'all';
  const selected=categories.find(c=>String(c.id)===String(activeCategory));
  $('homeProductsTitle').textContent=selected?selected.name:'Discover picks';
- const list=selected?products.filter(p=>String(p.category_id)===String(selected.id)):products;
+ const branch=selected?categoryBranchIds(selected.id):null;
+ const list=selected?products.filter(p=>branch.has(String(p.category_id))):products;
  renderProducts(list,$('productGrid'));
  document.querySelectorAll('#categories .cat').forEach(x=>x.classList.toggle('active',x.dataset.cat===String(activeCategory)));
  $('productGrid').scrollIntoView({behavior:'smooth',block:'start'});
