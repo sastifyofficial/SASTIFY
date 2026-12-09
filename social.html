@@ -288,54 +288,45 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 }
 </style>
 <link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=5"><link rel="stylesheet" href="/assets/sastify-desktop-social-layout.css?v=1"><link rel="stylesheet" href="/assets/sastify-social-ios.css?v=1"><style id="profile-tab-click-fix">.social-bottom,.social-bottom-inner{pointer-events:auto!important;z-index:999!important}.social-tab[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style>  <link rel="stylesheet" href="glass-ui.css?v=1">
-<link rel="stylesheet" href="/assets/sastify-search-ui.css?v=1"><style id="sastify-reference-post-card">
-.post{overflow:hidden;padding:0!important;border:1px solid #e8ebf1;border-radius:24px!important;background:#fff;box-shadow:0 5px 22px rgba(20,35,60,.055)}
-.post-media{width:100%;max-height:620px;aspect-ratio:4/3;object-fit:cover;border-radius:0!important;margin:0!important;background:#f1f3f6}
-.post-head{padding:15px 16px 0;align-items:center}
-.post-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:0 16px;margin:9px 0 12px!important;font-size:15px;line-height:1.48;color:#273246;white-space:pre-wrap}
-.post-text.expanded{display:block;-webkit-line-clamp:unset;overflow:visible}
-.post-read-more{display:inline-block;margin:0 16px 12px;padding:0;border:0;background:none;color:#64748b;font-size:13px;font-weight:750}
-.post-stats{margin:0 16px;padding:10px 0 9px;border-top:1px solid #edf0f4}
-.post-actions{margin:0 12px;padding:10px 0 13px!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;border-top:1px solid #edf0f4}
-.post-action{min-width:0;min-height:44px;padding:5px 2px;border-radius:12px;background:transparent!important;color:#465367;font-size:12px;font-weight:700;gap:4px;white-space:nowrap}
-.post-action svg{width:19px;height:19px}
-.post-action.liked{background:#edf5ff!important;color:#1769e8}
-.post-action.bondup-active{color:#1769e8}
-.post-actions .reaction-wrap{min-width:0}
-.post .comment-list,.post .comment-box{margin-left:15px;margin-right:15px}
-.post .comment-box{margin-bottom:14px}
-.post-menu{position:absolute;right:13px;top:13px;z-index:3}
-.post-head{position:relative}
-.post-bondup{border:0;background:transparent;color:#4b5a70;font-weight:750;font-size:12px;padding:7px 2px}
-.post-bondup.is-friend{color:#1769e8}
-@media(max-width:560px){.post{border-radius:20px!important}.post-media{aspect-ratio:4/3;max-height:68vh}.post-head{padding:13px 13px 0}.post-text{padding:0 13px}.post-stats{margin:0 13px}.post-actions{margin:0 9px;gap:2px}.post-action{font-size:11px}.post .comment-list,.post .comment-box{margin-left:12px;margin-right:12px}}
-</style><style id="sastify-unified-post-card">
-.feed{gap:16px}
-.post{padding:0!important;border:1px solid #e7eaf0;border-radius:25px!important;overflow:hidden;background:#fff;box-shadow:0 7px 26px rgba(20,35,60,.07)}
-.post-media{width:100%;max-width:100%;max-height:680px;aspect-ratio:auto;object-fit:cover;border-radius:0!important;margin:0!important}
-.post-head{padding:15px 17px 0!important;gap:11px}
-.post-avatar{width:48px;height:48px}
-.post-author b{font-size:17px}
-.post-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:11px 17px 2px!important;font-size:16px;line-height:1.48;white-space:pre-wrap}
-.post-text.expanded{-webkit-line-clamp:unset;display:block;overflow:visible}
-.post-read-more{margin:2px 17px 8px;padding:0;border:0;background:transparent;color:#2673dc;font-size:14px;font-weight:750}
-.post-stats{margin:0 16px;padding:11px 0 9px;border-bottom:1px solid #edf0f5}
-.post-actions{margin:0 12px!important;padding:10px 0 12px!important;border-top:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}
-.post-actions .post-action,.post-actions .post-bondup{min-width:0;min-height:43px;border:0;border-radius:12px;background:#f5f7fa;color:#344054;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 3px;font-size:12px;font-weight:750;white-space:nowrap}
-.post-actions .post-action svg{width:18px;height:18px;flex:none}
-.post-actions .post-bondup{background:#edf5ff;color:#1769e8}
-.post-actions .post-bondup.is-friend{background:#eaf7f0;color:#16804a}
-.post .comment-list,.post .comment-box{margin-left:15px;margin-right:15px}
-.post .comment-box{margin-bottom:14px}
+<link rel="stylesheet" href="/assets/sastify-search-ui.css?v=1"><style id="sastify-post-card-final">
+/* One authoritative SASTIFY post-card design; replaces earlier experimental card styles. */
+.feed{display:grid!important;gap:16px!important;margin-top:16px!important}
+.post{display:flex!important;flex-direction:column!important;padding:0!important;margin:0!important;overflow:hidden!important;background:#fff!important;border:1px solid #e8ebf0!important;border-radius:22px!important;box-shadow:0 4px 18px rgba(20,35,60,.055)!important}
+.post-media{order:1!important;display:block!important;width:100%!important;max-width:100%!important;max-height:680px!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;border:0!important;border-radius:0!important;background:#f3f5f8!important;box-shadow:none!important}
+.post-head{order:2!important;position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;padding:14px 15px 0!important}
+.post-avatar{width:42px!important;height:42px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#eef1f5!important;box-shadow:none!important;flex:none!important}
+.post-avatar img{width:100%!important;height:100%!important;border:0!important;border-radius:50%!important;object-fit:cover!important}
+.post-author{min-width:0!important;flex:1!important;padding:0!important}
+.post-author b{display:block!important;color:#151922!important;font-size:15px!important;font-weight:750!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.post-meta{margin-top:3px!important;color:#89909b!important;font-size:11px!important}
+.post-menu{position:relative!important;margin-left:auto!important;right:auto!important;top:auto!important;flex:none!important}
+.post-menu .more{width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#f5f6f8!important;color:#596273!important;font-size:19px!important}
+.post-text{order:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;margin:10px 15px 0!important;padding:0!important;color:#252b35!important;font-size:15px!important;line-height:1.48!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+.post-text.expanded{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+.post-read-more{order:4!important;align-self:flex-start!important;margin:4px 15px 8px!important;padding:0!important;border:0!important;background:transparent!important;color:#1769e8!important;font-size:13px!important;font-weight:700!important}
+.post-stats{order:5!important;display:flex!important;align-items:center!important;gap:7px!important;margin:0 15px!important;padding:10px 0 9px!important;border-top:1px solid #eff1f4!important;border-bottom:1px solid #eff1f4!important;color:#7a8492!important;font-size:12px!important}
+.post-actions{order:6!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;gap:3px!important;margin:0 10px!important;padding:8px 0!important;border:0!important}
+.post-actions .post-action,.post-actions .post-bondup{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:40px!important;padding:5px 2px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#5d6674!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important;gap:4px!important}
+.post-actions .post-action svg{width:18px!important;height:18px!important;flex:none!important}
+.post-actions .post-action.liked{color:#0866ff!important;background:#eef5ff!important}
+.post-actions .post-bondup{color:#1769e8!important}
+.post-actions .post-bondup.is-friend{color:#16804a!important;background:#eef8f1!important}
+.post .comment-list,.post .comment-box{order:7!important;margin:0 14px 10px!important}
+.post .comment-box{margin-bottom:13px!important}
+.post .comment-input{min-width:0!important;flex:1!important}
+.post-menu-pop{z-index:30!important}
 @media(max-width:560px){
- .post{border-radius:21px!important}
- .post-head{padding:13px 13px 0!important}
- .post-text{margin:10px 13px 2px!important;font-size:15px}
- .post-read-more{margin-left:13px}
- .post-stats{margin:0 13px}
- .post-actions{margin:0 9px!important;gap:4px!important}
- .post-actions .post-action,.post-actions .post-bondup{font-size:10px;min-height:41px;gap:3px}
- .post-actions .post-action svg{width:17px;height:17px}
+ .feed{gap:12px!important;margin-top:12px!important}
+ .post{border-radius:18px!important}
+ .post-media{max-height:68vh!important}
+ .post-head{padding:12px 12px 0!important}
+ .post-text{margin:9px 12px 0!important;font-size:14px!important}
+ .post-read-more{margin-left:12px!important}
+ .post-stats{margin:0 12px!important}
+ .post-actions{margin:0 7px!important;gap:1px!important}
+ .post-actions .post-action,.post-actions .post-bondup{font-size:10px!important;min-height:38px!important;gap:3px!important}
+ .post-actions .post-action svg{width:16px!important;height:16px!important}
+ .post .comment-list,.post .comment-box{margin-left:11px!important;margin-right:11px!important}
 }
 </style></head>
 <body>
@@ -385,7 +376,7 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 <script>
 (()=>{'use strict';
 const API='https://eepluqdmtvsvhqxcvtll.supabase.co',KEY='sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM';
-const $=id=>document.getElementById(id);let session=null,profile={},posts=[],verifiedAuthorIds=new Set();
+const $=id=>document.getElementById(id);let session=null,profile={},posts=[],verifiedAuthorIds=new Set(),friendRequests=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="100%" height="100%" fill="#eaf0f8"/><circle cx="40" cy="29" r="14" fill="#9aabc1"/><path d="M12 75c3-18 13-27 28-27s25 9 28 27" fill="#9aabc1"/></svg>');
 function avatar(){return profile.avatar_url||profile.profile_photo_url||session?.user?.user_metadata?.avatar_url||session?.user?.user_metadata?.profile_photo_url||fallback}
@@ -418,6 +409,7 @@ async function loadPosts(){
   draw();
   const ids=[...new Set(posts.map(x=>x.author_id).filter(Boolean))],postIds=posts.map(p=>p.id),list=postIds.length?'('+postIds.join(',')+')':null;
   const jobs=[];
+  jobs.push(rest('social_friend_requests?select=id,sender_id,receiver_id,status&or=(sender_id.eq.'+encodeURIComponent(session.user.id)+',receiver_id.eq.'+encodeURIComponent(session.user.id)+')').then(rows=>{friendRequests=rows||[]}).catch(()=>{friendRequests=[]}));
   if(ids.length)jobs.push(rest('profiles?select=id,is_verified&id=in.('+ids.join(',')+')').then(rows=>{verifiedAuthorIds=new Set((rows||[]).filter(x=>x.is_verified===true).map(x=>x.id))}).catch(()=>{}));
   if(list){
    jobs.push(rest('social_post_reactions?select=post_id,user_id,reaction_type&post_id=in.'+list).then(rows=>{reactions=rows||[]}).catch(()=>{}));
@@ -466,6 +458,27 @@ async function handlePostMenu(card,action){
  if(action==='delete'){if(!await sfConfirm('এই পোস্টটি স্থায়ীভাবে মুছে ফেলবেন?','Delete post',true))return;try{await rest('social_posts?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}});posts=posts.filter(p=>p.id!==id);reactions=reactions.filter(x=>x.post_id!==id);comments=comments.filter(x=>x.post_id!==id);draw()}catch(_){await sfAlert('পোস্ট মুছে ফেলা যায়নি।','Error')}return}
  if(action==='report'){const reason=await sfPrompt('কেন এই পোস্টটি রিপোর্ট করছেন? (Spam, harassment, inappropriate content ইত্যাদি)','', 'Report post');if(!reason||!reason.trim())return;try{await rest('social_post_reports',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({post_id:id,reporter_id:session.user.id,reported_user_id:post.author_id,reason:reason.trim()})});await sfAlert('রিপোর্ট জমা হয়েছে। ধন্যবাদ।','Report submitted')}catch(_){await sfAlert('রিপোর্ট জমা হয়নি। Supabase-এ social_post_reports SQL migration চালাতে হবে।','Report failed')}}
 }
+function bondUpState(authorId){
+ if(!authorId||authorId===session?.user?.id)return 'self';
+ const rows=friendRequests.filter(r=>(r.sender_id===session.user.id&&r.receiver_id===authorId)||(r.receiver_id===session.user.id&&r.sender_id===authorId));
+ if(rows.some(r=>r.status==='accepted'))return 'friend';
+ if(rows.some(r=>r.status==='pending'&&r.sender_id===session.user.id))return 'sent';
+ if(rows.some(r=>r.status==='pending'&&r.receiver_id===session.user.id))return 'received';
+ return 'none';
+}
+async function sendBondUp(authorId,button){
+ if(!authorId||authorId===session.user.id)return;
+ const state=bondUpState(authorId);
+ if(state==='friend'){location.href='/friends.html?tab=friends';return}
+ if(state==='sent'||state==='received'){location.href='/friends.html?tab='+state;return}
+ button.disabled=true;
+ try{
+  await rest('social_friend_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({sender_id:session.user.id,receiver_id:authorId,status:'pending'})});
+  friendRequests.push({sender_id:session.user.id,receiver_id:authorId,status:'pending'});
+  draw();
+ }catch(e){await sfAlert('BondUp পাঠানো যায়নি। আবার চেষ্টা করুন।','BondUp failed')}
+ finally{button.disabled=false}
+}
 function draw(){
  if(!posts.length){$('feed').innerHTML='<div class="empty"><b>Your feed starts here</b>Share a photo, video or thought with the SASTIFY community.</div>';return}
  $('feed').innerHTML=posts.map(p=>{
@@ -477,9 +490,10 @@ function draw(){
   const commentHtml=commentList.slice(-3).map(c=>'<div class="comment-item" data-comment-id="'+esc(c.id)+'"><img src="'+esc(c.author_avatar||fallback)+'" alt=""><div><b>'+esc(c.author_name||'SASTIFY Member')+'</b><p>'+esc(c.content)+'</p></div>'+(c.author_id===session.user.id?'<div class="comment-owner-actions"><button type="button" class="comment-more" aria-label="Comment options" aria-expanded="false">···</button><div class="comment-menu"><button type="button" class="comment-edit" data-edit-comment="'+esc(c.id)+'">Edit comment</button><button type="button" class="comment-delete" data-delete-comment="'+esc(c.id)+'">Delete comment</button></div></div>':'')+'</div>').join('');
   const chosen=mine&&REACTION_TYPES[mine.reaction_type]?mine.reaction_type:null;
   const reactionOptions=Object.entries(REACTION_TYPES).map(([key,val])=>'<button type="button" class="reaction-choice" data-reaction="'+key+'" aria-label="'+val.label+'">'+val.emoji+'<span>'+val.label+'</span></button>').join('');
-  return '<article class="post" data-post="'+esc(p.id)+'">'+media+'<div class="post-head"><div class="post-avatar"><img src="'+pic+'" alt=""></div><div class="post-author"><b>'+name+(verifiedAuthorIds.has(p.author_id)?' <span class="s-social-verified" aria-label="Verified"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#0866ff" stroke-width="2"/><path d="m8 12.2 2.6 2.6 5.5-5.7" fill="none" stroke="#0866ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'')+'</b><div class="post-meta">'+esc(timeAgo(p.created_at))+' · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17.9V18h-2v1.9A8 8 0 0 1 4.1 13H6v-2H4.1A8 8 0 0 1 11 4.1V6h2v-2a8 8 0 0 1 6.9 6.9H18v2h1.9a8 8 0 0 1-6.9 6.9Z"/></svg></div></div><div class="post-menu"><button class="more" type="button" aria-label="More options" aria-expanded="false">•••</button><div class="post-menu-pop"><button type="button" data-post-menu="save">☆ <span>Save post</span></button><button type="button" data-post-menu="copy">↗ <span>Copy link</span></button><button type="button" data-post-menu="hide">⊖ <span>Hide post</span></button>' +(p.author_id===session.user.id?'<div class="post-menu-divider"></div><button type="button" data-post-menu="edit">✎ <span>Edit post</span></button><button type="button" class="danger" data-post-menu="delete">⌫ <span>Delete post</span></button>':'<div class="post-menu-divider"></div><button type="button" class="danger" data-post-menu="report">⚑ <span>Report post</span></button>') + '</div></div></div>'+(p.content?'<p class="post-text">'+esc(p.content)+'</p>':'')+(p.content&&p.content.length>115?'<button type="button" class="post-read-more" data-read-more>Read more</button>':'')+
+  const bondState=bondUpState(p.author_id);const bondButton=p.author_id===session.user.id?'':bondState==='friend'?'<button class="post-bondup is-friend" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="friend">Friendship</button>':bondState==='sent'?'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="sent">BondUp Sent</button>':bondState==='received'?'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="received">BondUp Received</button>':'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="none">BondUp</button>';
+  return '<article class="post" data-post="'+esc(p.id)+'">'+media+'<div class="post-head"><div class="post-avatar"><img src="'+pic+'" alt=""></div><div class="post-author"><b>'+name+(verifiedAuthorIds.has(p.author_id)?' <span class="s-social-verified" aria-label="Verified"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#0866ff" stroke-width="2"/><path d="m8 12.2 2.6 2.6 5.5-5.7" fill="none" stroke="#0866ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'')+'</b><div class="post-meta">'+esc(timeAgo(p.created_at))+' · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17.9V18h-2v1.9A8 8 0 0 1 4.1 13H6v-2H4.1A8 8 0 0 1 11 4.1V6h2v-2a8 8 0 0 1 6.9 6.9H18v2h1.9a8 8 0 0 1-6.9 6.9Z"/></svg></div></div><div class="post-menu"><button class="more" type="button" aria-label="More options" aria-expanded="false">•••</button><div class="post-menu-pop"><button type="button" data-post-menu="save">☆ <span>Save post</span></button><button type="button" data-post-menu="copy">↗ <span>Copy link</span></button><button type="button" data-post-menu="hide">⊖ <span>Hide post</span></button>' +(p.author_id===session.user.id?'<div class="post-menu-divider"></div><button type="button" data-post-menu="edit">✎ <span>Edit post</span></button><button type="button" class="danger" data-post-menu="delete">⌫ <span>Delete post</span></button>':'<div class="post-menu-divider"></div><button type="button" class="danger" data-post-menu="report">⚑ <span>Report post</span></button>') + '</div></div></div>'+(p.content?'<p class="post-text">'+esc(p.content)+'</p>':'')+(p.content&&p.content.length>70?'<button type="button" class="post-read-more" data-read-more>Read more</button>':'')+
   '<div class="post-stats"><span class="reactions">'+reactionSummary+'</span><button type="button" class="stats-count" data-show-likers>'+total+' '+(total===1?'reaction':'reactions')+'</button><span class="stats-spacer"></span><button type="button" class="stats-count" data-focus-comment>'+commentCount+' '+(commentCount===1?'comment':'comments')+'</button></div>'+
-  '<div class="post-actions"><div class="reaction-wrap"><button class="post-action '+(chosen?'liked':'')+'" data-action="react" type="button">'+(chosen?REACTION_TYPES[chosen].emoji+' '+REACTION_TYPES[chosen].label:'👍 React')+'</button><div class="reaction-picker">'+reactionOptions+'</div></div><button class="post-action" data-action="comment" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>Comment</button><button class="post-action" data-action="share" type="button"><svg viewBox="0 0 24 24"><path d="m12 15 7-7-7-7M19 8H9a6 6 0 0 0 0 12h2"/></svg>Share</button>'+(p.author_id===session.user.id?'':'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id||'')+'">BondUp</button>')+'<button class="post-action" type="button" data-open-post-menu>•••</button></div>'+
+  '<div class="post-actions"><div class="reaction-wrap"><button class="post-action '+(chosen?'liked':'')+'" data-action="react" type="button">'+(chosen?REACTION_TYPES[chosen].emoji+' '+REACTION_TYPES[chosen].label:'👍 React')+'</button><div class="reaction-picker">'+reactionOptions+'</div></div><button class="post-action" data-action="comment" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>Comment</button><button class="post-action" data-action="share" type="button"><svg viewBox="0 0 24 24"><path d="m12 15 7-7-7-7M19 8H9a6 6 0 0 0 0 12h2"/></svg>Share</button>'+(bondButton)+'<button class="post-action" type="button" data-open-post-menu>•••</button></div>'+
   '<div class="comment-list">'+commentHtml+'</div><form class="comment-box" data-comment-form><img class="avatar" src="'+esc(avatar())+'" alt=""><input class="comment-input" name="comment" maxlength="2000" placeholder="Write a comment…" autocomplete="off"><button class="send" type="submit" aria-label="Send comment"><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3l3 8 12 1-12 1-3 8Z"/></svg></button></form></article>';
  }).join('');
  document.querySelectorAll('[data-read-more]').forEach(b=>b.onclick=()=>{const p=b.closest('.post').querySelector('.post-text');const expanded=p.classList.toggle('expanded');b.textContent=expanded?'See less':'Read more'});
@@ -495,6 +509,7 @@ document.querySelectorAll('[data-action="react"]').forEach(b=>b.onclick=()=>{con
  document.querySelectorAll('[data-edit-comment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.editComment;const c=comments.find(x=>x.id===id);if(!c)return;const next=await sfPrompt('আপনার কমেন্ট সম্পাদনা করুন:',c.content||'','Edit comment');if(next===null)return;if(!next.trim()){await sfAlert('কমেন্ট খালি রাখা যাবে না।','Comment required');return}try{await rest('social_post_comments?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({content:next.trim(),updated_at:new Date().toISOString()})});c.content=next.trim();draw()}catch(_){await sfAlert('কমেন্ট সম্পাদনা করা যায়নি। আবার চেষ্টা করুন।','Error')}});
  comments=comments.filter(c=>c.id!==id);draw()}catch(_){await sfAlert('কমেন্ট ডিলেট করা যায়নি। আবার চেষ্টা করুন।','Error')}});
 
+ document.querySelectorAll('[data-bondup]').forEach(b=>b.onclick=()=>sendBondUp(b.dataset.bondup,b));
  document.querySelectorAll('[data-action="share"]').forEach(b=>b.onclick=async()=>{const url=location.origin+'/social.html#post-'+b.closest('.post').dataset.post;try{if(navigator.share)await navigator.share({title:'SASTIFY post',url});else await navigator.clipboard.writeText(url);}catch(_){}});
 }
 async function saveReaction(postId,type){
