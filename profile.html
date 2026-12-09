@@ -260,7 +260,11 @@ body.popup-scroll-locked{touch-action:none!important}
   .profile-modal{padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom))!important}
   .profile-modal-card{max-height:min(84dvh, calc(100dvh - 28px))!important;border-radius:22px!important}
 }
-</style></style><link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=7"></head><body class="profile-loading">
+</style></style><link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=7"><style id="sastify-unified-blue-wordmarks">
+/* Keep every upper-left SASTIFY text wordmark consistently blue */
+a.brand,.brand,.sidebrand,.loader-wordmark{color:#0866ff!important}
+a.brand:visited{color:#0866ff!important}
+</style></head><body class="profile-loading">
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
 <div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="about">About</button><button data-tab="photos">Photos</button></div>
