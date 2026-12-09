@@ -424,7 +424,6 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 <div class="desktop-social-center"><main class="wrap">
 <section class="quick" aria-label="Create a post">
 <div class="quick-top">
-<button class="quick-action video" id="videoShortcut"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="m10 8 6 4-6 4z"/></svg>Reels / Video</button>
 <button class="quick-action photo" id="photoShortcut"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg>Photo</button>
 </div>
 <div class="composer"><img class="avatar" id="myAvatar" alt=""><button class="composer-trigger" id="openComposer">What's on your mind?</button><button class="plus" id="plusPost" aria-label="Create post"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
@@ -435,7 +434,7 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 <div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card">
 <div class="modal-head"><b id="modalTitle">Create post</b><button class="close" id="closeModal" aria-label="Close">×</button></div>
 <textarea id="postText" maxlength="5000" placeholder="What's on your mind?"></textarea>
-<div class="file-row"><span>Add photo or video</span><input id="postFile" type="file" accept="image/*" data-sastify-crop data-crop-ratio="free"></div>
+<div class="file-row"><span>Add photo</span><input id="postFile" type="file" accept="image/*" data-sastify-crop data-crop-ratio="free"></div>
 <div class="status" id="postStatus"></div><button class="publish" id="publishPost">Post</button>
 </div></div>
 <script>
@@ -545,7 +544,7 @@ async function sendBondUp(authorId,button){
  finally{button.disabled=false}
 }
 function draw(){
- if(!posts.length){$('feed').innerHTML='<div class="empty"><b>Your feed starts here</b>Share a photo, video or thought with the SASTIFY community.</div>';return}
+ if(!posts.length){$('feed').innerHTML='<div class="empty"><b>Your feed starts here</b>Share a photo or thought with the SASTIFY community.</div>';return}
  $('feed').innerHTML=posts.map(p=>{
   const name=esc(p.author_name||'SASTIFY Member'),pic=esc(p.author_avatar||fallback),media=p.media_url?(p.media_type==='video'?'<video class="post-media" controls playsinline src="'+esc(p.media_url)+'"></video>':'<img class="post-media" src="'+esc(p.media_url)+'" alt="Post media" loading="lazy">'):'';
   const postReactions=reactions.filter(r=>r.post_id===p.id),mine=postReactions.find(r=>r.user_id===session.user.id),counts={};
@@ -607,7 +606,7 @@ function openComposer(){ $('postModal').classList.add('open');$('postText').focu
 function closeComposer(){ $('postModal').classList.remove('open'); }
 $('openComposer').onclick=openComposer;$('plusPost').onclick=openComposer;$('photoShortcut').onclick=()=>{$('postFile').accept='image/*';openComposer();};
 $('closeModal').onclick=closeComposer;$('postModal').addEventListener('click',e=>{if(e.target===$('postModal'))closeComposer()});
-$('publishPost').onclick=async()=>{const content=$('postText').value.trim(),file=$('postFile').files[0],status=$('postStatus'),btn=$('publishPost');if(!content&&!file){status.textContent='Write something or choose a photo/video first.';return}btn.disabled=true;status.textContent='Publishing…';try{let media_url=null,media_type=null;if(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=session.user.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await fetch(API+'/storage/v1/object/social-media/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});if(!upload.ok)throw Error('Media upload failed. Check Social Media storage setup.');media_url=API+'/storage/v1/object/public/social-media/'+path;media_type=file.type.startsWith('video/')?'video':'image';}
+$('publishPost').onclick=async()=>{const content=$('postText').value.trim(),file=$('postFile').files[0],status=$('postStatus'),btn=$('publishPost');if(!content&&!file){status.textContent='Write something or choose a photo first.';return}btn.disabled=true;status.textContent='Publishing…';try{let media_url=null,media_type=null;if(file){if(!file.type.startsWith('image/')){status.textContent='Only photo uploads are supported right now.';return}const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=session.user.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await fetch(API+'/storage/v1/object/social-media/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});if(!upload.ok)throw Error('Media upload failed. Check Social Media storage setup.');media_url=API+'/storage/v1/object/public/social-media/'+path;media_type=file.type.startsWith('video/')?'video':'image';}
 const u=session.user,m=u.user_metadata||{};await rest('social_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:u.id,author_name:profile.full_name||profile.name||m.full_name||m.name||'SASTIFY Member',author_avatar:avatar()===fallback?null:avatar(),content,media_url,media_type})});$('postText').value='';$('postFile').value='';closeComposer();await loadPosts();}catch(e){status.textContent='Post could not be published. '+(String(e.message||e).includes('social_posts')?'Please run the Social Feed SQL setup first.':'Please check database/storage setup.');}finally{btn.disabled=false;}};
 $('searchForm').onsubmit=e=>{e.preventDefault();const q=$('searchInput').value.trim();if(q)location.href='/search.html?q='+encodeURIComponent(q);};
 const menu=$('accountMenu'),mb=$('menuButton');mb.onclick=e=>{e.stopPropagation();menu.classList.toggle('open');mb.setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')};document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}if(!e.target.closest('.post-menu'))document.querySelectorAll('.post-menu.open').forEach(x=>{x.classList.remove('open');x.querySelector('.more')?.setAttribute('aria-expanded','false')})});
