@@ -393,6 +393,21 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 #postModal #postPreview,#profilePostModal #profilePostPreview{margin-top:12px}
 #postModal #postPreview img,#profilePostModal #profilePostPreview img{display:block;max-width:100%;max-height:260px;object-fit:contain;margin:0 auto;border-radius:14px}
 @media(max-width:560px){#postModal.modal,#profilePostModal.profile-modal{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}#postModal .modal-card,#profilePostModal .profile-modal-card{width:100%!important;max-height:min(84dvh,calc(100dvh - 24px))!important;padding:17px!important;border-radius:23px!important}#postModal #postText,#profilePostModal #profilePostText{min-height:132px!important;font-size:16px!important}}
+</style><style id="home-profile-posts-layout">
+.home-all-posts{margin:0 0 14px;padding:0;border:0}
+.home-all-posts .all-posts-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;padding:2px 0 9px;border-bottom:1px solid #edf0f4}
+.home-all-posts .all-posts-heading h2{margin:0;font-size:19px;font-weight:750;letter-spacing:-.35px;color:#182232}
+#homePostFilters{border:1px solid #e4e9f0;border-radius:10px;padding:7px 12px;background:#f7f9fc;color:#526174;font:600 12px inherit}
+#homePostFilters .filter-value{font-size:11px;color:#8a94a3;margin-left:4px}
+.home-all-posts .apple-composer{margin:0;padding:12px 13px 8px;background:#fff;border:1px solid #e8edf3;border-radius:18px;box-shadow:0 3px 14px rgba(20,35,55,.045)}
+.home-all-posts .apple-composer-main{display:flex;align-items:center;gap:11px}
+.home-all-posts .apple-composer-main>img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none}
+.home-all-posts .profile-composer-input{display:block;flex:1;min-width:0;padding:11px 15px;border:1px solid #e7ebf0;border-radius:24px;background:#f7f8fa;color:#7b8491;text-align:left;font-size:14px}
+.home-all-posts .apple-composer-tools{display:flex;align-items:center;gap:5px;margin-top:10px;padding-top:9px;border-top:1px solid #f0f2f5}
+.home-all-posts .apple-composer-tools>button,.home-all-posts .apple-composer-tools>a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:#344154;text-decoration:none;font-size:12px;font-weight:650}
+.home-all-posts .apple-composer-tools svg{width:19px;height:19px;fill:none;stroke:#687587;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-all-posts .apple-manage-posts{margin-left:auto;color:#647184!important;font-size:11px!important}
+@media(max-width:650px){.home-all-posts .apple-composer{padding:10px 11px 7px;border-radius:16px}.home-all-posts .apple-composer-main>img{width:39px;height:39px}.home-all-posts .apple-composer-tools{gap:2px}.home-all-posts .apple-composer-tools>button,.home-all-posts .apple-composer-tools>a{padding:6px 8px}}
 </style></head>
 <body>
 <header class="top"><div class="top-main">
@@ -422,11 +437,15 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 <section class="desktop-side-card"><h2 class="desktop-side-title">Your shortcuts</h2><p class="desktop-side-muted">Your SASTIFY community, friends and conversations are always one click away.</p></section>
 </aside>
 <div class="desktop-social-center"><main class="wrap">
-<section class="quick" aria-label="Create a post">
-<div class="quick-top">
-<button class="quick-action photo" id="photoShortcut"><svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg>Photo</button>
-</div>
-<div class="composer"><img class="avatar" id="myAvatar" alt=""><button class="composer-trigger" id="openComposer">What's on your mind?</button><button class="plus" id="plusPost" aria-label="Create post"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<section class="all-posts-section home-all-posts" aria-label="All posts">
+<div class="all-posts-heading"><h2>All posts</h2><button type="button" id="homePostFilters" class="profile-link-btn">Filters <span class="filter-value">All</span></button></div>
+<div class="apple-composer" id="homeComposer">
+<div class="apple-composer-main"><img id="myAvatar" alt=""><button type="button" class="profile-composer-input" id="openComposer">What's on your mind?</button></div>
+<div class="apple-composer-tools">
+<button type="button" id="photoShortcut"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>Photo</span></button>
+<button type="button" id="textShortcut"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 4v16M8 20h8"/></svg><span>Text</span></button>
+<a class="apple-manage-posts" href="/profile.html#allPosts">Manage posts</a>
+</div></div>
 </section>
 <section class="feed" id="feed" aria-live="polite"></section>
 </main></div><aside class="desktop-social-sidebar" aria-label="Community information"><section class="desktop-side-card"><h2 class="desktop-side-title">SASTIFY Community</h2><p class="desktop-side-muted">Connect with people, share moments and discover your community.</p></section><section class="desktop-side-card"><h2 class="desktop-side-title">Explore SASTIFY</h2><a class="desktop-side-link" href="/shop.html"><span class="desktop-side-icon">▣</span>Switch to Shop</a><a class="desktop-side-link" href="/settings.html"><span class="desktop-side-icon">⚙</span>Settings</a></section></aside></div>
@@ -604,7 +623,7 @@ async function sendComment(postId,form){
 function timeAgo(v){const d=new Date(v);if(!v||Number.isNaN(d.getTime()))return'';const seconds=Math.max(0,Math.floor((Date.now()-d.getTime())/1000));if(seconds<60)return'Just now';if(seconds<3600)return Math.floor(seconds/60)+'m';if(seconds<86400)return Math.floor(seconds/3600)+'h';if(seconds<604800)return Math.floor(seconds/86400)+'d';if(seconds<2592000)return Math.floor(seconds/604800)+'w';return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined});}
 function openComposer(){ $('postModal').classList.add('open');$('postText').focus(); }
 function closeComposer(){ $('postModal').classList.remove('open'); }
-$('openComposer').onclick=openComposer;$('plusPost').onclick=openComposer;$('photoShortcut').onclick=()=>{$('postFile').accept='image/*';openComposer();};
+$('openComposer').onclick=openComposer;$('textShortcut').onclick=openComposer;$('photoShortcut').onclick=()=>{$('postFile').accept='image/*';openComposer();};
 $('closeModal').onclick=closeComposer;$('postModal').addEventListener('click',e=>{if(e.target===$('postModal'))closeComposer()});
 $('publishPost').onclick=async()=>{const content=$('postText').value.trim(),file=$('postFile').files[0],status=$('postStatus'),btn=$('publishPost');if(!content&&!file){status.textContent='Write something or choose a photo first.';return}btn.disabled=true;status.textContent='Publishing…';try{let media_url=null,media_type=null;if(file){if(!file.type.startsWith('image/')){status.textContent='Only photo uploads are supported right now.';return}const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=session.user.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await fetch(API+'/storage/v1/object/social-media/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});if(!upload.ok)throw Error('Media upload failed. Check Social Media storage setup.');media_url=API+'/storage/v1/object/public/social-media/'+path;media_type=file.type.startsWith('video/')?'video':'image';}
 const u=session.user,m=u.user_metadata||{};await rest('social_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:u.id,author_name:profile.full_name||profile.name||m.full_name||m.name||'SASTIFY Member',author_avatar:avatar()===fallback?null:avatar(),content,media_url,media_type})});$('postText').value='';$('postFile').value='';closeComposer();await loadPosts();}catch(e){status.textContent='Post could not be published. '+(String(e.message||e).includes('social_posts')?'Please run the Social Feed SQL setup first.':'Please check database/storage setup.');}finally{btn.disabled=false;}};
