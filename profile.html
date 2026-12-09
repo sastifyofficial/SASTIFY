@@ -199,6 +199,11 @@ body.photo-viewer-open{overflow:hidden}
  justify-content:flex-end!important;margin-left:auto!important;padding:3px 0 3px 10px!important;
  white-space:nowrap!important;text-align:right!important;
 }
+</style><style id="profile-controls-functional">
+#profilePostFilters{cursor:pointer;border:1px solid #e4e9f0;border-radius:10px;padding:7px 12px!important;background:#f7f9fc;color:#526174}
+#profilePostFilters:active,.apple-composer-tools a:active{transform:scale(.97)}
+#profilePostFilters .filter-value{font-size:11px;color:#8a94a3;margin-left:4px}
+#allPosts .profile-feed-post[hidden]{display:none!important}
 </style></head><body class="profile-loading">
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
@@ -359,6 +364,36 @@ async function renderProfileMiddle(){
  }catch(err){alert('Could not update friendship. Please try again.');b.disabled=false}
 }
 $('profileActions').addEventListener('click',handleProfileAction);
+
+// Make every profile composer and timeline control perform its intended action.
+let profilePostFilter='all';
+const filterBtn=$('profilePostFilters');
+if(filterBtn){
+ const applyProfileFilter=()=>{
+  document.querySelectorAll('#allPosts .profile-feed-post,#allPosts .post').forEach(card=>{
+   const hasPhoto=!!card.querySelector('img.profile-post-media,img.media,.post-media img,img');
+   card.hidden=profilePostFilter==='photos'?!hasPhoto:profilePostFilter==='text'?hasPhoto:false;
+  });
+  filterBtn.innerHTML='Filters <span class="filter-value">'+(profilePostFilter==='all'?'All':profilePostFilter==='photos'?'Photos':'Text')+'</span>';
+ };
+ filterBtn.addEventListener('click',()=>{
+  profilePostFilter=profilePostFilter==='all'?'photos':profilePostFilter==='photos'?'text':'all';
+  applyProfileFilter();
+ });
+ const observer=new MutationObserver(applyProfileFilter);
+ const postsRoot=$('allPosts');if(postsRoot)observer.observe(postsRoot,{childList:true,subtree:true});
+}
+document.querySelectorAll('#profileComposer a[href="/social.html"]').forEach(a=>{
+ const label=(a.textContent||'').trim().toLowerCase();
+ if(label.includes('what'))a.href='/social.html?compose=text';
+ else if(label==='photo')a.href='/social.html?compose=photo';
+ else if(label==='text')a.href='/social.html?compose=text';
+});
+const manage=$('profileComposer')?.querySelector('.apple-manage-posts');
+if(manage)manage.addEventListener('click',e=>{
+ if(isOwn){e.preventDefault();const posts=$('allPosts');posts?.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+
 async function init(){
  let s=null;try{s=await window.SASTIFY_AUTH.getSession()}catch(e){console.error('SASTIFY session check failed',e)}
  if(!s?.access_token){const from=new URLSearchParams(location.search).get('from')==='shop'?'shop':'social';location.replace('/login.html?returnTo='+encodeURIComponent(location.pathname+location.search||'/profile.html?from='+from));return}
