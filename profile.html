@@ -224,6 +224,11 @@ body.photo-viewer-open{overflow:hidden}
 .manage-post-row button.danger{background:#fff0f0;color:#c73542}
 .profile-friend-row{text-decoration:none;color:#172033}
 .profile-friend-row b{display:block;font-size:14px}.profile-friend-row small{color:#8a94a3}
+</style><style id="profile-popup-scroll-lock">
+html.popup-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important}
+body.popup-scroll-locked{position:fixed!important;overflow:hidden!important;width:100%!important;left:0!important;right:0!important;overscroll-behavior:none!important}
+.profile-modal,.photo-viewer{overscroll-behavior:contain;touch-action:pan-y}
+.profile-modal-card{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 </style></head><body class="profile-loading">
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
@@ -408,8 +413,32 @@ if(filterBtn){
 }
 
 
-function showProfileModal(id){const el=$(id);if(el){el.classList.add('open');el.setAttribute('aria-hidden','false')}}
-function hideProfileModal(id){const el=$(id);if(el){el.classList.remove('open');el.setAttribute('aria-hidden','true')}}
+let profilePopupScrollY=0;
+function profileAnyPopupOpen(){return !!document.querySelector('.profile-modal.open,.photo-viewer.open,[role="dialog"].is-open,[aria-modal="true"].popup-open')}
+function profileLockPageScroll(){
+ if(document.body.classList.contains('popup-scroll-locked'))return;
+ profilePopupScrollY=window.scrollY||window.pageYOffset||0;
+ document.documentElement.classList.add('popup-scroll-locked');
+ document.body.style.top='-'+profilePopupScrollY+'px';
+ document.body.classList.add('popup-scroll-locked');
+}
+function profileUnlockPageScroll(){
+ if(profileAnyPopupOpen())return;
+ document.body.classList.remove('popup-scroll-locked');
+ document.documentElement.classList.remove('popup-scroll-locked');
+ document.body.style.top='';
+ window.scrollTo(0,profilePopupScrollY);
+}
+function profileSyncPopupScroll(){if(profileAnyPopupOpen())profileLockPageScroll();else profileUnlockPageScroll()}
+function showProfileModal(id){const el=$(id);if(el){el.classList.add('open');el.setAttribute('aria-hidden','false');profileSyncPopupScroll()}}
+function hideProfileModal(id){const el=$(id);if(el){el.classList.remove('open');el.setAttribute('aria-hidden','true');profileSyncPopupScroll()}}
+document.addEventListener('touchmove',e=>{
+ if(!document.body.classList.contains('popup-scroll-locked'))return;
+ if(e.target.closest('.profile-modal-card,.photo-viewer'))return;
+ e.preventDefault();
+},{passive:false});
+new MutationObserver(profileSyncPopupScroll).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-hidden']});
+
 let editingProfilePost=null;
 function openProfilePostEditor(post=null,photo=false){
  editingProfilePost=post?.id||null;$('profileModalTitle').textContent=post?'Edit post':'Create post';
