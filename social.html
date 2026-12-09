@@ -377,7 +377,23 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
  .post-actions .post-action svg,.post-actions .post-bondup svg{width:18px!important;height:18px!important;flex-basis:18px!important}
  .post-actions .inline-count{font-size:11px!important}
  .post-actions .post-menu .more{width:34px!important;height:36px!important}
-}</style></head>
+}</style><style id="sastify-unified-apple-post-composer">
+#postModal.modal,#profilePostModal.profile-modal{padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))!important;background:rgba(15,23,42,.42)!important;-webkit-backdrop-filter:blur(9px) saturate(125%)!important;backdrop-filter:blur(9px) saturate(125%)!important}
+#postModal .modal-card,#profilePostModal .profile-modal-card{width:min(520px,100%)!important;max-height:min(86dvh,calc(100dvh - 32px))!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding:20px!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:25px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 24px 80px rgba(13,25,45,.24),0 2px 8px rgba(13,25,45,.06)!important}
+#postModal .modal-head,#profilePostModal .profile-modal-head{min-height:42px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 0 14px!important;margin:0 0 12px!important;border-bottom:1px solid #edf0f4!important}
+#postModal .modal-head b,#profilePostModal .profile-modal-head b{color:#172033!important;font-size:19px!important;font-weight:760!important;letter-spacing:-.45px!important}
+#postModal .close,#profilePostModal .profile-modal-head button{width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:#f1f3f6!important;color:#566174!important;font-size:23px!important;line-height:1!important}
+#postModal #postText,#profilePostModal #profilePostText{display:block!important;width:100%!important;min-height:145px!important;padding:13px 2px!important;margin:0!important;border:0!important;outline:0!important;resize:vertical!important;background:transparent!important;color:#182334!important;font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif!important}
+#postModal #postText::placeholder,#profilePostModal #profilePostText::placeholder{color:#9aa3b1!important}
+#postModal .file-row,#profilePostModal .profile-file-label{min-height:58px!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px 14px!important;margin:12px 0 0!important;border:1px solid #e8edf3!important;border-radius:16px!important;background:#f8fafc!important;color:#344054!important;font-size:13px!important;font-weight:650!important}
+#postModal .file-row input,#profilePostModal .profile-file-label input{min-width:0!important;max-width:62%!important;font-size:11px!important;color:#667085!important}
+#postModal .status,#profilePostModal #profilePostStatus{min-height:18px!important;margin:10px 2px 0!important;color:#788496!important;font-size:12px!important}
+#postModal .publish,#profilePostModal #publishProfilePost{width:100%!important;min-height:48px!important;margin:12px 0 0!important;padding:13px 18px!important;border:0!important;border-radius:15px!important;background:linear-gradient(180deg,#1680ff,#0866e8)!important;color:#fff!important;font-size:15px!important;font-weight:750!important;box-shadow:0 6px 16px rgba(8,102,255,.2)!important}
+#postModal .publish:active,#profilePostModal #publishProfilePost:active{transform:scale(.985)}
+#postModal #postPreview,#profilePostModal #profilePostPreview{margin-top:12px}
+#postModal #postPreview img,#profilePostModal #profilePostPreview img{display:block;max-width:100%;max-height:260px;object-fit:contain;margin:0 auto;border-radius:14px}
+@media(max-width:560px){#postModal.modal,#profilePostModal.profile-modal{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}#postModal .modal-card,#profilePostModal .profile-modal-card{width:100%!important;max-height:min(84dvh,calc(100dvh - 24px))!important;padding:17px!important;border-radius:23px!important}#postModal #postText,#profilePostModal #profilePostText{min-height:132px!important;font-size:16px!important}}
+</style></head>
 <body>
 <header class="top"><div class="top-main">
 <a class="brand" href="/social.html">SASTIFY</a>
@@ -419,7 +435,7 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 <div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card">
 <div class="modal-head"><b id="modalTitle">Create post</b><button class="close" id="closeModal" aria-label="Close">×</button></div>
 <textarea id="postText" maxlength="5000" placeholder="What's on your mind?"></textarea>
-<div class="file-row"><span>Add photo or video</span><input id="postFile" type="file" accept="image/*,video/*" data-sastify-crop data-crop-ratio="free"></div>
+<div class="file-row"><span>Add photo or video</span><input id="postFile" type="file" accept="image/*" data-sastify-crop data-crop-ratio="free"></div>
 <div class="status" id="postStatus"></div><button class="publish" id="publishPost">Post</button>
 </div></div>
 <script>
@@ -589,7 +605,7 @@ async function sendComment(postId,form){
 function timeAgo(v){const d=new Date(v);if(!v||Number.isNaN(d.getTime()))return'';const seconds=Math.max(0,Math.floor((Date.now()-d.getTime())/1000));if(seconds<60)return'Just now';if(seconds<3600)return Math.floor(seconds/60)+'m';if(seconds<86400)return Math.floor(seconds/3600)+'h';if(seconds<604800)return Math.floor(seconds/86400)+'d';if(seconds<2592000)return Math.floor(seconds/604800)+'w';return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined});}
 function openComposer(){ $('postModal').classList.add('open');$('postText').focus(); }
 function closeComposer(){ $('postModal').classList.remove('open'); }
-$('openComposer').onclick=openComposer;$('plusPost').onclick=openComposer;$('videoShortcut').onclick=()=>{$('postFile').accept='video/*';openComposer();};$('photoShortcut').onclick=()=>{$('postFile').accept='image/*';openComposer();};
+$('openComposer').onclick=openComposer;$('plusPost').onclick=openComposer;$('photoShortcut').onclick=()=>{$('postFile').accept='image/*';openComposer();};
 $('closeModal').onclick=closeComposer;$('postModal').addEventListener('click',e=>{if(e.target===$('postModal'))closeComposer()});
 $('publishPost').onclick=async()=>{const content=$('postText').value.trim(),file=$('postFile').files[0],status=$('postStatus'),btn=$('publishPost');if(!content&&!file){status.textContent='Write something or choose a photo/video first.';return}btn.disabled=true;status.textContent='Publishing…';try{let media_url=null,media_type=null;if(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=session.user.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await fetch(API+'/storage/v1/object/social-media/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});if(!upload.ok)throw Error('Media upload failed. Check Social Media storage setup.');media_url=API+'/storage/v1/object/public/social-media/'+path;media_type=file.type.startsWith('video/')?'video':'image';}
 const u=session.user,m=u.user_metadata||{};await rest('social_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:u.id,author_name:profile.full_name||profile.name||m.full_name||m.name||'SASTIFY Member',author_avatar:avatar()===fallback?null:avatar(),content,media_url,media_type})});$('postText').value='';$('postFile').value='';closeComposer();await loadPosts();}catch(e){status.textContent='Post could not be published. '+(String(e.message||e).includes('social_posts')?'Please run the Social Feed SQL setup first.':'Please check database/storage setup.');}finally{btn.disabled=false;}};
