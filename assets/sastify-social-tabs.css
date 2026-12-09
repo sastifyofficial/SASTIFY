@@ -89,3 +89,8 @@ main.wrap,.wrap,main.container,.container,.page-wrap,.page-content,.main-content
  .top .brand,.nav .brand,.topline .brand{font-size:22px!important;letter-spacing:-.8px!important}
  .top .back{font-size:12px!important}
 }
+
+/* Active state parity for Shop button tabs and Profile navigation links */
+.bottom-inner>.tab{background:transparent!important;box-shadow:none!important;border:0!important;color:#252b36!important}
+.bottom-inner>.tab.active,.bottom-inner>a.active,.social-tab.active,.bottom a.active{color:#0866ff!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.bottom-inner>.tab.active::after,.bottom-inner>a.active::after,.social-tab.active::after,.bottom a.active::after{content:none!important;display:none!important}
