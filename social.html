@@ -309,6 +309,34 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 .post-bondup{border:0;background:transparent;color:#4b5a70;font-weight:750;font-size:12px;padding:7px 2px}
 .post-bondup.is-friend{color:#1769e8}
 @media(max-width:560px){.post{border-radius:20px!important}.post-media{aspect-ratio:4/3;max-height:68vh}.post-head{padding:13px 13px 0}.post-text{padding:0 13px}.post-stats{margin:0 13px}.post-actions{margin:0 9px;gap:2px}.post-action{font-size:11px}.post .comment-list,.post .comment-box{margin-left:12px;margin-right:12px}}
+</style><style id="sastify-unified-post-card">
+.feed{gap:16px}
+.post{padding:0!important;border:1px solid #e7eaf0;border-radius:25px!important;overflow:hidden;background:#fff;box-shadow:0 7px 26px rgba(20,35,60,.07)}
+.post-media{width:100%;max-width:100%;max-height:680px;aspect-ratio:auto;object-fit:cover;border-radius:0!important;margin:0!important}
+.post-head{padding:15px 17px 0!important;gap:11px}
+.post-avatar{width:48px;height:48px}
+.post-author b{font-size:17px}
+.post-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:11px 17px 2px!important;font-size:16px;line-height:1.48;white-space:pre-wrap}
+.post-text.expanded{-webkit-line-clamp:unset;display:block;overflow:visible}
+.post-read-more{margin:2px 17px 8px;padding:0;border:0;background:transparent;color:#2673dc;font-size:14px;font-weight:750}
+.post-stats{margin:0 16px;padding:11px 0 9px;border-bottom:1px solid #edf0f5}
+.post-actions{margin:0 12px!important;padding:10px 0 12px!important;border-top:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}
+.post-actions .post-action,.post-actions .post-bondup{min-width:0;min-height:43px;border:0;border-radius:12px;background:#f5f7fa;color:#344054;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 3px;font-size:12px;font-weight:750;white-space:nowrap}
+.post-actions .post-action svg{width:18px;height:18px;flex:none}
+.post-actions .post-bondup{background:#edf5ff;color:#1769e8}
+.post-actions .post-bondup.is-friend{background:#eaf7f0;color:#16804a}
+.post .comment-list,.post .comment-box{margin-left:15px;margin-right:15px}
+.post .comment-box{margin-bottom:14px}
+@media(max-width:560px){
+ .post{border-radius:21px!important}
+ .post-head{padding:13px 13px 0!important}
+ .post-text{margin:10px 13px 2px!important;font-size:15px}
+ .post-read-more{margin-left:13px}
+ .post-stats{margin:0 13px}
+ .post-actions{margin:0 9px!important;gap:4px!important}
+ .post-actions .post-action,.post-actions .post-bondup{font-size:10px;min-height:41px;gap:3px}
+ .post-actions .post-action svg{width:17px;height:17px}
+}
 </style></head>
 <body>
 <header class="top"><div class="top-main">
@@ -451,7 +479,7 @@ function draw(){
   const reactionOptions=Object.entries(REACTION_TYPES).map(([key,val])=>'<button type="button" class="reaction-choice" data-reaction="'+key+'" aria-label="'+val.label+'">'+val.emoji+'<span>'+val.label+'</span></button>').join('');
   return '<article class="post" data-post="'+esc(p.id)+'">'+media+'<div class="post-head"><div class="post-avatar"><img src="'+pic+'" alt=""></div><div class="post-author"><b>'+name+(verifiedAuthorIds.has(p.author_id)?' <span class="s-social-verified" aria-label="Verified"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#0866ff" stroke-width="2"/><path d="m8 12.2 2.6 2.6 5.5-5.7" fill="none" stroke="#0866ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'')+'</b><div class="post-meta">'+esc(timeAgo(p.created_at))+' · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17.9V18h-2v1.9A8 8 0 0 1 4.1 13H6v-2H4.1A8 8 0 0 1 11 4.1V6h2v-2a8 8 0 0 1 6.9 6.9H18v2h1.9a8 8 0 0 1-6.9 6.9Z"/></svg></div></div><div class="post-menu"><button class="more" type="button" aria-label="More options" aria-expanded="false">•••</button><div class="post-menu-pop"><button type="button" data-post-menu="save">☆ <span>Save post</span></button><button type="button" data-post-menu="copy">↗ <span>Copy link</span></button><button type="button" data-post-menu="hide">⊖ <span>Hide post</span></button>' +(p.author_id===session.user.id?'<div class="post-menu-divider"></div><button type="button" data-post-menu="edit">✎ <span>Edit post</span></button><button type="button" class="danger" data-post-menu="delete">⌫ <span>Delete post</span></button>':'<div class="post-menu-divider"></div><button type="button" class="danger" data-post-menu="report">⚑ <span>Report post</span></button>') + '</div></div></div>'+(p.content?'<p class="post-text">'+esc(p.content)+'</p>':'')+(p.content&&p.content.length>115?'<button type="button" class="post-read-more" data-read-more>Read more</button>':'')+
   '<div class="post-stats"><span class="reactions">'+reactionSummary+'</span><button type="button" class="stats-count" data-show-likers>'+total+' '+(total===1?'reaction':'reactions')+'</button><span class="stats-spacer"></span><button type="button" class="stats-count" data-focus-comment>'+commentCount+' '+(commentCount===1?'comment':'comments')+'</button></div>'+
-  '<div class="post-actions"><div class="reaction-wrap"><button class="post-action '+(chosen?'liked':'')+'" data-action="react" type="button">'+(chosen?REACTION_TYPES[chosen].emoji+' '+REACTION_TYPES[chosen].label:'👍 React')+'</button><div class="reaction-picker">'+reactionOptions+'</div></div><button class="post-action" data-action="comment" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>Comment</button><button class="post-action" data-action="share" type="button"><svg viewBox="0 0 24 24"><path d="m12 15 7-7-7-7M19 8H9a6 6 0 0 0 0 12h2"/></svg>Share</button><button class="post-bondup '+(p.author_id===session.user.id?'':'')+'" type="button" data-bondup="'+esc(p.author_id||'')+'">BondUp</button><button class="post-action" type="button" data-open-post-menu>•••</button></div>'+
+  '<div class="post-actions"><div class="reaction-wrap"><button class="post-action '+(chosen?'liked':'')+'" data-action="react" type="button">'+(chosen?REACTION_TYPES[chosen].emoji+' '+REACTION_TYPES[chosen].label:'👍 React')+'</button><div class="reaction-picker">'+reactionOptions+'</div></div><button class="post-action" data-action="comment" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>Comment</button><button class="post-action" data-action="share" type="button"><svg viewBox="0 0 24 24"><path d="m12 15 7-7-7-7M19 8H9a6 6 0 0 0 0 12h2"/></svg>Share</button>(p.author_id===session.user.id?'':'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id||'')+'">BondUp</button>')<button class="post-action" type="button" data-open-post-menu>•••</button></div>'+
   '<div class="comment-list">'+commentHtml+'</div><form class="comment-box" data-comment-form><img class="avatar" src="'+esc(avatar())+'" alt=""><input class="comment-input" name="comment" maxlength="2000" placeholder="Write a comment…" autocomplete="off"><button class="send" type="submit" aria-label="Send comment"><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3l3 8 12 1-12 1-3 8Z"/></svg></button></form></article>';
  }).join('');
  document.querySelectorAll('[data-read-more]').forEach(b=>b.onclick=()=>{const p=b.closest('.post').querySelector('.post-text');const expanded=p.classList.toggle('expanded');b.textContent=expanded?'See less':'Read more'});
