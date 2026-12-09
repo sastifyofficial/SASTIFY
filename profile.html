@@ -104,14 +104,21 @@ main{width:min(1080px,100%);margin:22px auto;padding:0 18px}
 }
 @media(prefers-reduced-motion:reduce){.profile-layout *{scroll-behavior:auto!important;transition:none!important}}
 </style><style id="profile-photo-only">
-.profile-layout>.card{position:relative;min-height:570px;border:1px solid #e7ebf1;border-radius:30px;overflow:hidden;background:#dfe5ec;box-shadow:0 18px 48px #1c2d4617}
-.profile-photo{position:absolute;inset:0;background:#e8edf4}
-.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
-.profile-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,30,0) 28%,rgba(10,18,30,.12) 48%,rgba(7,14,25,.82) 100%)}
-.identity{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:145px 34px 25px;text-align:left;color:#fff;background:linear-gradient(180deg,transparent,rgba(7,14,25,.02) 10%,rgba(7,14,25,.74) 100%)}
-.identity h1{color:#fff}.identity .muted,.identity .bio{color:#f3f5f8;text-shadow:0 1px 8px #0005}
+/* Compact full-image profile header: preserve the entire uploaded photo without cropping */
+.profile-layout>.card{position:relative;min-height:0;border:1px solid #e7ebf1;border-radius:26px;overflow:hidden;background:#e8edf4;box-shadow:0 14px 38px rgba(28,45,70,.10)}
+.profile-photo{position:relative;inset:auto;width:100%;height:clamp(260px,58vw,430px);background:#e8edf4;overflow:hidden}
+.profile-photo img{width:100%;height:100%;object-fit:contain;object-position:center center;display:block}
+.profile-photo:after{content:none}
+.identity{position:relative;z-index:2;left:auto;right:auto;bottom:auto;padding:20px 28px 22px;text-align:left;color:#fff;background:linear-gradient(145deg,#25364f,#111d30)}
+.identity h1{color:#fff}.identity .muted,.identity .bio{color:#f3f5f8;text-shadow:none}
 .avatar{display:none}
-@media(max-width:650px){.profile-layout>.card{min-height:540px;border-radius:25px}.identity{padding:120px 20px 20px}}
+@media(max-width:650px){
+ .profile-layout>.card{min-height:0;border-radius:22px}
+ .profile-photo{height:clamp(245px,76vw,340px)}
+ .identity{padding:17px 19px 19px}
+ .identity h1{font-size:26px}
+ .identity .actions{margin-top:13px}
+}
 </style><style id="profile-loading-state">body.profile-loading main{display:none}body.profile-ready main{display:block}</style><style id="about-iphone-style">
 #aboutPanel{background:transparent;border:0;box-shadow:none;padding:0;overflow:visible}
 #aboutPanel>h2{font-size:23px;letter-spacing:-.55px;margin:2px 3px 14px;color:#182230}
