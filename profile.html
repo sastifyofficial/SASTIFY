@@ -317,10 +317,13 @@ async function renderProfileMiddle(){
  ];
  let html=groups.map(([title,items])=>{const body=items.filter(([label,key,val])=>canShow(key)&&val!=null&&String(valueText(val)).trim()!=='').map(([label,key,val])=>'<div class="about-row"><span>'+esc(label)+'</span><strong>'+esc(valueText(val))+'</strong>'+privacyIcon(key)+'</div>').join('');return body?'<section class="about-group profile-compact-group"><h3>'+esc(title)+'</h3><div class="about-group-rows">'+body+'</div></section>':''}).join('');
  const friends=friendRequests.filter(x=>x.status==='accepted'&&(x.sender_id===targetId||x.receiver_id===targetId)).map(x=>x.sender_id===targetId?x.receiver_id:x.sender_id);
+ html+='<section class="about-group profile-compact-group" id="profileFriendsBlock"><div class="profile-friends-head"><h3>FRIENDS</h3><a class="profile-link-btn" href="/friends.html">See all</a></div><div class="profile-friends-empty">Loading friends…</div></section>';
+ root.innerHTML=html;
+ if(isOwn){$('profileComposer').hidden=false;$('profileComposerAvatar').src=profile.avatar_url||profile.profile_photo_url||fallback}
  let friendRows=[];
  if(friends.length){try{friendRows=await api('profiles?select=id,full_name,username,avatar_url,profile_photo_url&id=in.('+friends.join(',')+')&limit=12')}catch(e){friendRows=[]}}
- html+='<section class="about-group profile-compact-group"><div class="profile-friends-head"><h3>FRIENDS</h3><a class="profile-link-btn" href="/friends.html">See all</a></div>'+(friendRows.length?'<div class="profile-friends-strip">'+friendRows.map(f=>'<a class="profile-friend-tile" href="/profile.html?user='+encodeURIComponent(f.id)+'"><img loading="lazy" src="'+esc(f.avatar_url||f.profile_photo_url||fallback)+'" alt=""><b>'+esc(f.full_name||f.username||'Member')+'</b></a>').join('')+'</div>':'<div class="profile-friends-empty">No friends to show yet.</div>')+'</section>';
- root.innerHTML=html;
+ const friendBlock=$('profileFriendsBlock');
+ if(friendBlock)friendBlock.innerHTML='<div class="profile-friends-head"><h3>FRIENDS</h3><a class="profile-link-btn" href="/friends.html">See all</a></div>'+(friendRows.length?'<div class="profile-friends-strip">'+friendRows.map(f=>'<a class="profile-friend-tile" href="/profile.html?user='+encodeURIComponent(f.id)+'"><img loading="lazy" src="'+esc(f.avatar_url||f.profile_photo_url||fallback)+'" alt=""><b>'+esc(f.full_name||f.username||'Member')+'</b></a>').join('')+'</div>':'<div class="profile-friends-empty">No friends to show yet.</div>');
  if(isOwn){$('profileComposer').hidden=false;$('profileComposerAvatar').src=profile.avatar_url||profile.profile_photo_url||fallback}
 }async function handleProfileAction(e){
  const b=e.target.closest('#bondUpBtn,#acceptBondBtn,#declineBondBtn,#removeBondBtn');if(!b)return;
@@ -357,6 +360,7 @@ async function init(){
  $('bio').textContent=profile.bio||'';
  const avatar=profile.avatar_url||profile.profile_photo_url||profile.profile_image_url||profile.photo_url||profile.image_url||fallback;
  $('avatar').src=avatar;$('profilePhotoImg').src=avatar;$('profilePhotoImg').hidden=false;
+ renderProfileMiddle();
  if(isOwn){$('profileActions').innerHTML='<a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a>'}
  else $('profileActions').innerHTML='<button class="btn primary" id="bondUpBtn" type="button">BondUp +</button>';
  document.body.classList.remove('profile-loading');document.body.classList.add('profile-ready');
@@ -364,7 +368,7 @@ async function init(){
  const profilePostIds=posts.map(p=>p.id),profilePostList=profilePostIds.length?'('+profilePostIds.join(',')+')':null;
  if(profilePostList){const results=await Promise.all([api('social_post_reactions?select=post_id,user_id,reaction_type&post_id=in.'+profilePostList).catch(()=>[]),api('social_post_comments?select=id,post_id,author_id,author_name,author_avatar,content,created_at&post_id=in.'+profilePostList+'&order=created_at.asc&limit=1000').catch(()=>[])]);profileReactions=results[0]||[];profileComments=results[1]||[]}else{profileReactions=[];profileComments=[]}
  drawPosts();about();
- try{await loadFriendInfo()}catch(e){$('friendCount').textContent='—'} await renderProfileMiddle();
+ try{await loadFriendInfo()}catch(e){$('friendCount').textContent='—'} renderProfileMiddle();
 }
 init().catch(e=>{$('name').textContent='Profile unavailable';$('profilePhotoImg').hidden=true;$('about').innerHTML='<div class="empty">Profile could not be loaded. Please refresh.</div>';document.body.classList.remove('profile-loading');document.body.classList.add('profile-ready');console.error(e)});
 </script><script>(function(){if(new URLSearchParams(location.search).get('from')!=='shop')return;const brand=document.getElementById('profileBrand');if(brand)brand.href='/shop.html';const nav=document.getElementById('profileBottomNav');if(!nav)return;nav.innerHTML='<div class="bottomin"><a href="/shop.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="/shop.html#categories"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx=".8"/><rect x="13.5" y="3.5" width="7" height="7" rx=".8"/><rect x="3.5" y="13.5" width="7" height="7" rx=".8"/><rect x="13.5" y="13.5" width="7" height="7" rx=".8"/></svg><span>Categories</span></a><a href="/shop.html#cart"><svg viewBox="0 0 24 24"><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.7h9.7a2 2 0 0 0 2-1.6L22 7H5.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span>Cart</span></a><a href="/shop.html#inbox"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>Inbox</span></a><a class="active" href="/profile.html?from=shop"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg><span>Profile</span></a></div>';})();</script><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Full screen photo viewer"><button class="photo-viewer-close" id="photoViewerClose" type="button" aria-label="Close photo">×</button><img id="photoViewerImage" alt="Full screen photo"><div class="photo-viewer-hint">ছবি বন্ধ করতে বাইরে ট্যাপ করুন বা × চাপুন</div></div>
