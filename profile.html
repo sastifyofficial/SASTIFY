@@ -86,6 +86,17 @@ main{width:min(1080px,100%);margin:22px auto;padding:0 18px}
 .identity h1{color:#fff}.identity .muted,.identity .bio{color:#f3f5f8;text-shadow:0 1px 8px #0005}
 .avatar{display:none}
 @media(max-width:650px){.profile-layout>.card{min-height:540px;border-radius:25px}.identity{padding:120px 20px 20px}}
+</style><style id="about-iphone-style">
+#aboutPanel{background:transparent;border:0;box-shadow:none;padding:0;overflow:visible}
+#aboutPanel>h2{font-size:23px;letter-spacing:-.55px;margin:2px 3px 14px;color:#182230}
+.about-group{background:rgba(255,255,255,.96);border:1px solid #e8edf3;border-radius:19px;padding:15px 17px;margin:0 0 12px;box-shadow:0 4px 16px rgba(24,39,62,.045)}
+.about-group h3{font-size:11px;letter-spacing:1.05px;font-weight:800;color:#8a94a3;margin:0 0 8px}
+.about-group-rows{display:flex;flex-direction:column}
+.about-row{display:grid;grid-template-columns:minmax(105px,38%) minmax(0,1fr);align-items:center;gap:12px;min-height:43px;padding:9px 0;border-top:1px solid #f0f2f5;font-size:14px;line-height:1.35}
+.about-row:first-child{border-top:0}
+.about-row span{color:#7b8797;font-weight:500;white-space:nowrap}
+.about-row strong{color:#202b3c;font-weight:650;text-align:right;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:520px){.about-group{padding:14px 14px;border-radius:17px}.about-row{grid-template-columns:minmax(95px,36%) minmax(0,1fr);gap:8px;font-size:13px;min-height:41px}.about-group h3{font-size:10px}}
 </style></head><body>
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
@@ -106,21 +117,49 @@ async function api(path,opts={}){const r=await fetch(API+'/rest/v1/'+path,{...op
 function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['all','about','photos'].forEach(x=>$(x+'Panel').hidden=x!==t)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function about(){
- const privacy=profile.about_privacy||session.user.user_metadata?.about_privacy||{},contact=[];
- if(privacy.email==='public'&&session.user.email)contact.push(['Email',session.user.email]);
- if(privacy.mobile==='public'&&(profile.phone||profile.mobile))contact.push(['Mobile',profile.phone||profile.mobile]);
- const groups=[
- ['WORK AND EDUCATION',[['Workplace',profile.workplace],['Job title',profile.job_title],['School',profile.school],['Education level',profile.education_level||profile.education],['College / University',profile.college]]],
- ['PLACES LIVED',[['Current city',profile.current_city||profile.city],['Hometown',profile.hometown],['Country',profile.country]]],
- ['BIRTHDAY',[['Birthday',profile.birthday]]],
- ['WEBSITE & SOCIAL LINKS',[['Website',profile.website],['Social links',profile.social_links]]],
- ['CONTACT INFORMATION',contact],
- ['PERSONAL DETAILS',[['Gender',profile.gender],['Relationship status',profile.relationship_status]]],
- ['MORE ABOUT YOU',[['About me',profile.about_me],['Interests',profile.interests],['Family members',profile.family_members]]]
+ const privacy={email:'only_me',mobile:'only_me',...(session.user.user_metadata?.about_privacy||{}),...(profile.about_privacy||{})};
+ const visible=(key)=>privacy[key]==='public';
+ const rows=[
+ ['WORK AND EDUCATION',[
+  ['Workplace','workplace',profile.workplace],
+  ['Job title','jobTitle',profile.job_title],
+  ['School','school',profile.school],
+  ['Education level','education',profile.education_level||profile.education],
+  ['College / University','college',profile.college]
+ ]],
+ ['PLACES LIVED',[
+  ['Current city','city',profile.current_city||profile.city],
+  ['Hometown','hometown',profile.hometown],
+  ['Country','country',profile.country]
+ ]],
+ ['PERSONAL DETAILS',[
+  ['Gender','gender',profile.gender],
+  ['Relationship status','relationship',profile.relationship_status],
+  ['Birthday','birthday',profile.birthday],
+  ['Pronouns','pronouns',profile.pronouns],
+  ['Languages','languages',profile.languages]
+ ]],
+ ['WEBSITE & SOCIAL LINKS',[
+  ['Website','website',profile.website],
+  ['Social links','socialLinks',profile.social_links]
+ ]],
+ ['CONTACT INFORMATION',[
+  ['Email','email',session.user.email],
+  ['Mobile','mobile',profile.phone||profile.mobile]
+ ]],
+ ['MORE ABOUT YOU',[
+  ['Interests','interests',profile.interests],
+  ['About me','aboutMe',profile.about_me],
+  ['Family members','familyMembers',profile.family_members]
+ ]]
  ];
- const render=rows=>rows.filter(([k,v])=>v!=null&&String(v).trim()!=='').map(([k,v])=>'<div class="detail"><span>'+k+'</span><b>'+esc(Array.isArray(v)?v.join(', '):v)+'</b></div>').join('');
- const html=groups.map(([title,rows])=>{const body=render(rows);return body?'<div class="group"><h3>'+title+'</h3>'+body+'</div>':''}).join('');
- $('about').innerHTML=html||'<div class="empty">No About details added yet.</div>';
+ const valueText=v=>Array.isArray(v)?v.join(', '):(typeof v==='object'&&v!==null?Object.values(v).filter(Boolean).join(' · '):String(v));
+ const html=rows.map(([title,items])=>{
+  const body=items.filter(([label,key,value])=>visible(key)&&value!=null&&String(value).trim()!=='')
+   .map(([label,key,value])=>'<div class="about-row"><span>'+esc(label)+'</span><strong>'+esc(valueText(value))+'</strong></div>').join('');
+  return body?'<section class="about-group"><h3>'+esc(title)+'</h3><div class="about-group-rows">'+body+'</div></section>':'';
+ }).join('');
+ $('about').innerHTML=html||'<div class="empty">No public About details yet.</div>';
 }
 function drawPosts(){
  $('postCount').textContent=posts.length;
