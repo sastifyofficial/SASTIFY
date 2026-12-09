@@ -117,8 +117,14 @@ async function api(path,opts={}){const r=await fetch(API+'/rest/v1/'+path,{...op
 function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['all','about','photos'].forEach(x=>$(x+'Panel').hidden=x!==t)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function about(){
- const privacy={email:'only_me',mobile:'only_me',...(session.user.user_metadata?.about_privacy||{}),...(profile.about_privacy||{})};
- const visible=(key)=>privacy[key]==='public';
+ const savedPrivacy={...(session.user.user_metadata?.about_privacy||{}),...(profile.about_privacy||{})};
+ const privacy={email:'only_me',mobile:'only_me',workplace:'public',jobTitle:'public',school:'public',education:'public',college:'public',city:'public',hometown:'public',country:'public',gender:'public',relationship:'public',birthday:'public',pronouns:'public',languages:'public',website:'public',socialLinks:'public',interests:'public',aboutMe:'public',familyMembers:'public',...savedPrivacy};
+ const visible=(key)=>{
+  const raw=privacy[key];
+  const value=String(raw??'public').trim().toLowerCase().replace(/[ -]/g,'_');
+  if(value==='only_me'||value==='private'||value==='onlyme')return isOwn;
+  return value==='public'||value==='everyone'||value==='everyone_can_see';
+ };
  const rows=[
  ['WORK AND EDUCATION',[
   ['Workplace','workplace',profile.workplace],
