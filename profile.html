@@ -77,9 +77,18 @@ main{width:min(1080px,100%);margin:22px auto;padding:0 18px}
  .panel{padding:19px 16px;border-radius:19px}
 }
 @media(prefers-reduced-motion:reduce){.profile-layout *{scroll-behavior:auto!important;transition:none!important}}
+</style><style id="profile-photo-only">
+.profile-layout>.card{position:relative;min-height:570px;border:1px solid #e7ebf1;border-radius:30px;overflow:hidden;background:#dfe5ec;box-shadow:0 18px 48px #1c2d4617}
+.profile-photo{position:absolute;inset:0;background:#e8edf4}
+.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.profile-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,30,0) 28%,rgba(10,18,30,.12) 48%,rgba(7,14,25,.82) 100%)}
+.identity{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:145px 34px 25px;text-align:left;color:#fff;background:linear-gradient(180deg,transparent,rgba(7,14,25,.02) 10%,rgba(7,14,25,.74) 100%)}
+.identity h1{color:#fff}.identity .muted,.identity .bio{color:#f3f5f8;text-shadow:0 1px 8px #0005}
+.avatar{display:none}
+@media(max-width:650px){.profile-layout>.card{min-height:540px;border-radius:25px}.identity{padding:120px 20px 20px}}
 </style></head><body>
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
-<main><div class="profile-layout"><section class="card"><div class="cover" id="cover"><img id="coverImg" alt="Profile cover" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
+<main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
 <div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="about">About</button><button data-tab="photos">Photos</button></div>
 <section class="panel" id="allPanel"><h2>Posts</h2><div id="allPosts"><div class="empty">Loading posts…</div></div></section><section class="panel" id="aboutPanel" hidden><h2>About</h2><div id="about"><div class="empty">Loading details…</div></div></section><section class="panel" id="photosPanel" hidden><h2>Photos</h2><div id="photos"></div></section></div></div></main>
 <nav class="bottom" id="profileBottomNav"><div class="bottomin">
@@ -167,8 +176,8 @@ async function init(){
  $('name').textContent=profile.full_name||profile.name||profile.display_name||'SASTIFY Member';
  $('sid').textContent=profile.username?'@'+profile.username:'';
  $('bio').textContent=profile.bio||'';
- const avatar=profile.avatar_url||profile.profile_photo_url||profile.profile_image_url||fallback;
- $('avatar').src=avatar;$('coverImg').src=profile.cover_url||profile.cover_photo_url||avatar;$('coverImg').hidden=false;
+ const avatar=profile.avatar_url||profile.profile_photo_url||profile.profile_image_url||profile.photo_url||profile.image_url||fallback;
+ $('avatar').src=avatar;$('profilePhotoImg').src=avatar;$('profilePhotoImg').hidden=false;
  if(isOwn){$('profileActions').innerHTML='<a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a>'}
  else $('profileActions').innerHTML='<button class="btn primary" id="bondUpBtn" type="button">BondUp +</button>';
  try{posts=await api('social_posts?select=id,author_id,author_name,author_avatar,content,media_url,media_type,created_at&author_id=eq.'+encodeURIComponent(targetId)+'&order=created_at.desc&limit=100')}catch(e){posts=[]}
