@@ -142,11 +142,34 @@ main{width:min(1080px,100%);margin:22px auto;padding:0 18px}
 .photo-viewer-hint{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ffffffa8;font-size:12px;pointer-events:none}
 img.media{cursor:zoom-in}
 body.photo-viewer-open{overflow:hidden}
+</style><style id="profile-middle-sections">
+#profileMiddle{display:grid;gap:22px;margin:4px 0 26px}
+.profile-info-block{background:#fff;border:1px solid #e9edf3;border-radius:20px;padding:18px 17px;box-shadow:0 5px 18px rgba(25,42,68,.035)}
+.profile-info-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:20px;font-weight:800;color:#172033}
+.profile-info-edit,.profile-link-btn{border:0;background:transparent;color:#7b8491;font-size:22px;padding:3px 7px}
+.profile-info-row{display:flex;align-items:center;gap:13px;padding:10px 0;color:#202938;font-size:15px}
+.profile-info-row svg{width:25px;height:25px;flex:none;stroke:#303b4b;fill:none;stroke-width:1.8}
+.profile-info-row span{min-width:0;overflow-wrap:anywhere}
+.profile-friends-head,.all-posts-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}
+.profile-friends-head h3,.all-posts-heading h2{font-size:20px;margin:0;font-weight:800;color:#172033}
+.profile-link-btn{font-size:15px;color:#1769bd;font-weight:650}
+.profile-friends-strip{display:grid;grid-auto-flow:column;grid-auto-columns:88px;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x mandatory}
+.profile-friend-tile{min-width:0;text-align:center;scroll-snap-align:start;text-decoration:none;color:#172033}
+.profile-friend-tile img{width:78px;height:78px;border-radius:50%;object-fit:cover;background:#edf1f6;display:block;margin:0 auto 7px}
+.profile-friend-tile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.25}
+.profile-composer-row{display:flex;align-items:center;gap:11px;padding:13px 0}
+.profile-composer-row img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.profile-composer-input{flex:1;border:1px solid #e2e7ee;border-radius:30px;padding:12px 16px;color:#687486;text-decoration:none;font-size:15px}
+.profile-composer-actions{display:flex;gap:10px;border-top:1px solid #edf0f4;padding:11px 0}
+.profile-composer-actions a{flex:1;text-align:center;border:1px solid #e8ecf1;border-radius:25px;padding:9px;color:#303b4b;text-decoration:none;font-weight:700;font-size:13px}
+.profile-manage-posts{display:block;text-align:center;background:#e9edf2;border-radius:12px;padding:12px;margin:10px 0 18px;color:#273346;text-decoration:none;font-weight:750}
+.all-posts-section{margin-top:0!important;padding-top:16px;border-top:1px solid #e9edf3}
+@media(max-width:650px){#profileMiddle{gap:17px;margin-bottom:21px}.profile-info-block{padding:15px 14px;border-radius:17px}.profile-info-title,.profile-friends-head h3,.all-posts-heading h2{font-size:18px}.profile-friends-strip{grid-auto-columns:88px;gap:8px}.profile-friend-tile img{width:74px;height:74px}}
 </style></head><body class="profile-loading">
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
 <div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="about">About</button><button data-tab="photos">Photos</button></div>
-<section class="panel" id="allPanel"><h2>Posts</h2><div id="allPosts"><div class="empty">Loading posts…</div></div></section><section class="panel" id="aboutPanel" hidden><h2>About</h2><div id="about"><div class="empty">Loading details…</div></div></section><section class="panel" id="photosPanel" hidden><h2>Photos</h2><div id="photos"></div></section></div></div></main>
+<section class="panel" id="allPanel"><div id="profileMiddle"></div><div class="all-posts-section"><div class="all-posts-heading"><h2>All posts</h2><button type="button" id="profilePostFilters" class="profile-link-btn">Filters</button></div><div id="profileComposer" hidden><div class="profile-composer-row"><img id="profileComposerAvatar" alt=""><a href="/social.html" class="profile-composer-input">What's on your mind?</a></div><div class="profile-composer-actions"><a href="/social.html">▣ Reel</a><a href="/social.html">◉ Live</a></div><a href="/social.html" class="profile-manage-posts">▤ Manage posts</a></div><div id="allPosts"><div class="empty">Loading posts…</div></div></div></section><section class="panel" id="aboutPanel" hidden><h2>About</h2><div id="about"><div class="empty">Loading details…</div></div></section><section class="panel" id="photosPanel" hidden><h2>Photos</h2><div id="photos"></div></section></div></div></main>
 <nav class="bottom" id="profileBottomNav"><div class="bottomin">
 <a href="/social.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
 <a href="/friends.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 2.7-5.7 6.5-5.7s6 2 6.5 5.7M17 5.5a3.5 3.5 0 0 1 0 6.8M17 15c2.5.5 4 2 4.5 5"/></svg><span>Friends</span></a>
@@ -260,7 +283,26 @@ async function loadFriendInfo(){
  if(relation.status==='pending'&&relation.receiver_id===me){actions.innerHTML='<button class="btn primary" id="acceptBondBtn" type="button">Accept request</button><button class="btn secondary" id="declineBondBtn" type="button">Delete</button>';return}
  actions.innerHTML='<button class="btn primary" id="bondUpBtn" type="button">BondUp +</button><a class="btn secondary" href="/friends.html">Find people</a>';
 }
-async function handleProfileAction(e){
+async function renderProfileMiddle(){
+ const root=$('profileMiddle');if(!root)return;
+ const privacy={...(session.user.user_metadata?.about_privacy||{}),...(profile.about_privacy||{})};
+ const isVisible=k=>!['only_me','onlyme','private'].includes(String(privacy[k]||'public').toLowerCase().replace(/[ -]/g,'_'))||isOwn;
+ const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+ const personal=[['Current city','city',profile.current_city||profile.city,'<circle cx="12" cy="10" r="7"/><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/>'],['Hometown','hometown',profile.hometown,'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-6h6v6"/>'],['Birthday','birthday',profile.birthday,'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>'],['Gender','gender',profile.gender,'<circle cx="12" cy="12" r="9"/><path d="M12 7v10m-5-5h10"/>']].filter(x=>x[2]&&isVisible(x[1]));
+ const work=[['Workplace',profile.workplace],['Job title',profile.job_title||profile.jobTitle]].filter(x=>x[1]);
+ const education=[['School',profile.school],['College / University',profile.college],['Education',profile.education_level||profile.education]].filter(x=>x[1]);
+ const row=x=>'<div class="profile-info-row">'+icon(x[3])+'<span>'+esc(String(x[2]))+'</span></div>';
+ let html='';
+ if(personal.length)html+='<section class="profile-info-block"><h3 class="profile-info-title">Personal details '+(isOwn?'<a class="profile-info-edit" href="/settings.html" aria-label="Edit personal details">✎</a>':'')+'</h3>'+personal.map(row).join('')+(personal.length>2?'<a class="profile-link-btn" href="?from=social&tab=about">See more details</a>':'')+'</section>';
+ if(work.length)html+='<section class="profile-info-block"><h3 class="profile-info-title">Work '+(isOwn?'<a class="profile-info-edit" href="/settings.html">✎</a>':'')+'</h3>'+work.map(x=>'<div class="profile-info-row">'+icon('<circle cx="8" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2z"/>')+'<span>'+esc(String(x[1]))+'</span></div>').join('')+'</section>';
+ if(education.length)html+='<section class="profile-info-block"><h3 class="profile-info-title">Education '+(isOwn?'<a class="profile-info-edit" href="/settings.html">✎</a>':'')+'</h3>'+education.map(x=>'<div class="profile-info-row">'+icon('<path d="m2 9 10-6 10 6-10 6z"/><path d="M6 12v5c4 3 8 3 12 0v-5"/>')+'<span>'+esc(String(x[1]))+'</span></div>').join('')+'</section>';
+ const friends=friendRequests.filter(x=>x.status==='accepted'&&(x.sender_id===targetId||x.receiver_id===targetId)).map(x=>x.sender_id===targetId?x.receiver_id:x.sender_id);
+ let friendRows=[];
+ if(friends.length){try{friendRows=await api('profiles?select=id,full_name,username,avatar_url,profile_photo_url&id=in.('+friends.join(',')+')&limit=12')}catch(e){friendRows=[]}}
+ html+='<section class="profile-info-block"><div class="profile-friends-head"><h3>Friends</h3><a class="profile-link-btn" href="/friends.html">See all</a></div>'+(friendRows.length?'<div class="profile-friends-strip">'+friendRows.map(f=>'<a class="profile-friend-tile" href="/profile.html?user='+encodeURIComponent(f.id)+'"><img loading="lazy" src="'+esc(f.avatar_url||f.profile_photo_url||fallback)+'" alt=""><b>'+esc(f.full_name||f.username||'Member')+'</b></a>').join('')+'</div>':'<div class="empty">No friends to show yet.</div>')+'</section>';
+ root.innerHTML=html;
+ if(isOwn){$('profileComposer').hidden=false;$('profileComposerAvatar').src=profile.avatar_url||profile.profile_photo_url||fallback}
+}async function handleProfileAction(e){
  const b=e.target.closest('#bondUpBtn,#acceptBondBtn,#declineBondBtn,#removeBondBtn');if(!b)return;
  b.disabled=true;
  try{
@@ -302,7 +344,7 @@ async function init(){
  const profilePostIds=posts.map(p=>p.id),profilePostList=profilePostIds.length?'('+profilePostIds.join(',')+')':null;
  if(profilePostList){const results=await Promise.all([api('social_post_reactions?select=post_id,user_id,reaction_type&post_id=in.'+profilePostList).catch(()=>[]),api('social_post_comments?select=id,post_id,author_id,author_name,author_avatar,content,created_at&post_id=in.'+profilePostList+'&order=created_at.asc&limit=1000').catch(()=>[])]);profileReactions=results[0]||[];profileComments=results[1]||[]}else{profileReactions=[];profileComments=[]}
  drawPosts();about();
- try{await loadFriendInfo()}catch(e){$('friendCount').textContent='—'}
+ try{await loadFriendInfo()}catch(e){$('friendCount').textContent='—'} await renderProfileMiddle();
 }
 init().catch(e=>{$('name').textContent='Profile unavailable';$('profilePhotoImg').hidden=true;$('about').innerHTML='<div class="empty">Profile could not be loaded. Please refresh.</div>';document.body.classList.remove('profile-loading');document.body.classList.add('profile-ready');console.error(e)});
 </script><script>(function(){if(new URLSearchParams(location.search).get('from')!=='shop')return;const brand=document.getElementById('profileBrand');if(brand)brand.href='/shop.html';const nav=document.getElementById('profileBottomNav');if(!nav)return;nav.innerHTML='<div class="bottomin"><a href="/shop.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="/shop.html#categories"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx=".8"/><rect x="13.5" y="3.5" width="7" height="7" rx=".8"/><rect x="3.5" y="13.5" width="7" height="7" rx=".8"/><rect x="13.5" y="13.5" width="7" height="7" rx=".8"/></svg><span>Categories</span></a><a href="/shop.html#cart"><svg viewBox="0 0 24 24"><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.7h9.7a2 2 0 0 0 2-1.6L22 7H5.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span>Cart</span></a><a href="/shop.html#inbox"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>Inbox</span></a><a class="active" href="/profile.html?from=shop"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg><span>Profile</span></a></div>';})();</script><div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Full screen photo viewer"><button class="photo-viewer-close" id="photoViewerClose" type="button" aria-label="Close photo">×</button><img id="photoViewerImage" alt="Full screen photo"><div class="photo-viewer-hint">ছবি বন্ধ করতে বাইরে ট্যাপ করুন বা × চাপুন</div></div>
