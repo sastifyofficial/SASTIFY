@@ -229,7 +229,38 @@ html.popup-scroll-locked,body.popup-scroll-locked{overflow:hidden!important;over
 body.popup-scroll-locked{touch-action:none!important}
 .profile-modal,.photo-viewer{overscroll-behavior:contain;touch-action:pan-y}
 .profile-modal-card{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
-</style></head><body class="profile-loading">
+
+<style id="profile-modal-centered-fix">
+/* Keep every profile popup centered in the visible viewport on phones and desktop. */
+.profile-modal{
+  position:fixed!important;
+  inset:0!important;
+  display:none;
+  align-items:center!important;
+  justify-content:center!important;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+.profile-modal.open{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.profile-modal-card{
+  position:relative!important;
+  flex:0 1 auto!important;
+  align-self:center!important;
+  margin:auto!important;
+  width:min(540px,100%)!important;
+  max-height:min(86dvh, calc(100dvh - 32px))!important;
+  overflow-y:auto!important;
+}
+@media(max-width:650px){
+  .profile-modal{padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom))!important}
+  .profile-modal-card{max-height:min(84dvh, calc(100dvh - 28px))!important;border-radius:22px!important}
+}
+</style></style></head><body class="profile-loading">
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
 <div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="about">About</button><button data-tab="photos">Photos</button></div>
