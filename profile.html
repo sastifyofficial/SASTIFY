@@ -97,7 +97,7 @@ main{width:min(1080px,100%);margin:22px auto;padding:0 18px}
 .about-row span{color:#7b8797;font-weight:500;white-space:nowrap}
 .about-row strong{color:#202b3c;font-weight:650;text-align:right;overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:520px){.about-group{padding:14px 14px;border-radius:17px}.about-row{grid-template-columns:minmax(95px,36%) minmax(0,1fr);gap:8px;font-size:13px;min-height:41px}.about-group h3{font-size:10px}}
-</style></head><body>
+.about-row{grid-template-columns:minmax(105px,34%) minmax(0,1fr) 22px}.about-privacy{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px}.about-privacy svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.about-privacy.is-public{color:#16865b;background:#eaf7f0}.about-privacy.is-private{color:#788397;background:#f0f2f6}@media(max-width:520px){.about-row{grid-template-columns:minmax(90px,34%) minmax(0,1fr) 20px}}\n</style></head><body>
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
 <div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="about">About</button><button data-tab="photos">Photos</button></div>
@@ -160,9 +160,15 @@ function about(){
  ]]
  ];
  const valueText=v=>Array.isArray(v)?v.join(', '):(typeof v==='object'&&v!==null?Object.values(v).filter(Boolean).join(' · '):String(v));
+ const privacyIcon=(key)=>{
+  if(!isOwn)return '';
+  const only=String(privacy[key]??'public').trim().toLowerCase().replace(/[ -]/g,'_');
+  const isPrivate=['only_me','onlyme','private'].includes(only);
+  return '<span class="about-privacy '+(isPrivate?'is-private':'is-public')+'" title="'+(isPrivate?'Only me':'Public')+'" aria-label="'+(isPrivate?'Only me':'Public')+'">'+(isPrivate?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')+'</span>';
+ };
  const html=rows.map(([title,items])=>{
   const body=items.filter(([label,key,value])=>visible(key)&&value!=null&&String(value).trim()!=='')
-   .map(([label,key,value])=>'<div class="about-row"><span>'+esc(label)+'</span><strong>'+esc(valueText(value))+'</strong></div>').join('');
+   .map(([label,key,value])=>'<div class="about-row"><span>'+esc(label)+'</span><strong>'+esc(valueText(value))+'</strong>'+privacyIcon(key)+'</div>').join('');
   return body?'<section class="about-group"><h3>'+esc(title)+'</h3><div class="about-group-rows">'+body+'</div></section>':'';
  }).join('');
  $('about').innerHTML=html||'<div class="empty">No public About details yet.</div>';
