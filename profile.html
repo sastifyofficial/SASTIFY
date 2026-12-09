@@ -225,8 +225,8 @@ body.photo-viewer-open{overflow:hidden}
 .profile-friend-row{text-decoration:none;color:#172033}
 .profile-friend-row b{display:block;font-size:14px}.profile-friend-row small{color:#8a94a3}
 </style><style id="profile-popup-scroll-lock">
-html.popup-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important}
-body.popup-scroll-locked{position:fixed!important;overflow:hidden!important;width:100%!important;left:0!important;right:0!important;overscroll-behavior:none!important}
+html.popup-scroll-locked,body.popup-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important}
+body.popup-scroll-locked{touch-action:none!important}
 .profile-modal,.photo-viewer{overscroll-behavior:contain;touch-action:pan-y}
 .profile-modal-card{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 </style></head><body class="profile-loading">
@@ -416,28 +416,20 @@ if(filterBtn){
 let profilePopupScrollY=0;
 function profileAnyPopupOpen(){return !!document.querySelector('.profile-modal.open,.photo-viewer.open,[role="dialog"].is-open,[aria-modal="true"].popup-open')}
 function profileLockPageScroll(){
- if(document.body.classList.contains('popup-scroll-locked'))return;
+ if(document.documentElement.classList.contains('popup-scroll-locked'))return;
  profilePopupScrollY=window.scrollY||window.pageYOffset||0;
  document.documentElement.classList.add('popup-scroll-locked');
- document.body.style.top='-'+profilePopupScrollY+'px';
  document.body.classList.add('popup-scroll-locked');
 }
 function profileUnlockPageScroll(){
  if(profileAnyPopupOpen())return;
- document.body.classList.remove('popup-scroll-locked');
+ if(!document.documentElement.classList.contains('popup-scroll-locked'))return;
  document.documentElement.classList.remove('popup-scroll-locked');
- document.body.style.top='';
- window.scrollTo(0,profilePopupScrollY);
+ document.body.classList.remove('popup-scroll-locked');
 }
 function profileSyncPopupScroll(){if(profileAnyPopupOpen())profileLockPageScroll();else profileUnlockPageScroll()}
-function showProfileModal(id){const el=$(id);if(el){el.classList.add('open');el.setAttribute('aria-hidden','false');profileSyncPopupScroll()}}
+function showProfileModal(id){const el=$(id);if(el){el.classList.add('open');el.setAttribute('aria-hidden','false');profileLockPageScroll()}}
 function hideProfileModal(id){const el=$(id);if(el){el.classList.remove('open');el.setAttribute('aria-hidden','true');profileSyncPopupScroll()}}
-document.addEventListener('touchmove',e=>{
- if(!document.body.classList.contains('popup-scroll-locked'))return;
- if(e.target.closest('.profile-modal-card,.photo-viewer'))return;
- e.preventDefault();
-},{passive:false});
-new MutationObserver(profileSyncPopupScroll).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-hidden']});
 
 let editingProfilePost=null;
 function openProfilePostEditor(post=null,photo=false){
