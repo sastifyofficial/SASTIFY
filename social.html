@@ -289,44 +289,51 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 </style>
 <link rel="stylesheet" href="/assets/sastify-social-tabs.css?v=5"><link rel="stylesheet" href="/assets/sastify-desktop-social-layout.css?v=1"><link rel="stylesheet" href="/assets/sastify-social-ios.css?v=1"><style id="profile-tab-click-fix">.social-bottom,.social-bottom-inner{pointer-events:auto!important;z-index:999!important}.social-tab[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style>  <link rel="stylesheet" href="glass-ui.css?v=1">
 <link rel="stylesheet" href="/assets/sastify-search-ui.css?v=1"><style id="sastify-post-card-final">
-/* One authoritative SASTIFY post-card design; replaces earlier experimental card styles. */
-.feed{display:grid!important;gap:16px!important;margin-top:16px!important}
-.post{display:flex!important;flex-direction:column!important;padding:0!important;margin:0!important;overflow:hidden!important;background:#fff!important;border:1px solid #e8ebf0!important;border-radius:22px!important;box-shadow:0 4px 18px rgba(20,35,60,.055)!important}
-.post-media{order:1!important;display:block!important;width:100%!important;max-width:100%!important;max-height:680px!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;border:0!important;border-radius:0!important;background:#f3f5f8!important;box-shadow:none!important}
-.post-head{order:2!important;position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;padding:14px 15px 0!important}
-.post-avatar{width:42px!important;height:42px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#eef1f5!important;box-shadow:none!important;flex:none!important}
-.post-avatar img{width:100%!important;height:100%!important;border:0!important;border-radius:50%!important;object-fit:cover!important}
-.post-author{min-width:0!important;flex:1!important;padding:0!important}
-.post-author b{display:block!important;color:#151922!important;font-size:15px!important;font-weight:750!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-.post-meta{margin-top:3px!important;color:#89909b!important;font-size:11px!important}
-.post-menu{position:relative!important;margin-left:auto!important;right:auto!important;top:auto!important;flex:none!important}
-.post-menu .more{width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:#f5f6f8!important;color:#596273!important;font-size:19px!important}
-.post-text{order:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;margin:10px 15px 0!important;padding:0!important;color:#252b35!important;font-size:15px!important;line-height:1.48!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
+/* Refined iPhone-inspired unified social post card */
+.feed{display:grid!important;gap:18px!important;margin:16px auto!important}
+.post{display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:0!important;margin:0!important;background:#fff!important;border:1px solid #e8eaf0!important;border-radius:26px!important;box-shadow:0 8px 28px rgba(20,32,55,.07)!important}
+.post-media{order:1!important;display:block!important;width:100%!important;max-width:100%!important;max-height:680px!important;object-fit:cover!important;object-position:center!important;margin:0!important;border:0!important;border-radius:0!important;background:#f4f5f7!important}
+.post-head{order:2!important;display:flex!important;align-items:center!important;gap:12px!important;padding:15px 17px 0!important;position:relative!important}
+.post-avatar{width:46px!important;height:46px!important;flex:none!important;border-radius:50%!important;overflow:hidden!important;background:#f0f2f5!important;border:1px solid #edf0f4!important;box-shadow:none!important}
+.post-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;border-radius:50%!important}
+.post-author{flex:1!important;min-width:0!important}
+.post-author b{display:block!important;font-size:16px!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.25px!important;color:#171a21!important}
+.post-meta{display:flex!important;align-items:center!important;gap:5px!important;margin-top:4px!important;color:#9298a3!important;font-size:12px!important}
+.post-menu{position:relative!important;top:auto!important;right:auto!important;margin-left:auto!important}
+.post-menu .more{width:40px!important;height:40px!important;border:0!important;border-radius:50%!important;background:#f5f6f8!important;color:#4f5662!important;font-size:20px!important}
+.post-text{order:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;margin:12px 17px 0!important;padding:0!important;color:#252a33!important;font-size:16px!important;line-height:1.5!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
 .post-text.expanded{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
-.post-read-more{order:4!important;align-self:flex-start!important;margin:4px 15px 8px!important;padding:0!important;border:0!important;background:transparent!important;color:#1769e8!important;font-size:13px!important;font-weight:700!important}
-.post-stats{order:5!important;display:flex!important;align-items:center!important;gap:7px!important;margin:0 15px!important;padding:10px 0 9px!important;border-top:1px solid #eff1f4!important;border-bottom:1px solid #eff1f4!important;color:#7a8492!important;font-size:12px!important}
-.post-actions{order:6!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;gap:3px!important;margin:0 10px!important;padding:8px 0!important;border:0!important}
-.post-actions .post-action,.post-actions .post-bondup{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:40px!important;padding:5px 2px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#5d6674!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important;gap:4px!important}
-.post-actions .post-action svg{width:18px!important;height:18px!important;flex:none!important}
-.post-actions .post-action.liked{color:#0866ff!important;background:#eef5ff!important}
+.post-read-more{order:4!important;align-self:flex-start!important;margin:5px 17px 8px!important;padding:0!important;border:0!important;background:none!important;color:#1670e8!important;font-size:13px!important;font-weight:700!important}
+.post-stats{order:5!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0 17px!important;padding:12px 0!important;border-top:1px solid #eef0f3!important;border-bottom:1px solid #eef0f3!important;color:#858b95!important;font-size:13px!important}
+.post-actions{order:6!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;gap:2px!important;margin:0 12px!important;padding:9px 0!important;border:0!important}
+.post-actions .post-action,.post-actions .post-bondup{min-width:0!important;min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:5px 3px!important;border:0!important;border-radius:13px!important;background:transparent!important;color:#525b68!important;font-size:12px!important;font-weight:650!important;white-space:nowrap!important}
+.post-actions .post-action svg,.post-actions .post-bondup svg{width:20px!important;height:20px!important;flex:none!important;stroke:currentColor!important;stroke-width:1.8!important;fill:none!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.post-actions .post-action.liked{background:#edf4ff!important;color:#1769e8!important}
 .post-actions .post-bondup{color:#1769e8!important}
-.post-actions .post-bondup.is-friend{color:#16804a!important;background:#eef8f1!important}
-.post .comment-list,.post .comment-box{order:7!important;margin:0 14px 10px!important}
-.post .comment-box{margin-bottom:13px!important}
-.post .comment-input{min-width:0!important;flex:1!important}
-.post-menu-pop{z-index:30!important}
+.post-actions .post-bondup.is-friend{color:#16804a!important;background:#eff8f2!important}
+.post .comment-list{order:7!important;margin:0 16px 10px!important}
+.post .comment-box{order:8!important;display:none!important;align-items:center!important;gap:10px!important;margin:4px 15px 15px!important;padding:0!important}
+.post.comment-open .comment-box{display:flex!important}
+.post .comment-box .avatar{width:38px!important;height:38px!important;flex:none!important;border-radius:50%!important}
+.post .comment-input{flex:1!important;min-width:0!important;height:46px!important;border:1px solid #e7eaf0!important;border-radius:999px!important;padding:0 16px!important;background:#f6f7f9!important;font-size:14px!important;outline:none!important}
+.post .comment-input:focus{border-color:#b9d1f7!important;background:#fff!important}
+.post .send{width:40px!important;height:40px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:#1769e8!important;color:#fff!important}
+.post .send svg{width:19px!important;height:19px!important;fill:currentColor!important}
+.post-menu-pop{z-index:40!important}
 @media(max-width:560px){
- .feed{gap:12px!important;margin-top:12px!important}
- .post{border-radius:18px!important}
+ .feed{gap:14px!important;margin:12px auto!important}
+ .post{border-radius:22px!important}
  .post-media{max-height:68vh!important}
- .post-head{padding:12px 12px 0!important}
- .post-text{margin:9px 12px 0!important;font-size:14px!important}
- .post-read-more{margin-left:12px!important}
- .post-stats{margin:0 12px!important}
- .post-actions{margin:0 7px!important;gap:1px!important}
- .post-actions .post-action,.post-actions .post-bondup{font-size:10px!important;min-height:38px!important;gap:3px!important}
- .post-actions .post-action svg{width:16px!important;height:16px!important}
- .post .comment-list,.post .comment-box{margin-left:11px!important;margin-right:11px!important}
+ .post-head{padding:13px 13px 0!important}
+ .post-avatar{width:43px!important;height:43px!important}
+ .post-text{margin:11px 14px 0!important;font-size:15px!important}
+ .post-read-more{margin-left:14px!important}
+ .post-stats{margin:0 14px!important;padding:11px 0!important}
+ .post-actions{margin:0 8px!important}
+ .post-actions .post-action,.post-actions .post-bondup{font-size:10px!important;gap:3px!important;padding:4px 1px!important}
+ .post-actions .post-action svg,.post-actions .post-bondup svg{width:18px!important;height:18px!important}
+ .post .comment-list{margin-left:12px!important;margin-right:12px!important}
+ .post .comment-box{margin-left:11px!important;margin-right:11px!important}
 }
 </style></head>
 <body>
@@ -493,7 +500,7 @@ function draw(){
   const bondState=bondUpState(p.author_id);const bondButton=p.author_id===session.user.id?'':bondState==='friend'?'<button class="post-bondup is-friend" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="friend">Friendship</button>':bondState==='sent'?'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="sent">BondUp Sent</button>':bondState==='received'?'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="received">BondUp Received</button>':'<button class="post-bondup" type="button" data-bondup="'+esc(p.author_id)+'" data-bondup-state="none">BondUp</button>';
   return '<article class="post" data-post="'+esc(p.id)+'">'+media+'<div class="post-head"><div class="post-avatar"><img src="'+pic+'" alt=""></div><div class="post-author"><b>'+name+(verifiedAuthorIds.has(p.author_id)?' <span class="s-social-verified" aria-label="Verified"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#0866ff" stroke-width="2"/><path d="m8 12.2 2.6 2.6 5.5-5.7" fill="none" stroke="#0866ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':'')+'</b><div class="post-meta">'+esc(timeAgo(p.created_at))+' · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 17.9V18h-2v1.9A8 8 0 0 1 4.1 13H6v-2H4.1A8 8 0 0 1 11 4.1V6h2v-2a8 8 0 0 1 6.9 6.9H18v2h1.9a8 8 0 0 1-6.9 6.9Z"/></svg></div></div><div class="post-menu"><button class="more" type="button" aria-label="More options" aria-expanded="false">•••</button><div class="post-menu-pop"><button type="button" data-post-menu="save">☆ <span>Save post</span></button><button type="button" data-post-menu="copy">↗ <span>Copy link</span></button><button type="button" data-post-menu="hide">⊖ <span>Hide post</span></button>' +(p.author_id===session.user.id?'<div class="post-menu-divider"></div><button type="button" data-post-menu="edit">✎ <span>Edit post</span></button><button type="button" class="danger" data-post-menu="delete">⌫ <span>Delete post</span></button>':'<div class="post-menu-divider"></div><button type="button" class="danger" data-post-menu="report">⚑ <span>Report post</span></button>') + '</div></div></div>'+(p.content?'<p class="post-text">'+esc(p.content)+'</p>':'')+(p.content&&p.content.length>70?'<button type="button" class="post-read-more" data-read-more>Read more</button>':'')+
   '<div class="post-stats"><span class="reactions">'+reactionSummary+'</span><button type="button" class="stats-count" data-show-likers>'+total+' '+(total===1?'reaction':'reactions')+'</button><span class="stats-spacer"></span><button type="button" class="stats-count" data-focus-comment>'+commentCount+' '+(commentCount===1?'comment':'comments')+'</button></div>'+
-  '<div class="post-actions"><div class="reaction-wrap"><button class="post-action '+(chosen?'liked':'')+'" data-action="react" type="button">'+(chosen?REACTION_TYPES[chosen].emoji+' '+REACTION_TYPES[chosen].label:'👍 React')+'</button><div class="reaction-picker">'+reactionOptions+'</div></div><button class="post-action" data-action="comment" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>Comment</button><button class="post-action" data-action="share" type="button"><svg viewBox="0 0 24 24"><path d="m12 15 7-7-7-7M19 8H9a6 6 0 0 0 0 12h2"/></svg>Share</button>'+(bondButton)+'<button class="post-action" type="button" data-open-post-menu>•••</button></div>'+
+  '<div class="post-actions"><div class="reaction-wrap"><button class="post-action '+(chosen?'liked':'')+'" data-action="react" type="button">'+(chosen?REACTION_TYPES[chosen].emoji+' '+REACTION_TYPES[chosen].label:'👍 React')+'</button><div class="reaction-picker">'+reactionOptions+'</div></div><button class="post-action" data-action="comment" type="button" aria-label="Open comments"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.2 8.2 0 0 1-8.3 8.2 8.7 8.7 0 0 1-3.7-.8L3 20l1.3-5.2a8.3 8.3 0 1 1 16.2-3.3Z"/></svg><span>Comment</span></button><button class="post-action" data-action="share" type="button"><svg viewBox="0 0 24 24"><path d="m12 15 7-7-7-7M19 8H9a6 6 0 0 0 0 12h2"/></svg>Share</button>'+(bondButton)+'<button class="post-action" type="button" data-open-post-menu aria-label="More post actions"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button></div>'+
   '<div class="comment-list">'+commentHtml+'</div><form class="comment-box" data-comment-form><img class="avatar" src="'+esc(avatar())+'" alt=""><input class="comment-input" name="comment" maxlength="2000" placeholder="Write a comment…" autocomplete="off"><button class="send" type="submit" aria-label="Send comment"><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3l3 8 12 1-12 1-3 8Z"/></svg></button></form></article>';
  }).join('');
  document.querySelectorAll('[data-read-more]').forEach(b=>b.onclick=()=>{const p=b.closest('.post').querySelector('.post-text');const expanded=p.classList.toggle('expanded');b.textContent=expanded?'See less':'Read more'});
@@ -502,7 +509,7 @@ function draw(){
  document.querySelectorAll('[data-post-menu]').forEach(b=>b.onclick=()=>handlePostMenu(b.closest('.post'),b.dataset.postMenu));
 document.querySelectorAll('[data-action="react"]').forEach(b=>b.onclick=()=>{const picker=b.parentElement.querySelector('.reaction-picker');document.querySelectorAll('.reaction-picker.open').forEach(p=>{if(p!==picker)p.classList.remove('open')});picker.classList.toggle('open')});
  document.querySelectorAll('[data-reaction]').forEach(b=>b.onclick=()=>saveReaction(b.closest('.post').dataset.post,b.dataset.reaction));
- document.querySelectorAll('[data-action="comment"],[data-focus-comment]').forEach(b=>b.onclick=()=>b.closest('.post').querySelector('.comment-input').focus());
+ document.querySelectorAll('[data-action="comment"],[data-focus-comment]').forEach(b=>b.onclick=()=>{const post=b.closest('.post');post.classList.toggle('comment-open');if(post.classList.contains('comment-open'))post.querySelector('.comment-input')?.focus();});
  document.querySelectorAll('[data-comment-form]').forEach(form=>form.onsubmit=e=>{e.preventDefault();sendComment(form.closest('.post').dataset.post,form)});
  document.querySelectorAll('.comment-more').forEach(b=>b.onclick=e=>{e.stopPropagation();const wrap=b.closest('.comment-owner-actions');document.querySelectorAll('.comment-owner-actions.open').forEach(x=>{if(x!==wrap)x.classList.remove('open')});wrap.classList.toggle('open');b.setAttribute('aria-expanded',wrap.classList.contains('open')?'true':'false')});
  document.querySelectorAll('[data-delete-comment]').forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteComment;if(!id||!await sfConfirm('এই কমেন্টটি ডিলেট করবেন?','Delete comment',true))return;try{await rest('social_post_comments?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(session.user.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});
