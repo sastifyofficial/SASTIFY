@@ -114,8 +114,19 @@ let session,profile={},posts=[],me,targetId,isOwn=true,friendRequests=[];
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="#e9eef5"/><circle cx="60" cy="43" r="22" fill="#a8b5c7"/><path d="M18 112c4-28 19-42 42-42s38 14 42 42" fill="#a8b5c7"/></svg>');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path,opts={}){const r=await fetch(API+'/rest/v1/'+path,{...opts,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,...(opts.headers||{})}});if(!r.ok)throw Error(await r.text());return r.status===204?[]:r.json()}
-function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['all','about','photos'].forEach(x=>$(x+'Panel').hidden=x!==t)}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function tab(t, syncUrl=true){
+ const allowed=['all','about','photos'];
+ if(!allowed.includes(t))t='all';
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+ allowed.forEach(x=>{const panel=$(x+'Panel');if(panel)panel.hidden=x!==t});
+ if(syncUrl){
+  const url=new URL(location.href);
+  if(t==='all')url.searchParams.delete('tab');else url.searchParams.set('tab',t);
+  history.replaceState(null,'',url.pathname+(url.search?'?'+url.searchParams.toString():'')+url.hash);
+ }
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+window.addEventListener('popstate',()=>tab(new URL(location.href).searchParams.get('tab')||'all',false));
 function about(){
  const savedPrivacy={...(session.user.user_metadata?.about_privacy||{}),...(profile.about_privacy||{})};
  const privacy={email:'only_me',mobile:'only_me',workplace:'public',jobTitle:'public',school:'public',education:'public',college:'public',city:'public',hometown:'public',country:'public',gender:'public',relationship:'public',birthday:'public',pronouns:'public',languages:'public',website:'public',socialLinks:'public',interests:'public',aboutMe:'public',familyMembers:'public',...savedPrivacy};
@@ -216,7 +227,7 @@ $('profileActions').addEventListener('click',handleProfileAction);
 async function init(){
  let s=null;try{s=await window.SASTIFY_AUTH.getSession()}catch(e){console.error('SASTIFY session check failed',e)}
  if(!s?.access_token){const from=new URLSearchParams(location.search).get('from')==='shop'?'shop':'social';location.replace('/login.html?returnTo='+encodeURIComponent(location.pathname+location.search||'/profile.html?from='+from));return}
- session=s;me=s.user.id;const params=new URLSearchParams(location.search);targetId=params.get('user')||params.get('id')||me;isOwn=targetId===me;
+ session=s;me=s.user.id;const params=new URLSearchParams(location.search);tab(params.get('tab')||'all',false);targetId=params.get('user')||params.get('id')||me;isOwn=targetId===me;
  const m=s.user.user_metadata||{};profile={...m};
  if(!isOwn){
   const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(targetId)+'&limit=1');
