@@ -34,11 +34,54 @@ h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1.2px;margin:15px 0 5px;font-w
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .about-more{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:9px 15px;border:1px solid #e5eaf1;border-radius:11px;background:#f5f7fa;color:#26364b;font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}.about-more:active{transform:scale(.98)}#moreAbout[hidden]{display:none}.all-posts-section{margin-top:22px;padding-top:18px;border-top:1px solid #e8edf3}.all-posts-section>h2{margin:0 0 14px;font-size:19px}.all-posts-section .post{margin-bottom:14px}
 </style><style>.profile-layout{display:grid;grid-template-columns:minmax(285px,370px) minmax(0,1fr);gap:20px;align-items:start}.profile-layout>.card{min-width:0}.profile-content{min-width:0}.profile-content .tabs{margin-top:0}@media(max-width:850px){.profile-layout{grid-template-columns:1fr;gap:0}.profile-content .tabs{margin-top:14px}}</style>  <link rel="stylesheet" href="glass-ui.css?v=1">
-</head><body>
+<style id="profile-redesign">
+:root{--ink:#172033;--muted:#758196;--line:#e7ecf3;--bg:#f4f6fa}
+body{background:radial-gradient(ellipse at 50% -20%,#eaf1ff 0,transparent 48%),var(--bg);padding-bottom:92px}
+main{width:min(1080px,100%);margin:22px auto;padding:0 18px}
+.profile-layout{display:block;max-width:900px;margin:auto}
+.profile-layout>.card{position:relative;min-height:570px;border:1px solid #e7ebf1;border-radius:30px;overflow:hidden;background:#dfe5ec;box-shadow:0 18px 48px #1c2d4617}
+.cover{position:absolute;inset:0;height:100%;background:#dce4ee}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:saturate(.94)}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,30,.02) 15%,rgba(10,18,30,.04) 36%,rgba(10,18,30,.80) 100%)}
+.identity{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:145px 34px 25px;text-align:left;color:#fff;background:linear-gradient(180deg,transparent,rgba(7,14,25,.03) 10%,rgba(7,14,25,.75) 100%)}
+.avatar{display:none}
+.identity h1{font-size:clamp(28px,4vw,40px);font-weight:850;letter-spacing:-1.1px;margin:0 0 5px;color:#fff;text-shadow:0 2px 15px #0004}
+.muted{color:#f0f3f8;font-size:14px;text-shadow:0 1px 8px #0005}
+.bio{margin:10px 0 0;max-width:660px;color:#f1f3f6;font-size:15px;line-height:1.55;text-shadow:0 1px 8px #0005}
+.actions{justify-content:flex-start;gap:10px;margin-top:17px}
+.btn{min-width:132px;border-radius:999px;padding:12px 20px;box-shadow:0 5px 18px #0002}
+.primary{background:#fff;color:#172033}.secondary{background:#ffffff24;border:1px solid #ffffff85;color:#fff;backdrop-filter:blur(14px)}
+.stats{display:flex;justify-content:flex-start;gap:10px;padding:0;margin-top:17px;border:0}
+.stats div{display:flex;align-items:center;gap:7px;justify-items:initial;padding:9px 14px;border:1px solid #ffffff5c;border-radius:999px;background:#ffffff20;color:#fff;backdrop-filter:blur(16px)}
+.stats b{font-size:16px;color:#fff}.stats span{font-size:12px;color:#f5f7fa}
+.profile-content{max-width:900px;margin:18px auto 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;margin:0 0 14px;border:1px solid #e7ecf3;border-radius:17px;background:#fff;box-shadow:0 6px 20px #1a35570a}
+.tabs button{padding:12px 10px;border-radius:12px;font-weight:700;color:#758196}
+.tabs button.active{background:#17263a;color:white}
+.panel{padding:24px;border-radius:22px}
+.panel h2{font-size:20px}
+.post{padding:18px 0}.posthead img{width:42px;height:42px}
+#aboutPanel .group h3{letter-spacing:.8px}
+.bottom{background:rgba(255,255,255,.91);backdrop-filter:saturate(180%) blur(22px)}
+@media(max-width:650px){
+ main{padding:0 10px;margin:10px auto}
+ .profile-layout>.card{min-height:540px;border-radius:25px}
+ .identity{padding:120px 20px 20px}
+ .identity h1{font-size:29px}
+ .bio{font-size:14px}
+ .stats{gap:7px;margin-top:14px}
+ .stats div{padding:8px 11px;gap:5px}
+ .stats b{font-size:15px}.stats span{font-size:11px}
+ .actions .btn{min-width:0;flex:0 1 auto;padding:11px 17px}
+ .profile-content{margin-top:14px}
+ .panel{padding:19px 16px;border-radius:19px}
+}
+@media(prefers-reduced-motion:reduce){.profile-layout *{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
-<main><div class="profile-layout"><section class="card"><div class="cover" id="cover"><img id="coverImg" alt="Cover photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">Your profile</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div></div><div class="stats"><div><b id="postCount">0</b><span>Posts</span></div><div><b id="friendCount">—</b><span>Friends</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></section><div class="profile-content">
-<div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="posts">Posts</button><button data-tab="photos">Photos</button></div>
-<section class="panel" id="allPanel"><h2>About</h2><div id="about"><div class="empty">Loading details…</div></div><div class="all-posts-section"><h2>Posts</h2><div id="allPosts"><div class="empty">Loading posts…</div></div></div></section><section class="panel" id="postsPanel" hidden><h2>Posts</h2><div id="posts"></div></section><section class="panel" id="photosPanel" hidden><h2>Photos</h2><div id="photos"></div></section></div></div></main>
+<main><div class="profile-layout"><section class="card"><div class="cover" id="cover"><img id="coverImg" alt="Profile cover" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
+<div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="about">About</button><button data-tab="photos">Photos</button></div>
+<section class="panel" id="allPanel"><h2>Posts</h2><div id="allPosts"><div class="empty">Loading posts…</div></div></section><section class="panel" id="aboutPanel" hidden><h2>About</h2><div id="about"><div class="empty">Loading details…</div></div></section><section class="panel" id="photosPanel" hidden><h2>Photos</h2><div id="photos"></div></section></div></div></main>
 <nav class="bottom" id="profileBottomNav"><div class="bottomin">
 <a href="/social.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
 <a href="/friends.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 2.7-5.7 6.5-5.7s6 2 6.5 5.7M17 5.5a3.5 3.5 0 0 1 0 6.8M17 15c2.5.5 4 2 4.5 5"/></svg><span>Friends</span></a>
@@ -46,36 +89,91 @@ h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1.2px;margin:15px 0 5px;font-w
 <a href="/messenger.html"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>Messenger</span></a>
 <a href="/notifications.html"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notification</span></a></div></nav>
 <script>
-const API='https://eepluqdmtvsvhqxcvtll.supabase.co',KEY='sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM',$=id=>document.getElementById(id);let session,profile={},posts=[];
+const API='https://eepluqdmtvsvhqxcvtll.supabase.co',KEY='sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM',$=id=>document.getElementById(id);
+let session,profile={},posts=[],me,targetId,isOwn=true,friendRequests=[];
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="#e9eef5"/><circle cx="60" cy="43" r="22" fill="#a8b5c7"/><path d="M18 112c4-28 19-42 42-42s38 14 42 42" fill="#a8b5c7"/></svg>');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function api(path){const r=await fetch(API+'/rest/v1/'+path,{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token}});if(!r.ok)throw Error(await r.text());return r.json()}
-function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['all','posts','photos'].forEach(x=>$(x+'Panel').hidden=x!==t)}
+async function api(path,opts={}){const r=await fetch(API+'/rest/v1/'+path,{...opts,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,...(opts.headers||{})}});if(!r.ok)throw Error(await r.text());return r.status===204?[]:r.json()}
+function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['all','about','photos'].forEach(x=>$(x+'Panel').hidden=x!==t)}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function about(){
- const privacy=profile.about_privacy||session.user.user_metadata?.about_privacy||{};
- const contact=[];
+ const privacy=profile.about_privacy||session.user.user_metadata?.about_privacy||{},contact=[];
  if(privacy.email==='public'&&session.user.email)contact.push(['Email',session.user.email]);
  if(privacy.mobile==='public'&&(profile.phone||profile.mobile))contact.push(['Mobile',profile.phone||profile.mobile]);
  const groups=[
-  ['WORK AND EDUCATION',[['Workplace',profile.workplace],['Job title',profile.job_title],['School',profile.school],['Education level',profile.education_level||profile.education],['College / University',profile.college]]],
-  ['PLACES LIVED',[['Current city',profile.current_city||profile.city],['Hometown',profile.hometown],['Country',profile.country]]],
-  ['BIRTHDAY',[['Birthday',profile.birthday]]],
-  ['WEBSITE & SOCIAL LINKS',[['Website',profile.website],['Social links',profile.social_links]]],
-  ['CONTACT INFORMATION',contact],
-  ['PERSONAL DETAILS',[['Gender',profile.gender],['Relationship status',profile.relationship_status]]],
-  ['MORE ABOUT YOU',[['About me',profile.about_me],['Interests',profile.interests],['Family members',profile.family_members]]]
+ ['WORK AND EDUCATION',[['Workplace',profile.workplace],['Job title',profile.job_title],['School',profile.school],['Education level',profile.education_level||profile.education],['College / University',profile.college]]],
+ ['PLACES LIVED',[['Current city',profile.current_city||profile.city],['Hometown',profile.hometown],['Country',profile.country]]],
+ ['BIRTHDAY',[['Birthday',profile.birthday]]],
+ ['WEBSITE & SOCIAL LINKS',[['Website',profile.website],['Social links',profile.social_links]]],
+ ['CONTACT INFORMATION',contact],
+ ['PERSONAL DETAILS',[['Gender',profile.gender],['Relationship status',profile.relationship_status]]],
+ ['MORE ABOUT YOU',[['About me',profile.about_me],['Interests',profile.interests],['Family members',profile.family_members]]]
  ];
  const render=rows=>rows.filter(([k,v])=>v!=null&&String(v).trim()!=='').map(([k,v])=>'<div class="detail"><span>'+k+'</span><b>'+esc(Array.isArray(v)?v.join(', '):v)+'</b></div>').join('');
- const makeGroup=([title,rows])=>{const html=render(rows);return html?'<div class="group"><h3>'+title+'</h3>'+html+'</div>':''};
- const primary=groups.slice(0,4).map(makeGroup).join('');
- const more=groups.slice(4).map(makeGroup).join('');
- $('about').innerHTML=(primary||'')+(more?'<div id="moreAbout" hidden>'+more+'</div><button type="button" id="aboutMoreToggle" class="about-more" aria-expanded="false">See more</button>':'');
- const toggle=$('aboutMoreToggle');
- if(toggle)toggle.addEventListener('click',()=>{const panel=$('moreAbout');const expanded=panel.hidden;panel.hidden=!expanded;toggle.textContent=expanded?'See less':'See more';toggle.setAttribute('aria-expanded',String(expanded))});
- if(!primary&&!more)$('about').innerHTML='<div class="empty">No About details added yet.</div>';
+ const html=groups.map(([title,rows])=>{const body=render(rows);return body?'<div class="group"><h3>'+title+'</h3>'+body+'</div>':''}).join('');
+ $('about').innerHTML=html||'<div class="empty">No About details added yet.</div>';
 }
-function drawPosts(){ $('postCount').textContent=posts.length;const postHtml=posts.length?posts.map(p=>'<article class="post"><div class="posthead"><img src="'+esc(p.author_avatar||$('avatar').src)+'" alt=""><div><b>'+esc(p.author_name||$('name').textContent)+'</b><small>'+new Date(p.created_at).toLocaleString()+'</small></div></div>'+(p.content?'<div class="posttext">'+esc(p.content)+'</div>':'')+(p.media_url?(p.media_type==='video'?'<video class="media" controls src="'+esc(p.media_url)+'"></video>':'<img class="media" loading="lazy" src="'+esc(p.media_url)+'" alt="Post media">'):'')+'</article>').join(''):'<div class="empty">No posts yet.</div>';$('posts').innerHTML=postHtml;$('allPosts').innerHTML=postHtml;const pics=posts.filter(p=>p.media_url&&p.media_type!=='video');$('photoCount').textContent=pics.length;$('photos').innerHTML=pics.length?'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'+pics.map(p=>'<img class="media" loading="lazy" src="'+esc(p.media_url)+'" alt="">').join('')+'</div>':'<div class="empty">No photos yet.</div>'}
-async function init(){let s=null;try{s=await window.SASTIFY_AUTH.getSession()}catch(e){console.error('SASTIFY session check failed',e)}if(!s?.access_token){const from=new URLSearchParams(location.search).get('from')==='shop'?'shop':'social';location.replace('/login.html?returnTo='+encodeURIComponent('/profile.html?from='+from));return}session=s;const u=s.user,m=u.user_metadata||{};profile={...m};$('name').textContent=m.full_name||m.name||'Your profile';$('sid').textContent=m.username?'@'+m.username:'';$('bio').textContent=m.bio||'';$('avatar').src=m.avatar_url||m.profile_photo_url||fallback;try{const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(u.id)+'&limit=1');if(rows[0])profile={...profile,...rows[0]}}catch(e){}$('name').textContent=profile.full_name||profile.name||m.full_name||'Your profile';$('sid').textContent=profile.username?'@'+profile.username:(m.username?'@'+m.username:'');$('bio').textContent=profile.bio||'';$('avatar').src=profile.avatar_url||profile.profile_photo_url||m.avatar_url||m.profile_photo_url||fallback;const cover=profile.cover_url||profile.cover_photo_url||m.cover_url||m.cover_photo_url;if(cover){$('coverImg').src=cover;$('coverImg').hidden=false}about();try{posts=await api('social_posts?select=id,author_id,author_name,author_avatar,content,media_url,media_type,created_at&author_id=eq.'+encodeURIComponent(u.id)+'&order=created_at.desc&limit=50')}catch(e){posts=[]}drawPosts()}
-init().catch(e=>{$('about').innerHTML='<div class="empty">Profile could not be loaded. Please refresh.</div>'});
+function drawPosts(){
+ $('postCount').textContent=posts.length;
+ const postHtml=posts.length?posts.map(p=>'<article class="post"><div class="posthead"><img src="'+esc(p.author_avatar||profile.avatar_url||profile.profile_photo_url||fallback)+'" alt=""><div><b>'+esc(p.author_name||profile.full_name||profile.name||'SASTIFY Member')+'</b><small>'+new Date(p.created_at).toLocaleString()+'</small></div></div>'+(p.content?'<div class="posttext">'+esc(p.content)+'</div>':'')+(p.media_url?(p.media_type==='video'?'<video class="media" controls src="'+esc(p.media_url)+'"></video>':'<img class="media" loading="lazy" src="'+esc(p.media_url)+'" alt="Post media">'):'')+'</article>').join(''):'<div class="empty">No posts yet.</div>';
+ $('allPosts').innerHTML=postHtml;
+ const pics=posts.filter(p=>p.media_url&&p.media_type!=='video');$('photoCount').textContent=pics.length;
+ $('photos').innerHTML=pics.length?'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'+pics.map(p=>'<img class="media" loading="lazy" src="'+esc(p.media_url)+'" alt="">').join('')+'</div>':'<div class="empty">No photos yet.</div>';
+}
+async function loadFriendInfo(){
+ const rows=await api('social_friend_requests?select=id,sender_id,receiver_id,status&or=(sender_id.eq.'+encodeURIComponent(me)+',receiver_id.eq.'+encodeURIComponent(me)+')&limit=1000');
+ friendRequests=rows||[];
+ const accepted=friendRequests.filter(r=>r.status==='accepted'&&(r.sender_id===targetId||r.receiver_id===targetId));
+ $('friendCount').textContent=accepted.length;
+ if(isOwn)return;
+ const relation=friendRequests.find(r=>(r.sender_id===me&&r.receiver_id===targetId)||(r.sender_id===targetId&&r.receiver_id===me));
+ const actions=$('profileActions');
+ if(!relation){actions.innerHTML='<button class="btn primary" id="bondUpBtn" type="button">BondUp +</button><a class="btn secondary" href="/friends.html">Find people</a>';return}
+ if(relation.status==='accepted'){actions.innerHTML='<a class="btn primary" href="/chat.html?user='+encodeURIComponent(targetId)+'">Message</a><button class="btn secondary" id="removeBondBtn" type="button">Friends ✓</button>';return}
+ if(relation.status==='pending'&&relation.sender_id===me){actions.innerHTML='<button class="btn primary" type="button" disabled>BondUp Sent</button>';return}
+ if(relation.status==='pending'&&relation.receiver_id===me){actions.innerHTML='<button class="btn primary" id="acceptBondBtn" type="button">Accept request</button><button class="btn secondary" id="declineBondBtn" type="button">Delete</button>';return}
+ actions.innerHTML='<button class="btn primary" id="bondUpBtn" type="button">BondUp +</button><a class="btn secondary" href="/friends.html">Find people</a>';
+}
+async function handleProfileAction(e){
+ const b=e.target.closest('#bondUpBtn,#acceptBondBtn,#declineBondBtn,#removeBondBtn');if(!b)return;
+ b.disabled=true;
+ try{
+  if(b.id==='bondUpBtn'){
+   const old=friendRequests.find(r=>r.sender_id===me&&r.receiver_id===targetId);
+   if(old)await api('social_friend_requests?id=eq.'+encodeURIComponent(old.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'pending',updated_at:new Date().toISOString()})});
+   else await api('social_friend_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({sender_id:me,receiver_id:targetId,status:'pending'})});
+  }else if(b.id==='acceptBondBtn'||b.id==='declineBondBtn'){
+   const row=friendRequests.find(r=>r.sender_id===targetId&&r.receiver_id===me&&r.status==='pending');
+   if(row)await api('social_friend_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:b.id==='acceptBondBtn'?'accepted':'declined',updated_at:new Date().toISOString()})});
+  }else if(b.id==='removeBondBtn'){
+   const rows=friendRequests.filter(r=>r.status==='accepted'&&((r.sender_id===me&&r.receiver_id===targetId)||(r.sender_id===targetId&&r.receiver_id===me)));
+   for(const row of rows)await api('social_friend_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'cancelled',updated_at:new Date().toISOString()})});
+  }
+  await loadFriendInfo();
+ }catch(err){alert('Could not update friendship. Please try again.');b.disabled=false}
+}
+$('profileActions').addEventListener('click',handleProfileAction);
+async function init(){
+ let s=null;try{s=await window.SASTIFY_AUTH.getSession()}catch(e){console.error('SASTIFY session check failed',e)}
+ if(!s?.access_token){const from=new URLSearchParams(location.search).get('from')==='shop'?'shop':'social';location.replace('/login.html?returnTo='+encodeURIComponent(location.pathname+location.search||'/profile.html?from='+from));return}
+ session=s;me=s.user.id;const params=new URLSearchParams(location.search);targetId=params.get('user')||params.get('id')||me;isOwn=targetId===me;
+ const m=s.user.user_metadata||{};profile={...m};
+ if(!isOwn){
+  const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(targetId)+'&limit=1');
+  if(!rows[0])throw Error('Profile not found');profile=rows[0];
+ }else{
+  try{const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(me)+'&limit=1');if(rows[0])profile={...profile,...rows[0]}}catch(e){}
+ }
+ $('name').textContent=profile.full_name||profile.name||profile.display_name||'SASTIFY Member';
+ $('sid').textContent=profile.username?'@'+profile.username:'';
+ $('bio').textContent=profile.bio||'';
+ const avatar=profile.avatar_url||profile.profile_photo_url||profile.profile_image_url||fallback;
+ $('avatar').src=avatar;$('coverImg').src=profile.cover_url||profile.cover_photo_url||avatar;$('coverImg').hidden=false;
+ if(isOwn){$('profileActions').innerHTML='<a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a>'}
+ else $('profileActions').innerHTML='<button class="btn primary" id="bondUpBtn" type="button">BondUp +</button>';
+ try{posts=await api('social_posts?select=id,author_id,author_name,author_avatar,content,media_url,media_type,created_at&author_id=eq.'+encodeURIComponent(targetId)+'&order=created_at.desc&limit=100')}catch(e){posts=[]}
+ drawPosts();about();
+ try{await loadFriendInfo()}catch(e){$('friendCount').textContent='—'}
+}
+init().catch(e=>{$('about').innerHTML='<div class="empty">Profile could not be loaded. Please refresh.</div>';console.error(e)});
 </script><script>(function(){if(new URLSearchParams(location.search).get('from')!=='shop')return;const brand=document.getElementById('profileBrand');if(brand)brand.href='/shop.html';const nav=document.getElementById('profileBottomNav');if(!nav)return;nav.innerHTML='<div class="bottomin"><a href="/shop.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="/shop.html#categories"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx=".8"/><rect x="13.5" y="3.5" width="7" height="7" rx=".8"/><rect x="3.5" y="13.5" width="7" height="7" rx=".8"/><rect x="13.5" y="13.5" width="7" height="7" rx=".8"/></svg><span>Categories</span></a><a href="/shop.html#cart"><svg viewBox="0 0 24 24"><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.7h9.7a2 2 0 0 0 2-1.6L22 7H5.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span>Cart</span></a><a href="/shop.html#inbox"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>Inbox</span></a><a class="active" href="/profile.html?from=shop"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg><span>Profile</span></a></div>';})();</script></body></html>
