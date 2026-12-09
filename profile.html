@@ -204,11 +204,34 @@ body.photo-viewer-open{overflow:hidden}
 #profilePostFilters:active,.apple-composer-tools a:active{transform:scale(.97)}
 #profilePostFilters .filter-value{font-size:11px;color:#8a94a3;margin-left:4px}
 #allPosts .profile-feed-post[hidden]{display:none!important}
+</style><style id="profile-native-actions">
+.apple-composer button{font:inherit;cursor:pointer}.apple-composer-tools>button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 10px;border:0;background:transparent;border-radius:10px;color:#344154;font-size:12px;font-weight:650}
+.apple-composer-tools>button svg{width:19px;height:19px;fill:none;stroke:#687587;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.profile-modal{display:none;position:fixed;inset:0;z-index:200;background:#10182866;backdrop-filter:blur(8px);padding:16px;align-items:center;justify-content:center}
+.profile-modal.open{display:flex}.profile-modal-card{width:min(540px,100%);max-height:86dvh;overflow:auto;background:#fff;border-radius:23px;padding:17px;box-shadow:0 20px 70px #10182835}
+.profile-modal-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid #edf0f4;margin-bottom:12px}
+.profile-modal-head b{font-size:17px}.profile-modal-head button{width:34px;height:34px;border:0;border-radius:50%;background:#f1f3f6;font-size:23px;color:#4b5563}
+#profilePostText{width:100%;min-height:125px;border:0;outline:0;resize:vertical;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+.profile-file-label{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:12px;background:#f1f5f9;color:#334155;font-size:13px;font-weight:650}
+.profile-file-label input{max-width:180px;font-size:11px}
+#publishProfilePost{width:100%;border:0;border-radius:13px;background:#0878f9;color:white;font-weight:750;padding:13px;margin-top:13px}
+#profilePostStatus{font-size:12px;color:#748094;margin-top:8px}
+.manage-post-row,.profile-friend-row{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid #eef1f5}
+.manage-post-row img,.profile-friend-row img{width:46px;height:46px;border-radius:12px;object-fit:cover;background:#eef2f6}
+.manage-post-row>div,.profile-friend-row>div{flex:1;min-width:0}
+.manage-post-row p{margin:3px 0;color:#697586;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.manage-post-row button{border:0;border-radius:9px;padding:8px 10px;background:#f0f4f8;color:#344054;font-weight:650}
+.manage-post-row button.danger{background:#fff0f0;color:#c73542}
+.profile-friend-row{text-decoration:none;color:#172033}
+.profile-friend-row b{display:block;font-size:14px}.profile-friend-row small{color:#8a94a3}
 </style></head><body class="profile-loading">
 <header class="top"><a class="brand" id="profileBrand" href="/social.html">SASTIFY</a><a href="/settings.html">Edit profile</a></header>
 <main><div class="profile-layout"><section class="card"><div class="profile-photo"><img id="profilePhotoImg" alt="Profile photo" hidden></div><div class="identity"><div class="avatar"><img id="avatar" alt="Profile photo"></div><h1 id="name">SASTIFY Member</h1><div class="muted" id="sid"></div><p class="bio" id="bio"></p><div class="actions" id="profileActions"><a class="btn primary" href="/settings.html">Edit profile</a><a class="btn secondary" href="/friends.html">Find people</a></div><div class="stats"><div><b id="friendCount">0</b><span>Friends</span></div><div><b id="postCount">0</b><span>Posts</span></div><div><b id="photoCount">0</b><span>Photos</span></div></div></div></section><div class="profile-content">
 <div class="tabs"><button class="active" data-tab="all">All</button><button data-tab="about">About</button><button data-tab="photos">Photos</button></div>
-<section class="panel" id="allPanel"><div id="profileMiddle"></div><div class="all-posts-section"><div class="all-posts-heading"><h2>All posts</h2><button type="button" id="profilePostFilters" class="profile-link-btn">Filters</button></div><div id="profileComposer" class="apple-composer" hidden><div class="apple-composer-main"><img id="profileComposerAvatar" alt=""><a href="/social.html" class="profile-composer-input">What's on your mind?</a></div><div class="apple-composer-tools"><a href="/social.html" aria-label="Add photo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>Photo</span></a><a href="/social.html" aria-label="Write text"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 4v16M8 20h8"/></svg><span>Text</span></a><a href="/social.html" class="apple-manage-posts">Manage posts</a></div></div><div id="allPosts"><div class="empty">Loading posts…</div></div></div></section><section class="panel" id="aboutPanel" hidden><h2>About</h2><div id="about"><div class="empty">Loading details…</div></div></section><section class="panel" id="photosPanel" hidden><h2>Photos</h2><div id="photos"></div></section></div></div></main>
+<section class="panel" id="allPanel"><div id="profileMiddle"></div><div class="all-posts-section"><div class="all-posts-heading"><h2>All posts</h2><button type="button" id="profilePostFilters" class="profile-link-btn">Filters</button></div><div id="profileComposer" class="apple-composer" hidden><div class="apple-composer-main"><img id="profileComposerAvatar" alt=""><button type="button" class="profile-composer-input" id="openProfileComposer">What's on your mind?</button></div><div class="apple-composer-tools"><button type="button" id="profilePhotoCompose"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>Photo</span></button><button type="button" id="profileTextCompose"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 4v16M8 20h8"/></svg><span>Text</span></button><button type="button" class="apple-manage-posts" id="openManagePosts">Manage posts</button></div></div>
+<div class="profile-modal" id="profilePostModal" aria-hidden="true"><div class="profile-modal-card"><div class="profile-modal-head"><b id="profileModalTitle">Create post</b><button type="button" id="closeProfileModal">×</button></div><textarea id="profilePostText" placeholder="What's on your mind?"></textarea><label class="profile-file-label">＋ Add photo<input id="profilePostFile" type="file" accept="image/*"></label><div id="profilePostPreview"></div><div id="profilePostStatus" role="status"></div><button type="button" id="publishProfilePost">Post</button></div></div>
+<div class="profile-modal" id="manageProfileModal" aria-hidden="true"><div class="profile-modal-card"><div class="profile-modal-head"><b>Manage posts</b><button type="button" id="closeManageProfile">×</button></div><div id="manageProfileList"></div></div></div>
+<div class="profile-modal" id="profileFriendsModal" aria-hidden="true"><div class="profile-modal-card"><div class="profile-modal-head"><b>Friends</b><button type="button" id="closeFriendsProfile">×</button></div><div id="profileFriendsList"></div></div></div><div id="allPosts"><div class="empty">Loading posts…</div></div></div></section><section class="panel" id="aboutPanel" hidden><h2>About</h2><div id="about"><div class="empty">Loading details…</div></div></section><section class="panel" id="photosPanel" hidden><h2>Photos</h2><div id="photos"></div></section></div></div></main>
 <nav class="bottom" id="profileBottomNav"><div class="bottomin">
 <a href="/social.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
 <a href="/friends.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 2.7-5.7 6.5-5.7s6 2 6.5 5.7M17 5.5a3.5 3.5 0 0 1 0 6.8M17 15c2.5.5 4 2 4.5 5"/></svg><span>Friends</span></a>
@@ -383,15 +406,69 @@ if(filterBtn){
  const observer=new MutationObserver(applyProfileFilter);
  const postsRoot=$('allPosts');if(postsRoot)observer.observe(postsRoot,{childList:true,subtree:true});
 }
-document.querySelectorAll('#profileComposer a[href="/social.html"]').forEach(a=>{
- const label=(a.textContent||'').trim().toLowerCase();
- if(label.includes('what'))a.href='/social.html?compose=text';
- else if(label==='photo')a.href='/social.html?compose=photo';
- else if(label==='text')a.href='/social.html?compose=text';
-});
-const manage=$('profileComposer')?.querySelector('.apple-manage-posts');
-if(manage)manage.addEventListener('click',e=>{
- if(isOwn){e.preventDefault();const posts=$('allPosts');posts?.scrollIntoView({behavior:'smooth',block:'start'});}
+
+
+function showProfileModal(id){const el=$(id);if(el){el.classList.add('open');el.setAttribute('aria-hidden','false')}}
+function hideProfileModal(id){const el=$(id);if(el){el.classList.remove('open');el.setAttribute('aria-hidden','true')}}
+let editingProfilePost=null;
+function openProfilePostEditor(post=null,photo=false){
+ editingProfilePost=post?.id||null;$('profileModalTitle').textContent=post?'Edit post':'Create post';
+ $('profilePostText').value=post?.content||'';$('profilePostFile').value='';$('profilePostPreview').innerHTML=post?.media_url?'<img src="'+esc(post.media_url)+'" style="max-width:100%;max-height:220px;border-radius:12px">':'';
+ $('profilePostStatus').textContent='';$('publishProfilePost').textContent=post?'Save changes':'Post';
+ $('profilePostFile').disabled=!!post?.media_url;
+ if(photo)$('profilePostFile').click();
+ showProfileModal('profilePostModal');
+}
+$('openProfileComposer').onclick=()=>openProfilePostEditor();
+$('profileTextCompose').onclick=()=>openProfilePostEditor();
+$('profilePhotoCompose').onclick=()=>openProfilePostEditor(null,true);
+$('closeProfileModal').onclick=()=>hideProfileModal('profilePostModal');
+$('closeManageProfile').onclick=()=>hideProfileModal('manageProfileModal');
+$('closeFriendsProfile').onclick=()=>hideProfileModal('profileFriendsModal');
+['profilePostModal','manageProfileModal','profileFriendsModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)hideProfileModal(id)}));
+$('publishProfilePost').onclick=async()=>{
+ const content=$('profilePostText').value.trim(),file=$('profilePostFile').files[0],btn=$('publishProfilePost'),status=$('profilePostStatus');
+ if(!content&&!file&&!editingProfilePost){status.textContent='Write something or add a photo.';return}
+ btn.disabled=true;status.textContent=editingProfilePost?'Saving…':'Publishing…';
+ try{
+  if(editingProfilePost){await api('social_posts?id=eq.'+encodeURIComponent(editingProfilePost)+'&author_id=eq.'+encodeURIComponent(me),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({content,updated_at:new Date().toISOString()})});}
+  else{
+   let media_url=null,media_type=null;
+   if(file){if(!file.type.startsWith('image/'))throw Error('Only photos are supported.');const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=me+'/'+crypto.randomUUID()+'.'+ext;const up=await fetch(API+'/storage/v1/object/social-media/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type,'x-upsert':'false'},body:file});if(!up.ok)throw Error('Photo upload failed.');media_url=API+'/storage/v1/object/public/social-media/'+path;media_type='image';}
+   const m=session.user.user_metadata||{};await api('social_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:me,author_name:profile.full_name||profile.name||m.full_name||m.name||'SASTIFY Member',author_avatar:profile.avatar_url||profile.profile_photo_url||null,content,media_url,media_type})});
+  }
+  hideProfileModal('profilePostModal');await loadProfilePosts();
+ }catch(e){status.textContent='Could not save post: '+String(e.message||e).slice(0,160)}
+ finally{btn.disabled=false}
+};
+async function loadProfilePosts(){
+ const [p,r,cm]=await Promise.all([
+  api('social_posts?select=*&author_id=eq.'+encodeURIComponent(targetId)+'&order=created_at.desc&limit=100'),
+  api('social_post_reactions?select=*&limit=1000'),
+  api('social_post_comments?select=*&limit=1000')
+ ]);
+ posts=p||[];profileReactions=r||[];profileComments=cm||[];drawPosts();
+}
+$('openManagePosts').onclick=()=>{
+ $('manageProfileList').innerHTML=posts.filter(p=>p.author_id===me).map(p=>'<div class="manage-post-row"><img src="'+esc(p.media_url||profile.avatar_url||fallback)+'" alt=""><div><b>'+ (p.media_url?'Photo post':'Text post')+'</b><p>'+esc(p.content||'')+'</p></div><button type="button" data-edit-own="'+esc(p.id)+'">Edit</button><button type="button" class="danger" data-delete-own="'+esc(p.id)+'">Delete</button></div>').join('')||'<div class="empty">No posts yet.</div>';
+ showProfileModal('manageProfileModal');
+};
+$('manageProfileList').onclick=async e=>{
+ const edit=e.target.closest('[data-edit-own]'),del=e.target.closest('[data-delete-own]');
+ if(edit){const p=posts.find(x=>x.id===edit.dataset.editOwn);if(p){hideProfileModal('manageProfileModal');openProfilePostEditor(p)}}
+ if(del){const id=del.dataset.deleteOwn;if(!confirm('এই পোস্টটি স্থায়ীভাবে ডিলিট করবেন?'))return;try{await api('social_posts?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(me),{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadProfilePosts();$('openManagePosts').click()}catch(e){alert('পোস্ট ডিলিট করা যায়নি।')}}
+};
+$('profileFriendsBlock')?.addEventListener('click',()=>{});
+async function openAllProfileFriends(){
+ const ids=friendRequests.filter(x=>x.status==='accepted'&&(x.sender_id===targetId||x.receiver_id===targetId)).map(x=>x.sender_id===targetId?x.receiver_id:x.sender_id);
+ const uniq=[...new Set(ids)];let rows=[];
+ if(uniq.length)rows=await api('profiles?select=id,full_name,username,avatar_url,profile_photo_url&id=in.('+uniq.map(encodeURIComponent).join(',')+')');
+ $('profileFriendsList').innerHTML=rows.map(f=>'<a class="profile-friend-row" href="/profile.html?user='+encodeURIComponent(f.id)+'"><img src="'+esc(f.avatar_url||f.profile_photo_url||fallback)+'" alt=""><div><b>'+esc(f.full_name||f.username||'Member')+'</b><small>@'+esc(f.username||'member')+'</small></div></a>').join('')||'<div class="empty">No friends to show yet.</div>';
+ showProfileModal('profileFriendsModal');
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#profileFriendsBlock .profile-link-btn')){e.preventDefault();openAllProfileFriends().catch(()=>alert('Friends list could not be loaded.'))}
+ const more=e.target.closest('.profile-post-more');if(more){const card=more.closest('[data-profile-post]'),id=card?.dataset.profilePost,p=posts.find(x=>String(x.id)===String(id));if(p){const choice=prompt('Type edit or delete');if(choice==='edit'){openProfilePostEditor(p)}else if(choice==='delete'&&confirm('Delete this post?'))api('social_posts?id=eq.'+encodeURIComponent(id)+'&author_id=eq.'+encodeURIComponent(me),{method:'DELETE'}).then(loadProfilePosts).catch(()=>alert('Delete failed'))}}
 });
 
 async function init(){
