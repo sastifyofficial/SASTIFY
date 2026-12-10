@@ -251,31 +251,65 @@ body{background:#f2f5fa}
 
 html.opening-categories #homeView{display:none!important}html.opening-categories #categoriesView{display:block!important}
 
-/* Set the deep-linked Shop tab before first paint (prevents Home active flash) */
+/* Deterministic first-paint active state for every Shop deep link.
+   The Home button is marked active in the static markup, so neutralize its
+   active decoration until init() applies the real view. */
 html.opening-inbox .bottom-inner .tab[data-view="home"],
 html.opening-cart .bottom-inner .tab[data-view="home"],
 html.opening-favorites .bottom-inner .tab[data-view="home"],
-html.opening-sell .bottom-inner .tab[data-view="home"]{color:#596273!important}
+html.opening-sell .bottom-inner .tab[data-view="home"],
+html.opening-categories .bottom-inner .tab[data-view="home"]{
+ color:#596273!important;animation:none!important;transform:none!important;
+}
+html.opening-inbox .bottom-inner .tab[data-view="home"]::after,
+html.opening-cart .bottom-inner .tab[data-view="home"]::after,
+html.opening-favorites .bottom-inner .tab[data-view="home"]::after,
+html.opening-sell .bottom-inner .tab[data-view="home"]::after,
+html.opening-categories .bottom-inner .tab[data-view="home"]::after{
+ content:none!important;display:none!important;animation:none!important;
+}
 html.opening-inbox .bottom-inner .tab[data-view="home"] svg,
 html.opening-cart .bottom-inner .tab[data-view="home"] svg,
 html.opening-favorites .bottom-inner .tab[data-view="home"] svg,
 html.opening-sell .bottom-inner .tab[data-view="home"] svg,
+html.opening-categories .bottom-inner .tab[data-view="home"] svg,
 html.opening-inbox .bottom-inner .tab[data-view="home"] span,
 html.opening-cart .bottom-inner .tab[data-view="home"] span,
 html.opening-favorites .bottom-inner .tab[data-view="home"] span,
-html.opening-sell .bottom-inner .tab[data-view="home"] span{color:#596273!important;stroke:#596273!important}
+html.opening-sell .bottom-inner .tab[data-view="home"] span,
+html.opening-categories .bottom-inner .tab[data-view="home"] span{
+ color:#596273!important;stroke:#596273!important;
+}
 html.opening-inbox .bottom-inner .tab[data-view="inbox"],
 html.opening-cart .bottom-inner .tab[data-view="cart"],
 html.opening-favorites .bottom-inner .tab[data-view="favorites"],
-html.opening-sell .bottom-inner .tab[data-view="sell"]{color:#0866ff!important}
+html.opening-sell .bottom-inner .tab[data-view="sell"],
+html.opening-categories .bottom-inner .tab[data-view="categories"]{
+ color:#0866ff!important;background:transparent!important;
+}
 html.opening-inbox .bottom-inner .tab[data-view="inbox"] svg,
 html.opening-cart .bottom-inner .tab[data-view="cart"] svg,
 html.opening-favorites .bottom-inner .tab[data-view="favorites"] svg,
 html.opening-sell .bottom-inner .tab[data-view="sell"] svg,
+html.opening-categories .bottom-inner .tab[data-view="categories"] svg,
 html.opening-inbox .bottom-inner .tab[data-view="inbox"] span,
 html.opening-cart .bottom-inner .tab[data-view="cart"] span,
 html.opening-favorites .bottom-inner .tab[data-view="favorites"] span,
-html.opening-sell .bottom-inner .tab[data-view="sell"] span{color:#0866ff!important;stroke:#0866ff!important}
+html.opening-sell .bottom-inner .tab[data-view="sell"] span,
+html.opening-categories .bottom-inner .tab[data-view="categories"] span{
+ color:#0866ff!important;stroke:#0866ff!important;
+}
+html.opening-inbox .bottom-inner .tab[data-view="inbox"]::after,
+html.opening-cart .bottom-inner .tab[data-view="cart"]::after,
+html.opening-favorites .bottom-inner .tab[data-view="favorites"]::after,
+html.opening-sell .bottom-inner .tab[data-view="sell"]::after,
+html.opening-categories .bottom-inner .tab[data-view="categories"]::after{
+ content:""!important;display:block!important;position:absolute!important;
+ left:50%!important;bottom:1px!important;width:19px!important;height:3px!important;
+ border-radius:99px!important;background:linear-gradient(90deg,#4f9bff,#0866ff 55%,#5b7cff)!important;
+ transform:translateX(-50%)!important;box-shadow:0 1px 5px rgba(8,102,255,.24)!important;
+ animation:none!important;
+}
 </style>
 <style id="shop-welcome-style">.shop-welcome-title{width:100%;display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:22px 0 5px;margin:0 auto;overflow:hidden}.shop-welcome-title span{display:inline-block;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:.15px;color:transparent;background:linear-gradient(100deg,#075ce5 0%,#48a4ff 45%,#075ce5 100%);background-size:180% auto;background-clip:text;-webkit-background-clip:text;animation:shopWelcomeShine 5s ease-in-out infinite,shopWelcomeRise .65s ease-out both}@keyframes shopWelcomeShine{0%,100%{background-position:100% 50%}50%{background-position:0 50%}}@keyframes shopWelcomeRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.category-top{margin-top:0!important}@media(max-width:600px){.shop-welcome-title{padding:18px 0 4px}.shop-welcome-title span{font-size:15px}}@media(prefers-reduced-motion:reduce){.shop-welcome-title span{animation:none;background-position:50% 50%;opacity:1}}</style>
 <link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"><style id="profile-tab-click-fix">.bottom,.bottom-inner{pointer-events:auto!important;z-index:999!important}.bottom a[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style>  <link rel="stylesheet" href="glass-ui.css?v=1">
