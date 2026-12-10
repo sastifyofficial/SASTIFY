@@ -1,0 +1,43 @@
+/* SASTIFY Motion System — refined, lightweight, accessible */
+@keyframes sastifyEnterSoft{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sastifyPopupIn{0%{opacity:0;transform:translateY(8px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sastifyImageReveal{from{opacity:.72}to{opacity:1}}
+:where(.card,.panel,.post,.post-card,.composer,.section,.request-card,.suggestion-card,.friend,.notification,.notice,.empty,.gallery,.details,.about,.product-card,.category-card,.person,.item){
+ animation:sastifyEnterSoft .38s cubic-bezier(.2,.75,.25,1) both;
+}
+:where(button,.btn,.action,.pill,.tab,.chip,.menuBtn,.hamb,.icon-btn,a[role="button"]){
+ transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+:where(button,.btn,.action,.pill,.tab,.chip,.menuBtn,.hamb,.icon-btn,a[role="button"]):active{
+ transform:scale(.965);
+}
+:where(input,textarea,select){
+ transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+:where(input,textarea,select):focus{
+ outline:none;
+}
+:where(img:not([data-no-motion]),picture){
+ animation:sastifyImageReveal .32s ease both;
+}
+:where(.modal.open,.modal.show,.popup.open,.popup.show,.lightbox.open,.account-menu.open,.friends-menu.open,.menu.open){
+ transform-origin:top center;
+ animation:sastifyPopupIn .22s cubic-bezier(.2,.8,.2,1) both;
+}
+@media(hover:hover) and (pointer:fine){
+ :where(.card,.panel,.post,.post-card,.product-card,.category-card,.person,.item){
+  transition:box-shadow .22s ease,border-color .22s ease;
+ }
+ :where(button,.btn,.action,.pill,.tab,.chip,.icon-btn,a[role="button"]):hover{
+  box-shadow:0 4px 14px rgba(20,45,85,.09);
+ }
+ :where(.card,.panel,.post,.post-card,.product-card,.category-card,.person,.item):hover{
+  box-shadow:0 10px 28px rgba(20,45,85,.075);
+ }
+ :where(.gallery img,.product-card img,.category-card img){transition:transform .3s ease}
+ :where(.gallery,.product-card,.category-card):hover img{transform:scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
