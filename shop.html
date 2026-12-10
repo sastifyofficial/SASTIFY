@@ -251,15 +251,31 @@ body{background:#f2f5fa}
 
 html.opening-categories #homeView{display:none!important}html.opening-categories #categoriesView{display:block!important}
 
-/* Prevent Home active-color flash when opening a Shop deep-linked tab */
-html.opening-inbox .bottom-inner [data-view="home"],
-html.opening-cart .bottom-inner [data-view="home"],
-html.opening-favorites .bottom-inner [data-view="home"],
-html.opening-sell .bottom-inner [data-view="home"]{color:#596273!important}
-html.opening-inbox .bottom-inner [data-view="inbox"],
-html.opening-cart .bottom-inner [data-view="cart"],
-html.opening-favorites .bottom-inner [data-view="favorites"],
-html.opening-sell .bottom-inner [data-view="sell"]{color:#0866ff!important}
+/* Set the deep-linked Shop tab before first paint (prevents Home active flash) */
+html.opening-inbox .bottom-inner .tab[data-view="home"],
+html.opening-cart .bottom-inner .tab[data-view="home"],
+html.opening-favorites .bottom-inner .tab[data-view="home"],
+html.opening-sell .bottom-inner .tab[data-view="home"]{color:#596273!important}
+html.opening-inbox .bottom-inner .tab[data-view="home"] svg,
+html.opening-cart .bottom-inner .tab[data-view="home"] svg,
+html.opening-favorites .bottom-inner .tab[data-view="home"] svg,
+html.opening-sell .bottom-inner .tab[data-view="home"] svg,
+html.opening-inbox .bottom-inner .tab[data-view="home"] span,
+html.opening-cart .bottom-inner .tab[data-view="home"] span,
+html.opening-favorites .bottom-inner .tab[data-view="home"] span,
+html.opening-sell .bottom-inner .tab[data-view="home"] span{color:#596273!important;stroke:#596273!important}
+html.opening-inbox .bottom-inner .tab[data-view="inbox"],
+html.opening-cart .bottom-inner .tab[data-view="cart"],
+html.opening-favorites .bottom-inner .tab[data-view="favorites"],
+html.opening-sell .bottom-inner .tab[data-view="sell"]{color:#0866ff!important}
+html.opening-inbox .bottom-inner .tab[data-view="inbox"] svg,
+html.opening-cart .bottom-inner .tab[data-view="cart"] svg,
+html.opening-favorites .bottom-inner .tab[data-view="favorites"] svg,
+html.opening-sell .bottom-inner .tab[data-view="sell"] svg,
+html.opening-inbox .bottom-inner .tab[data-view="inbox"] span,
+html.opening-cart .bottom-inner .tab[data-view="cart"] span,
+html.opening-favorites .bottom-inner .tab[data-view="favorites"] span,
+html.opening-sell .bottom-inner .tab[data-view="sell"] span{color:#0866ff!important;stroke:#0866ff!important}
 </style>
 <style id="shop-welcome-style">.shop-welcome-title{width:100%;display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:22px 0 5px;margin:0 auto;overflow:hidden}.shop-welcome-title span{display:inline-block;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:.15px;color:transparent;background:linear-gradient(100deg,#075ce5 0%,#48a4ff 45%,#075ce5 100%);background-size:180% auto;background-clip:text;-webkit-background-clip:text;animation:shopWelcomeShine 5s ease-in-out infinite,shopWelcomeRise .65s ease-out both}@keyframes shopWelcomeShine{0%,100%{background-position:100% 50%}50%{background-position:0 50%}}@keyframes shopWelcomeRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.category-top{margin-top:0!important}@media(max-width:600px){.shop-welcome-title{padding:18px 0 4px}.shop-welcome-title span{font-size:15px}}@media(prefers-reduced-motion:reduce){.shop-welcome-title span{animation:none;background-position:50% 50%;opacity:1}}</style>
 <link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"><style id="profile-tab-click-fix">.bottom,.bottom-inner{pointer-events:auto!important;z-index:999!important}.bottom a[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style>  <link rel="stylesheet" href="glass-ui.css?v=1">
@@ -640,7 +656,7 @@ async function refreshInboxBadge(){
  }catch(e){badge.textContent='Inbox'}
 }
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.quantity=Math.min(found.quantity+1,Math.min(50,p.stock_quantity));else cart.push({id,quantity:1});updateCartBadge();toast('Added to cart')}
-function showView(view){['homeView','categoriesView','sellPanel','inboxPanel','favoritesPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}else if(view==='favorites'){$('favoritesPanel').style.display='block';renderFavorites()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}document.documentElement.classList.remove('opening-categories');history.replaceState(null,'',view==='home'?'/shop.html':view==='categories'?'/shop.html?view=categories':'/shop.html#'+view)}
+function showView(view){['homeView','categoriesView','sellPanel','inboxPanel','favoritesPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}else if(view==='favorites'){$('favoritesPanel').style.display='block';renderFavorites()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}document.documentElement.classList.remove('opening-categories','opening-inbox','opening-cart','opening-favorites','opening-sell');history.replaceState(null,'',view==='home'?'/shop.html':view==='categories'?'/shop.html?view=categories':'/shop.html#'+view)}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 $('menuButton').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const menu=$('accountMenu');menu.classList.toggle('open');$('menuButton').setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')});
 document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false')}});
