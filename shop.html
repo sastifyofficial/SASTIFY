@@ -252,7 +252,12 @@ html.opening-categories #homeView{display:none!important}html.opening-categories
 /* Keep every upper-left SASTIFY text wordmark consistently blue */
 a.brand,.brand,.sidebrand,.loader-wordmark{color:#0866ff!important}
 a.brand:visited{color:#0866ff!important}
-</style></head>
+</style><style id="shop-initial-tab-state">
+/* Set the correct tab color before async shop data finishes loading */
+html.opening-categories .bottom-inner [data-view="home"]{color:#596273!important}
+html.opening-categories .bottom-inner [data-view="categories"]{color:#0866ff!important}
+</style>
+</head>
 <body>
 <header class="top">
  <div class="top-main">
