@@ -256,6 +256,33 @@ a.brand:visited{color:#0866ff!important}
 /* Set the correct tab color before async shop data finishes loading */
 html.opening-categories .bottom-inner [data-view="home"]{color:#596273!important}
 html.opening-categories .bottom-inner [data-view="categories"]{color:#0866ff!important}
+
+/* Unified animated three-line menu button — Shop + Social */
+@keyframes sastifyMenuTap{0%{transform:scale(.88) rotate(-8deg)}55%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes sastifyMenuLines{0%{stroke-dasharray:1 48;stroke-dashoffset:0}55%{stroke-dasharray:24 24;stroke-dashoffset:-7}100%{stroke-dasharray:48 0;stroke-dashoffset:0}}
+.menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease,color .22s ease,box-shadow .22s ease;
+  transform-origin:center;
+}
+.menuBtn:active,.menu:active,.hamb:active,#menuButton:active,#friendsMenuButton:active{
+  transform:scale(.88)!important;background:rgba(8,102,255,.10)!important;
+}
+.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{
+  transform-origin:50% 50%;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),stroke .2s ease;
+}
+.menuBtn[aria-expanded="true"] svg,.menu[aria-expanded="true"] svg,.hamb[aria-expanded="true"] svg,#menuButton[aria-expanded="true"] svg,#friendsMenuButton[aria-expanded="true"] svg{
+  transform:rotate(90deg) scale(1.06);
+  animation:sastifyMenuTap .38s cubic-bezier(.2,.8,.2,1) both;
+}
+.menuBtn[aria-expanded="true"] svg path,.menu[aria-expanded="true"] svg path,.hamb[aria-expanded="true"] svg path,#menuButton[aria-expanded="true"] svg path,#friendsMenuButton[aria-expanded="true"] svg path{
+  animation:sastifyMenuLines .42s ease both;
+}
+@media(prefers-reduced-motion:reduce){
+ .menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton,.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
