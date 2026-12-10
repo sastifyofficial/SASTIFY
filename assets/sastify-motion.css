@@ -41,3 +41,34 @@
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Global premium interaction and page-entry motion */
+@keyframes sastifyButtonPress{0%{transform:scale(1)}45%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes sastifyCardLift{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sastifyNavPop{0%{transform:translateY(3px) scale(.9)}65%{transform:translateY(-2px) scale(1.06)}100%{transform:translateY(0) scale(1)}}
+@keyframes sastifyHeartPop{0%{transform:scale(.82)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+:where(.profile-header,.profile-cover,.profile-avatar,.profile-stats,.profile-actions,.profile-tabs,.about-card,.friends-section,.all-posts-section,.apple-composer,.post-actions,.post-menu,.product-action-dock,.delivery-card,.product-info,.product-gallery,.shop-header,.social-header,.topbar,.topline){
+ animation:sastifyCardLift .42s cubic-bezier(.2,.75,.25,1) both;
+}
+:where(button,.btn,a.button,[role="button"],.action,.pill,.chip,.menuBtn,.hamb,.icon-btn,.tab,.social-tab,.bottom-inner>a,.bottom-inner>.tab){
+ transform-origin:center;
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease,opacity .22s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+:where(button,.btn,a.button,[role="button"],.action,.pill,.chip,.menuBtn,.hamb,.icon-btn,.tab,.social-tab,.bottom-inner>a,.bottom-inner>.tab):active{
+ transform:scale(.94);
+}
+:where(.social-tab.active,.tab.active,.bottom-inner>a.active,.bottom-inner>.tab.active){
+ animation:sastifyNavPop .34s cubic-bezier(.2,.8,.2,1) both;
+}
+:where(.post-actions button,.reaction-btn,.like-btn,.favorite-btn,[data-action*="like"],[data-action*="favorite"]):active{
+ animation:sastifyHeartPop .28s ease both;
+}
+:where(.post,.post-card,.composer,.apple-composer,.about-card,.profile-card,.friend-card,.request-card,.suggestion-card,.product-card,.category-card,.delivery-card,.notification-card,.settings-card){
+ transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ :where(.post,.post-card,.composer,.apple-composer,.about-card,.profile-card,.friend-card,.request-card,.suggestion-card,.product-card,.category-card,.delivery-card,.notification-card,.settings-card):hover{
+  transform:translateY(-2px);
+ }
+}
