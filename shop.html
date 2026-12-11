@@ -276,6 +276,51 @@ html[data-shop-view="categories"] .bottom-inner .tab[data-view="categories"] spa
 html[data-shop-view="cart"] .bottom-inner .tab[data-view="cart"] span,
 html[data-shop-view="inbox"] .bottom-inner .tab[data-view="inbox"] span{color:#0866ff!important;stroke:#0866ff!important}
 
+
+/* Premium iPhone-inspired Shop Inbox */
+#inboxPanel{padding:0!important;background:#fff!important;border:1px solid #edf0f4!important;border-radius:22px!important;overflow:hidden!important;min-height:calc(100dvh - 190px)}
+#inboxPanel>.inbox-shell{min-height:inherit;background:#fff}
+.inbox-head{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 12px}
+.inbox-head h2{margin:0;font-size:27px;letter-spacing:-.8px;font-weight:850;color:#141923}
+.inbox-new{width:42px;height:42px;border:0;border-radius:50%;background:#0866ff;color:#fff;font-size:25px;box-shadow:0 5px 14px #0866ff30}
+.inbox-search{margin:0 16px 13px;display:flex;align-items:center;gap:9px;padding:0 14px;height:46px;border-radius:14px;background:#f3f5f8;color:#8993a2}
+.inbox-search input{border:0;outline:0;background:transparent;min-width:0;flex:1;font-size:14px;color:#182230}
+.inbox-filters{display:flex;gap:8px;padding:0 16px 14px;overflow:auto;scrollbar-width:none}
+.inbox-filters::-webkit-scrollbar{display:none}
+.inbox-filter{border:0;border-radius:999px;background:#f2f4f7;color:#697586;padding:8px 15px;font-size:13px;font-weight:700;white-space:nowrap}
+.inbox-filter.active{background:#e8f2ff;color:#0866ff;box-shadow:inset 0 0 0 1px #d8e8ff}
+.inbox-conversation{width:100%;display:flex;align-items:center;gap:12px;padding:13px 16px;border:0;border-top:1px solid #f0f2f5;background:#fff;text-align:left;transition:background .2s,transform .2s}
+.inbox-conversation:active{background:#f5f8fc;transform:scale(.99)}
+.inbox-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;object-fit:cover;background:#edf2f8;display:grid;place-items:center;color:#0866ff;font-size:19px;font-weight:800}
+.inbox-conversation-main{min-width:0;flex:1}
+.inbox-conversation-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.inbox-conversation-name{font-size:15px;font-weight:780;color:#18202c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inbox-time{font-size:11px;color:#9aa3af;white-space:nowrap}
+.inbox-preview{display:flex;align-items:center;gap:7px;margin-top:5px}
+.inbox-preview-text{font-size:13px;color:#7b8593;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.inbox-unread{min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#0866ff;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.inbox-chat{display:flex;flex-direction:column;min-height:520px;height:calc(100dvh - 260px);max-height:760px;background:#fff}
+.inbox-chat-head{display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid #eef0f4;background:rgba(255,255,255,.96)}
+.inbox-back{width:36px;height:36px;border:0;border-radius:50%;background:#f3f5f8;color:#344054;font-size:22px}
+.inbox-chat-title{font-size:15px;font-weight:800;color:#192230}
+.inbox-chat-sub{font-size:11px;color:#8a94a3;margin-top:3px}
+.inbox-chat-product{margin-left:auto;max-width:105px;display:flex;align-items:center;gap:6px;color:#6b7482;font-size:11px}
+.inbox-chat-product img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.inbox-messages{flex:1;overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#fff,#fbfcfe)}
+.inbox-day{align-self:center;border-radius:99px;background:#f2f4f7;color:#87909c;padding:5px 12px;font-size:10px;margin-bottom:5px}
+.inbox-bubble-wrap{max-width:82%;display:flex;flex-direction:column;gap:4px}
+.inbox-bubble-wrap.mine{align-self:flex-end;align-items:flex-end}
+.inbox-bubble-wrap.theirs{align-self:flex-start;align-items:flex-start}
+.inbox-bubble{padding:11px 14px;border-radius:18px;background:#f0f2f5;color:#333d4b;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.inbox-bubble-wrap.mine .inbox-bubble{background:#0866ff;color:#fff;border-bottom-right-radius:6px}
+.inbox-bubble-wrap.theirs .inbox-bubble{border-bottom-left-radius:6px}
+.inbox-bubble-time{font-size:10px;color:#a1a8b2;padding:0 4px}
+.inbox-compose{display:flex;align-items:center;gap:9px;padding:11px 13px calc(11px + env(safe-area-inset-bottom));border-top:1px solid #eef0f4;background:#fff}
+.inbox-compose input{flex:1;min-width:0;height:43px;border:0;outline:0;border-radius:99px;background:#f3f5f8;padding:0 16px;font-size:14px}
+.inbox-send{width:42px;height:42px;border:0;border-radius:50%;background:#0866ff;color:#fff;font-size:18px}
+.inbox-empty{padding:46px 22px;text-align:center;color:#929baa;font-size:14px}
+@media(min-width:760px){#inboxPanel{max-width:760px;margin:20px auto}.inbox-chat{height:650px}}
+
 </style>
 <style id="shop-welcome-style">.shop-welcome-title{width:100%;display:flex;justify-content:flex-start;align-items:center;text-align:left;padding:22px 0 5px;margin:0 auto;overflow:hidden}.shop-welcome-title span{display:inline-block;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:.15px;color:transparent;background:linear-gradient(100deg,#075ce5 0%,#48a4ff 45%,#075ce5 100%);background-size:180% auto;background-clip:text;-webkit-background-clip:text;animation:shopWelcomeShine 5s ease-in-out infinite,shopWelcomeRise .65s ease-out both}@keyframes shopWelcomeShine{0%,100%{background-position:100% 50%}50%{background-position:0 50%}}@keyframes shopWelcomeRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.category-top{margin-top:0!important}@media(max-width:600px){.shop-welcome-title{padding:18px 0 4px}.shop-welcome-title span{font-size:15px}}@media(prefers-reduced-motion:reduce){.shop-welcome-title span{animation:none;background-position:50% 50%;opacity:1}}</style>
 <link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1"><link rel="stylesheet" href="/assets/sastify-header-layout.css?v=1"><style id="profile-tab-click-fix">.bottom,.bottom-inner{pointer-events:auto!important;z-index:999!important}.bottom a[href*="profile.html"]{position:relative!important;z-index:1000!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style>  <link rel="stylesheet" href="glass-ui.css?v=1">
@@ -583,27 +628,67 @@ function showCategoryProducts(categoryId,scrollToProducts=false){
 async function loadProducts(){
  let loadError=null;
  try{
-  const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=500');
-  products=r.data||[];
- }catch(e){products=[];loadError=e;console.warn('SASTIFY product catalog:',e)}
- renderProducts(products,$('productGrid'));
- if(loadError){$('productGrid').innerHTML='<div class="category-load-error">Products could not load: '+esc(loadError.message)+'. Please check the Shop database access SQL migration.</div>'}
- else if(!products.length)$('productGrid').innerHTML='<div class="empty">No approved products are available yet.</div>';
+  const r=await api('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,stock_quantity,image_url,status,created_at&status=eq.async function loadBuyerInbox(){
+ const box=$('inboxList');
+ if(!session?.user?.id){box.innerHTML='<div class="inbox-empty">Please <a href="/login.html?returnTo='+encodeURIComponent('/shop.html#inbox')+'">log in</a> to view your inbox.</div>';return}
+ box.innerHTML='<div class="inbox-empty">Loading chats…</div>';
+ try{
+  const uid=session.user.id;
+  const r=await api('/rest/v1/shop_messages?select=id,product_id,sender_id,recipient_id,message,created_at,read_at&or=(sender_id.eq.'+uid+',recipient_id.eq.'+uid+')&order=created_at.desc&limit=300');
+  const rows=r.data||[];
+  const productIds=[...new Set(rows.map(x=>x.product_id).filter(Boolean))];
+  const productMap={};
+  if(productIds.length){try{const pr=await api('/rest/v1/shop_products?select=id,title,image_url&id=in.('+productIds.join(',')+')');(pr.data||[]).forEach(p=>productMap[p.id]=p)}catch(e){}}
+  const grouped=new Map();
+  rows.forEach(m=>{
+   const other=m.sender_id===uid?m.recipient_id:m.sender_id,key=other+'|'+(m.product_id||'');
+   if(!grouped.has(key))grouped.set(key,{key,other,product_id:m.product_id,last:m,unread:0,messages:[]});
+   const g=grouped.get(key);g.messages.push(m);if(m.recipient_id===uid&&!m.read_at)g.unread++;
+  });
+  const chats=[...grouped.values()];
+  let active=null,filter='all',query='';
+  box.innerHTML='<div class="inbox-shell"><div class="inbox-head"><h2>Chats</h2><button class="inbox-new" type="button" aria-label="New message" title="Start a conversation">+</button></div><label class="inbox-search"><span>⌕</span><input id="inboxSearch" type="search" placeholder="Search conversations"></label><div class="inbox-filters"><button class="inbox-filter active" data-inbox-filter="all">All</button><button class="inbox-filter" data-inbox-filter="unread">Unread</button></div><div id="inboxConversationList"></div><div id="inboxChatView" hidden></div></div>';
+  const list=$('inboxConversationList'),chatView=$('inboxChatView');
+  function renderList(){
+   const visible=chats.filter(g=>(filter!=='unread'||g.unread>0)&&((productMap[g.product_id]?.title||'').toLowerCase().includes(query)||(g.other||'').toLowerCase().includes(query)||(g.last.message||'').toLowerCase().includes(query)));
+   list.innerHTML=visible.length?visible.map(g=>{
+    const p=productMap[g.product_id]||{},time=new Date(g.last.created_at),label='User '+g.other.slice(0,8);
+    return '<button class="inbox-conversation" type="button" data-inbox-open="'+esc(g.key)+'"><div class="inbox-avatar">'+(p.image_url?'<img class="inbox-avatar" src="'+esc(p.image_url)+'" alt="">':esc(label.slice(5,7).toUpperCase()))+'</div><div class="inbox-conversation-main"><div class="inbox-conversation-top"><span class="inbox-conversation-name">'+esc(p.title||label)+'</span><time class="inbox-time">'+time.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'</time></div><div class="inbox-preview"><span class="inbox-preview-text">'+esc(g.last.message)+'</span>'+(g.unread?'<span class="inbox-unread">'+g.unread+'</span>':'')+'</div></div></button>';
+   }).join(''):'<div class="inbox-empty">No conversations found.</div>';
+   list.querySelectorAll('[data-inbox-open]').forEach(b=>b.addEventListener('click',()=>openChat(b.dataset.inboxOpen)));
+  }
+  async function openChat(key){
+   active=chats.find(g=>g.key===key);if(!active)return;
+   list.hidden=true;box.querySelector('.inbox-head').hidden=true;box.querySelector('.inbox-search').hidden=true;box.querySelector('.inbox-filters').hidden=true;chatView.hidden=false;
+   const p=productMap[active.product_id]||{};
+   chatView.innerHTML='<div class="inbox-chat"><div class="inbox-chat-head"><button class="inbox-back" type="button" aria-label="Back">‹</button><div class="inbox-avatar" style="width:40px;height:40px;flex-basis:40px;font-size:14px">'+esc(active.other.slice(0,2).toUpperCase())+'</div><div style="min-width:0"><div class="inbox-chat-title">'+esc(p.title||'Conversation')+'</div><div class="inbox-chat-sub">Shop conversation</div></div>'+(p.title?'<div class="inbox-chat-product">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'')+'<span>'+esc(p.title)+'</span></div>':'')+'</div><div class="inbox-messages" id="inboxMessages"></div><form class="inbox-compose" id="inboxCompose"><input id="inboxMessageInput" placeholder="Message" autocomplete="off" required><button class="inbox-send" type="submit" aria-label="Send message">➤</button></form></div>';
+   chatView.querySelector('.inbox-back').addEventListener('click',()=>{active=null;chatView.hidden=true;list.hidden=false;box.querySelector('.inbox-head').hidden=false;box.querySelector('.inbox-search').hidden=false;box.querySelector('.inbox-filters').hidden=false;renderList()});
+   const msgBox=$('inboxMessages');
+   msgBox.innerHTML='<div class="inbox-day">Messages</div>'+active.messages.slice().reverse().map(m=>'<div class="inbox-bubble-wrap '+(m.sender_id===uid?'mine':'theirs')+'"><div class="inbox-bubble">'+esc(m.message)+'</div><time class="inbox-bubble-time">'+new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'</time></div>').join('');
+   msgBox.scrollTop=msgBox.scrollHeight;
+   active.messages.filter(m=>m.recipient_id===uid&&!m.read_at).forEach(m=>{api('/rest/v1/shop_messages?id=eq.'+m.id,{method:'PATCH',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({read_at:new Date().toISOString()})}).catch(()=>{});m.read_at=new Date().toISOString()});
+   active.unread=0;renderList();
+   $('inboxCompose').addEventListener('submit',async e=>{
+    e.preventDefault();const input=$('inboxMessageInput'),message=input.value.trim();if(!message)return;
+    const send=e.submitter;send.disabled=true;
+    try{
+     const result=await api('/rest/v1/shop_messages',{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({sender_id:uid,recipient_id:active.other,product_id:active.product_id,message})});
+     const sent=Array.isArray(result.data)?result.data[0]:result.data;
+     const item=sent||{id:'local-'+Date.now(),sender_id:uid,recipient_id:active.other,product_id:active.product_id,message,created_at:new Date().toISOString(),read_at:null};
+     active.messages.push(item);active.last=item;
+     msgBox.insertAdjacentHTML('beforeend','<div class="inbox-bubble-wrap mine"><div class="inbox-bubble">'+esc(message)+'</div><time class="inbox-bubble-time">Just now</time></div>');
+     msgBox.scrollTop=msgBox.scrollHeight;input.value='';renderList();
+    }catch(err){toast('Message could not be sent: '+err.message)}
+    finally{send.disabled=false;input.focus()}
+   });
+  }
+  box.querySelectorAll('[data-inbox-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.inboxFilter;box.querySelectorAll('[data-inbox-filter]').forEach(x=>x.classList.toggle('active',x===b));renderList()}));
+  $('inboxSearch').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();renderList()});
+  box.querySelector('.inbox-new').addEventListener('click',()=>toast('Open a product and choose Inbox to start a new conversation.'));
+  renderList();
+ }catch(e){box.innerHTML='<div class="inbox-empty">Could not load inbox: '+esc(e.message)+'</div>'}
 }
-function shopCard(s){
- const photo=s.shop_logo_url||s.avatar_url||'';
- const handle=s.shop_username?'@'+s.shop_username:'SASTIFY Seller';
- return '<a class="shop shop-link" href="/my-shop.html?shop='+encodeURIComponent(s.shop_slug||'')+'" aria-label="Visit '+esc(s.shop_name)+' shop"><span class="shop-avatar">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="'+esc(s.shop_name)+' profile photo">':esc((s.shop_name||'S').trim().slice(0,1).toUpperCase()))+'</span><span class="shop-meta"><b>'+esc(s.shop_name||'SASTIFY Shop')+'</b><span class="shop-handle">'+esc(handle)+'</span><span>Visit shop · Products & Inbox ↗</span></span></a>';
-}
-async function loadSellers(){
- let loadError=null;
- try{const r=await api('/rest/v1/shop_public_sellers?select=user_id,shop_name,description,status,shop_username,shop_slug,shop_logo_url,shop_cover_url&order=shop_name.asc&limit=200');sellers=r.data||[]}
- catch(e){sellers=[];loadError=e;console.warn('Seller directory:',e)}
- $('shopGrid').innerHTML=loadError?'<div class="category-load-error">Seller shops could not load: '+esc(loadError.message)+'. Check the Shop seller workspace SQL migration and public view permissions.</div>':sellers.length?sellers.slice(0,10).map(shopCard).join(''):'<div class="empty">No approved seller shops yet.</div>';
-}
-async function loadPlans(){try{const r=await api('/rest/v1/shop_plans?select=id,name,fee_bdt,duration_days,product_limit&is_active=eq.true&order=fee_bdt.asc');plans=r.data||[]}catch(e){plans=[]}
- const p=plans[0],limit=p?(Number(p.product_limit)===-1?'সীমাহীন':Number(p.product_limit).toLocaleString('bn-BD')):'';
- $('plansGrid').innerHTML=p?'<article class="plan-card"><span class="plan-tag">ONE-TIME PAYMENT · LIFETIME ACCESS</span><div style="font-size:19px;font-weight:900;margin-top:14px">SASTIFY Lifetime Seller</div><div class="plan-price">'+money(p.fee_bdt)+'</div><div class="hint">একবারই পেমেন্ট করবেন। আপনার Seller Membership আজীবন চালু থাকবে—কোনো মাসিক বা বার্ষিক নবায়ন ফি নেই।</div><h3 style="font-size:15px;margin:18px 0 10px">Benefits Included in This Plan</h3><div class="plan-features"><div class="plan-feature">Your own SASTIFY online shop</div><div class="plan-feature">Custom shop username and shareable shop link</div><div class="plan-feature">সর্বোচ্চ '+limit+'টি পণ্য প্রকাশ</div><div class="plan-feature">Multiple photos for every product</div><div class="plan-feature">Product title, description and category</div><div class="plan-feature">Selling price and compare-at price</div><div class="plan-feature">Stock, color and size management</div><div class="plan-feature">Products displayed in your shop and SASTIFY Marketplace</div><div class="plan-feature">View customer orders and update order status</div><div class="plan-feature">Chat with customers through Inbox</div><div class="plan-feature">Edit and delete your own products</div><div class="plan-feature">Manage your shop with the same SASTIFY account—no separate login</div><div class="plan-feature">Lifetime membership with no monthly or yearly fee</div></div><div class="notice">Note: Your product count is limited by your plan. Buyers pay sellers directly.</div><button class="primary" id="chooseLifetime">Choose Lifetime Seller Plan</button></article>':'<div class="empty">Lifetime Seller Plan লোড করা যায়নি। Supabase-এর shop_plans সেটিংস যাচাই করুন।</div>';
+feature">View customer orders and update order status</div><div class="plan-feature">Chat with customers through Inbox</div><div class="plan-feature">Edit and delete your own products</div><div class="plan-feature">Manage your shop with the same SASTIFY account—no separate login</div><div class="plan-feature">Lifetime membership with no monthly or yearly fee</div></div><div class="notice">Note: Your product count is limited by your plan. Buyers pay sellers directly.</div><button class="primary" id="chooseLifetime">Choose Lifetime Seller Plan</button></article>':'<div class="empty">Lifetime Seller Plan লোড করা যায়নি। Supabase-এর shop_plans সেটিংস যাচাই করুন।</div>';
  $('sellerPlan').innerHTML=p?'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>':'';if(p)$('sellerPlanLabel').value='SASTIFY Lifetime Seller · '+money(p.fee_bdt);if($('chooseLifetime'))$('chooseLifetime').onclick=()=>{if(!session?.user?.id){toast('প্রথমে SASTIFY অ্যাকাউন্টে লগইন করুন');location.href='/login.html?next='+encodeURIComponent('/shop.html#sell');return}if(!$('sellerStatus').textContent.toLowerCase().includes('অনুমোদিত')&&!$('sellerStatus').textContent.toLowerCase().includes('approved')){toast('আগে আপনার Seller আবেদন Admin দ্বারা অনুমোদিত হতে হবে');return}$('subscriptionBox').hidden=false;$('subscriptionBox').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 async function loadBuyerInbox(){
