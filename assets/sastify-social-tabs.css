@@ -154,3 +154,27 @@ main.wrap,.wrap,main.container,.container,.page-wrap,.page-content,.main-content
     animation:none!important;transition:none!important;
   }
 }
+
+
+/* Disable motion on every three-line-menu option across Shop and Social */
+.account-menu .menu-link,
+.account-menu .menu-link *,
+.menu .menu-item,
+.menu .menu-item *,
+.friends-menu a,
+.friends-menu a * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  scroll-behavior: auto !important;
+}
+.account-menu .menu-link:active,
+.account-menu .menu-link:hover,
+.menu .menu-item:active,
+.menu .menu-item:hover,
+.friends-menu a:active,
+.friends-menu a:hover {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
