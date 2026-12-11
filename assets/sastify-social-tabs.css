@@ -178,3 +178,20 @@ main.wrap,.wrap,main.container,.container,.page-wrap,.page-content,.main-content
   transition: none !important;
   transform: none !important;
 }
+
+
+/* Disable all motion on the three-line menu trigger and its popup */
+/* The menu trigger itself stays visually static. */
+.menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton,
+.menuBtn *, .menu *, .hamb *, #menuButton *, #friendsMenuButton * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+/* The popup appears instantly and its options remain still. */
+#accountMenu,.account-menu,.menu[role="menu"],.friends-menu,
+#accountMenu *, .account-menu *, .menu[role="menu"] *, .friends-menu * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
