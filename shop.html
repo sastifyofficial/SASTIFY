@@ -333,31 +333,6 @@ a.brand:visited{color:#0866ff!important}
 html.opening-categories .bottom-inner [data-view="home"]{color:#596273!important}
 html.opening-categories .bottom-inner [data-view="categories"]{color:#0866ff!important}
 
-/* Unified animated three-line menu button — Shop + Social */
-@keyframes sastifyMenuTap{0%{transform:scale(.88) rotate(-8deg)}55%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes sastifyMenuLines{0%{stroke-dasharray:1 48;stroke-dashoffset:0}55%{stroke-dasharray:24 24;stroke-dashoffset:-7}100%{stroke-dasharray:48 0;stroke-dashoffset:0}}
-.menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton{
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease,color .22s ease,box-shadow .22s ease;
-  transform-origin:center;
-}
-.menuBtn:active,.menu:active,.hamb:active,#menuButton:active,#friendsMenuButton:active{
-  transform:scale(.88)!important;background:rgba(8,102,255,.10)!important;
-}
-.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{
-  transform-origin:50% 50%;
-  transition:transform .32s cubic-bezier(.2,.8,.2,1),stroke .2s ease;
-}
-.menuBtn[aria-expanded="true"] svg,.menu[aria-expanded="true"] svg,.hamb[aria-expanded="true"] svg,#menuButton[aria-expanded="true"] svg,#friendsMenuButton[aria-expanded="true"] svg{
-  transform:rotate(90deg) scale(1.06);
-  animation:sastifyMenuTap .38s cubic-bezier(.2,.8,.2,1) both;
-}
-.menuBtn[aria-expanded="true"] svg path,.menu[aria-expanded="true"] svg path,.hamb[aria-expanded="true"] svg path,#menuButton[aria-expanded="true"] svg path,#friendsMenuButton[aria-expanded="true"] svg path{
-  animation:sastifyMenuLines .42s ease both;
-}
-@media(prefers-reduced-motion:reduce){
- .menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton,.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{transition:none!important;animation:none!important}
-}
 
 </style>
 <link rel="stylesheet" href="/assets/sastify-motion.css?v=2">
@@ -367,18 +342,10 @@ html.opening-categories .bottom-inner [data-view="categories"]{color:#0866ff!imp
  <div class="top-main">
   <a class="brand" href="/shop.html" aria-label="SASTIFY Shop">SASTIFY</a>
   <form class="search" id="searchForm"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products or shops..." aria-label="Search products or shops"><button type="submit">Search</button></form>
-  <button class="menu" id="menuButton" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
  </div>
 
 </header>
-<div class="account-menu" id="accountMenu" role="menu" aria-label="Account menu">
- <div class="account-head"><img id="menuAvatar" alt="Profile photo"><div><b id="menuName">SASTIFY Member</b><span id="menuUsername">Your account</span></div></div>
- <a class="menu-link" href="/my-orders.html"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.8 7.5 4.4 7.5-4.4M12 12.2V21M8 5.2l8 4.6"/></svg>My Orders</a>
- <button class="menu-link" id="menuFavorites" type="button"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>Favorites</button>
- <button class="menu-link" id="menuSeller" type="button"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.5-6h-15z"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg>Seller</button>
- <a class="menu-link switch" href="/social.html"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg>Switch to Social Profile</a><a class="menu-link" href="/settings.html"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7 7 0 0 0 0-3l2-1.5-2-3.5-2.3 1a7 7 0 0 0-2.5-1.4L14 3h-4l-.2 2.1A7 7 0 0 0 7.3 6.5l-2.3-1-2 3.5L5 10.5a7 7 0 0 0 0 3L3 15l2 3.5 2.3-1a7 7 0 0 0 2.5 1.4L10 21h4l.2-2.1a7 7 0 0 0 2.5-1.4l2.3 1 2-3.5z"/></svg>Settings</a>
- <button class="menu-link logout" id="menuLogout" type="button"><span class="mi">⇥</span>Log out</button>
-</div>
 <main class="wrap">
  <section id="homeView">
   <div class="shop-welcome-title"><span>WELCOME TO SASTIFY SHOP</span></div>
@@ -486,7 +453,7 @@ async function loadCategories(){
 async function init(){
  try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const params=new URLSearchParams(location.search);const categoryParam=params.get('category');const openingCategories=params.get('view')==='categories'||location.hash==='#categories';if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));if(!openingCategories)$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
- updateCartBadge();refreshInboxBadge();fillAccountMenu();if(new URLSearchParams(location.search).get('view')==='categories'||location.hash==='#categories')showView('categories');else if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#inbox')showView('inbox');else if(location.hash==='#favorites')showView('favorites');
+ updateCartBadge();refreshInboxBadge();if(new URLSearchParams(location.search).get('view')==='categories'||location.hash==='#categories')showView('categories');else if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#inbox')showView('inbox');else if(location.hash==='#favorites')showView('favorites');
  const buyId=new URLSearchParams(location.search).get('buy');if(buyId&&products.some(p=>p.id===buyId)){const qty=Math.max(1,Math.min(50,Number(new URLSearchParams(location.search).get('qty'))||1));const existing=cart.find(x=>x.id===buyId);if(existing)existing.quantity=Math.min(Number(products.find(p=>p.id===buyId).stock_quantity)||50,qty);else cart.push({id:buyId,quantity:qty});updateCartBadge();showView('cart')}
 }
 function categoryIconSvg(name){
@@ -743,13 +710,6 @@ async function refreshInboxBadge(){
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.quantity=Math.min(found.quantity+1,Math.min(50,p.stock_quantity));else cart.push({id,quantity:1});updateCartBadge();toast('Added to cart')}
 function showView(view){document.documentElement.setAttribute('data-shop-view',view);document.documentElement.classList.remove('shop-nav-boot');['homeView','categoriesView','sellPanel','inboxPanel','favoritesPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}else if(view==='favorites'){$('favoritesPanel').style.display='block';renderFavorites()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':view==='categories'?'/shop.html?view=categories':'/shop.html#'+view)}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-$('menuButton').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const menu=$('accountMenu');menu.classList.toggle('open');$('menuButton').setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')});
-document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false')}});
-async function fillAccountMenu(){const u=session?.user||{},m=u.user_metadata||{},avatar=$('menuAvatar');$('menuName').textContent=m.full_name||m.name||'SASTIFY Member';$('menuUsername').textContent=m.username?'@'+m.username:(u.email||'Your account');const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="100%" height="100%" fill="#eaf0f8"/><text x="50%" y="60%" text-anchor="middle" font-size="34" fill="#0866ff">S</text></svg>');avatar.src=m.avatar_url||m.profile_photo_url||fallback;if(!m.avatar_url&&!m.profile_photo_url&&u.id){for(const ext of ['jpg','jpeg','png','webp']){const url=API+'/storage/v1/object/public/avatars/'+encodeURIComponent(u.id)+'/avatar.'+ext;try{const res=await fetch(url,{method:'HEAD',cache:'no-store'});if(res.ok){avatar.src=url;break}}catch(e){}}}}
-$('menuSeller').addEventListener('click',()=>{$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false');showView('sell')});
-$('menuFavorites').addEventListener('click',()=>{$('accountMenu').classList.remove('open');$('menuButton').setAttribute('aria-expanded','false');showView('favorites')});
-$('menuLogout').addEventListener('click',async()=>{try{await window.SASTIFY_AUTH.logout()}catch{}session=null;location.href='/';});
-
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
 $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
 $('allCategories').addEventListener('click',()=>showView('categories'));
