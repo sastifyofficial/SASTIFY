@@ -7,7 +7,7 @@
   const KEY = 'sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>';
-  let session = null, unread = 0, timer = null, open = false;
+  let session = null, unread = 0, timer = null, open = false;\n  let knownNotificationIds = null;
   const css = `
   #sastify-notif-root{position:fixed;right:16px;top:14px;z-index:99990;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033}
   #sastify-notif-bell{width:44px;height:44px;border:1px solid #e5eaf2;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 5px 18px #15243b18;display:grid;place-items:center;cursor:pointer;position:relative;color:#26364b;backdrop-filter:blur(16px)}
@@ -49,7 +49,7 @@
   }
   async function load(force=false){
     if(!await getSession()){const badge=document.getElementById('sastify-notif-count');if(badge)badge.style.display='none';return;}
-    try{const rows=await api('notifications?select=id,title,body,target_url,is_read,created_at&order=created_at.desc&limit=30');render(rows||[]);}
+    try{const rows=await api('notifications?select=id,title,body,target_url,is_read,created_at&order=created_at.desc&limit=30');\n      const current=rows||[];\n      if(knownNotificationIds===null){knownNotificationIds=new Set(current.map(n=>String(n.id)));}\n      else{const fresh=current.filter(n=>!knownNotificationIds.has(String(n.id)));fresh.forEach(n=>knownNotificationIds.add(String(n.id)));if(fresh.length)window.SASTIFY_SOUNDS?.play('letter');}\n      render(current);}
     catch(e){const list=document.getElementById('sastify-notif-items');if(list&&force)list.innerHTML='<div class="snp-empty">Notifications are not connected yet.</div>'; }
   }
   function start(){if(!document.body||!document.head)return;addUI();load();timer=setInterval(()=>{if(!document.hidden)load();},30000);}
