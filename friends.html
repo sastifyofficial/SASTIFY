@@ -26,35 +26,10 @@
 a.brand,.brand,.sidebrand,.loader-wordmark{color:#0866ff!important}
 a.brand:visited{color:#0866ff!important}
 
-/* Unified animated three-line menu button — Shop + Social */
-@keyframes sastifyMenuTap{0%{transform:scale(.88) rotate(-8deg)}55%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes sastifyMenuLines{0%{stroke-dasharray:1 48;stroke-dashoffset:0}55%{stroke-dasharray:24 24;stroke-dashoffset:-7}100%{stroke-dasharray:48 0;stroke-dashoffset:0}}
-.menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton{
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease,color .22s ease,box-shadow .22s ease;
-  transform-origin:center;
-}
-.menuBtn:active,.menu:active,.hamb:active,#menuButton:active,#friendsMenuButton:active{
-  transform:scale(.88)!important;background:rgba(8,102,255,.10)!important;
-}
-.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{
-  transform-origin:50% 50%;
-  transition:transform .32s cubic-bezier(.2,.8,.2,1),stroke .2s ease;
-}
-.menuBtn[aria-expanded="true"] svg,.menu[aria-expanded="true"] svg,.hamb[aria-expanded="true"] svg,#menuButton[aria-expanded="true"] svg,#friendsMenuButton[aria-expanded="true"] svg{
-  transform:rotate(90deg) scale(1.06);
-  animation:sastifyMenuTap .38s cubic-bezier(.2,.8,.2,1) both;
-}
-.menuBtn[aria-expanded="true"] svg path,.menu[aria-expanded="true"] svg path,.hamb[aria-expanded="true"] svg path,#menuButton[aria-expanded="true"] svg path,#friendsMenuButton[aria-expanded="true"] svg path{
-  animation:sastifyMenuLines .42s ease both;
-}
-@media(prefers-reduced-motion:reduce){
- .menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton,.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{transition:none!important;animation:none!important}
-}
 
 </style><link rel="stylesheet" href="/assets/sastify-motion.css?v=2">
 </head><body>
-<header class="top"><div class="topline"><div class="heading">Friends</div><button class="hamb" id="friendsMenuButton" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><form class="searchbar" id="friendsSearchForm"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="friendSearch" type="search" placeholder="Search people by name or username…" autocomplete="off"><button type="submit">Search</button></form><nav class="friends-menu" id="friendsMenu" aria-label="Social menu"><a href="/social.html">Social Home</a><a href="/friends.html">Friends</a><a href="/messenger.html">Messenger</a><a href="/notifications.html">Notifications</a><a href="/shop.html">Switch to Shop</a><a href="/settings.html">Settings</a></nav></header>
+<header class="top"><div class="topline"><div class="heading">Friends</div></div><form class="searchbar" id="friendsSearchForm"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="friendSearch" type="search" placeholder="Search people by name or username…" autocomplete="off"><button type="submit">Search</button></form></header>
 <main class="wrap"><div class="pills"><button class="pill active" data-tab="requests"><span class="online-dot"></span><span id="requestPill">0 requests</span></button><button class="pill" data-tab="sent">BondUp Sent</button><button class="pill" data-tab="suggestions">People</button><button class="pill" data-tab="friends">Friendship</button></div>
 <section class="section" id="requestsSection"><div id="requestsList" class="notice">Loading friend requests…</div></section>
 <section class="section" id="sentSection" hidden><h2 class="section-title">BondUp Sent</h2><div id="sentList" class="notice">Loading sent requests…</div></section><section class="section" id="suggestionsSection"><h2 class="section-title">People you may know</h2><div id="suggestionsList" class="notice">Finding people…</div></section>
@@ -87,7 +62,7 @@ else if(act==='add'){await api('rpc/social_send_bondup',{method:'POST',body:JSON
 else if(act==='cancel'){await api('social_friend_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'cancelled',updated_at:new Date().toISOString()})});}else if(act==='message'){location.href='/chat.html?user='+encodeURIComponent(id);return}
 else if(act==='remove'){const rows=requests.filter(r=>r.status==='accepted'&&(r.sender_id===me&&r.receiver_id===id||r.receiver_id===me&&r.sender_id===id));for(const row of rows)await api('social_friend_requests?id=eq.'+encodeURIComponent(row.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});}
 else if(act==='remove-suggestion'){b.closest('article').remove();return}await refresh()}catch(err){alert('Action could not be completed. Check the Supabase Social Friends setup.')}finally{b.disabled=false}});
-$('friendSearch').oninput=draw;$('friendsSearchForm').onsubmit=e=>{e.preventDefault();draw();$('friendSearch').blur()};const menuButton=$('friendsMenuButton'),menu=$('friendsMenu');menuButton.onclick=e=>{e.stopPropagation();menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')};document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!menuButton.contains(e.target)){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('requestsSection').hidden=active!=='requests';$('suggestionsSection').hidden=active!=='suggestions';$('friendsSection').hidden=active!=='friends';$('sentSection').hidden=active!=='sent'});
+$('friendSearch').oninput=draw;$('friendsSearchForm').onsubmit=e=>{e.preventDefault();draw();$('friendSearch').blur()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('requestsSection').hidden=active!=='requests';$('suggestionsSection').hidden=active!=='suggestions';$('friendsSection').hidden=active!=='friends';$('sentSection').hidden=active!=='sent'});
 (async()=>{session=await window.SASTIFY_AUTH.getSession();if(!session?.access_token){location.replace('/login.html?returnTo=/friends.html');return}me=session.user.id;await refresh()})();
 })();
 </script><script src="/assets/sastify-social-avatar.js?v=3"></script></body></html>
