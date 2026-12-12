@@ -42,4 +42,4 @@ $('peopleSearch').oninput=()=>{clearTimeout(timer);timer=setTimeout(draw,120)};
 $('logout').onclick=async()=>{try{await window.SASTIFY_AUTH.logout()}catch(_){}location.href='/'};
 (async()=>{try{session=await window.SASTIFY_AUTH.getSession()}catch(_){}if(!session?.access_token){location.replace('/login.html?returnTo=/messenger.html');return}me=session.user.id;try{const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(me)+'&limit=1');const p=rows?.[0]||session.user.user_metadata||{};const src=photo(p);$('tabAvatar').src=src}catch(_){ }await load()})();
 })();
-</script><script src="/assets/sastify-social-avatar.js?v=3"></script><script src="/assets/sastify-account-menu.js?v=2"></script></body></html>
+</script><script src="/assets/sastify-social-avatar.js?v=3"></script><script src="/assets/sastify-account-menu.js?v=3"></script></body></html>
