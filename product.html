@@ -173,7 +173,7 @@ body{padding-bottom:190px!important}
 <link rel="shortcut icon" href="/app-icon.svg?v=global-1">
 <script src="/assets/sastify-global-favicon.js?v=global-1" defer></script>
 <link rel="stylesheet" href="/assets/sastify-icon-system.css?v=1">  <link rel="stylesheet" href="glass-ui.css?v=1">
-<style id="sastify-unified-blue-wordmarks">a.brand,.brand,.sidebrand,.loader-wordmark{color:#0866ff!important}a.brand:visited{color:#0866ff!important}</style></head>
+<style id="sastify-unified-blue-wordmarks">a.brand,.brand,.sidebrand,.loader-wordmark{color:#0866ff!important}a.brand:visited{color:#0866ff!important}</style><link rel="stylesheet" href="/assets/sastify-account-menu.css?v=1"></head>
 <body>
 <header class="top"><a class="brand" href="/shop.html">SASTIFY</a><a class="back" href="/shop.html">← Back to Shop</a></header>
 <main class="wrap"><div class="crumb"><a href="/shop.html">Shop</a> / Product details</div><div id="content" class="state">Loading product details…</div></main>
@@ -221,4 +221,4 @@ function orderNow(){if(!validateOptions())return;const entry={id:product.id,quan
 async function messageSeller(){if(!session?.user?.id){location.href='/login.html?next='+encodeURIComponent(location.href);return}if(session.user.id===product.seller_id){toast('This is your own product');return}const message=prompt('Write a message to the seller about '+product.title);if(!message?.trim())return;try{const r=await fetch(API+'/rest/v1/shop_messages',{method:'POST',headers:{...headers(),'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({sender_id:session.user.id,recipient_id:product.seller_id,product_id:product.id,message:message.trim()})});if(!r.ok)throw Error((await r.json()).message||'Message could not be sent');toast('Message sent');}catch(e){toast(e.message)}}
 async function init(){try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null;const id=new URLSearchParams(location.search).get('id');if(!id)throw Error('Product link is incomplete');const rows=await get('/rest/v1/shop_products?select=id,seller_id,category_id,title,description,price_bdt,compare_at_price,stock_quantity,image_url,image_urls,color_options,size_options,attributes,status&id=eq.'+encodeURIComponent(id)+'&status=eq.approved&limit=1');product=rows[0];if(!product)throw Error('This product is unavailable');photos=[...new Set([...(Array.isArray(product.image_urls)?product.image_urls:[]),product.image_url].filter(Boolean))];if(!photos.length)throw Error('This product has no available photos');try{const ss=await get('/rest/v1/shop_public_sellers?select=user_id,shop_name,shop_slug&user_id=eq.'+product.seller_id+'&limit=1');seller=ss[0]}catch(e){}render()}catch(e){$('content').className='state';$('content').textContent=e.message}}
 init();
-</script></body></html>
+</script><script src="/assets/sastify-account-menu.js?v=3"></script></body></html>
