@@ -613,7 +613,7 @@ async function sendBondUp(authorId,button){
  if(state==='sent'||state==='received'){location.href='/friends.html?tab='+state;return}
  button.disabled=true;
  try{
-  await rest('social_friend_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({sender_id:session.user.id,receiver_id:authorId,status:'pending'})});
+  await rest('rpc/social_send_bondup',{method:'POST',body:JSON.stringify({p_receiver_id:authorId})});
   friendRequests.push({sender_id:session.user.id,receiver_id:authorId,status:'pending'});
   draw();
  }catch(e){await sfAlert('BondUp পাঠানো যায়নি। আবার চেষ্টা করুন।','BondUp failed')}
