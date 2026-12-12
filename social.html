@@ -438,31 +438,6 @@ body{background:linear-gradient(145deg,#f7f9fc 0%,#f1f4f8 55%,#f8f9fb 100%)!impo
 a.brand,.brand,.sidebrand,.loader-wordmark{color:#0866ff!important}
 a.brand:visited{color:#0866ff!important}
 
-/* Unified animated three-line menu button — Shop + Social */
-@keyframes sastifyMenuTap{0%{transform:scale(.88) rotate(-8deg)}55%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes sastifyMenuLines{0%{stroke-dasharray:1 48;stroke-dashoffset:0}55%{stroke-dasharray:24 24;stroke-dashoffset:-7}100%{stroke-dasharray:48 0;stroke-dashoffset:0}}
-.menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton{
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s ease,color .22s ease,box-shadow .22s ease;
-  transform-origin:center;
-}
-.menuBtn:active,.menu:active,.hamb:active,#menuButton:active,#friendsMenuButton:active{
-  transform:scale(.88)!important;background:rgba(8,102,255,.10)!important;
-}
-.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{
-  transform-origin:50% 50%;
-  transition:transform .32s cubic-bezier(.2,.8,.2,1),stroke .2s ease;
-}
-.menuBtn[aria-expanded="true"] svg,.menu[aria-expanded="true"] svg,.hamb[aria-expanded="true"] svg,#menuButton[aria-expanded="true"] svg,#friendsMenuButton[aria-expanded="true"] svg{
-  transform:rotate(90deg) scale(1.06);
-  animation:sastifyMenuTap .38s cubic-bezier(.2,.8,.2,1) both;
-}
-.menuBtn[aria-expanded="true"] svg path,.menu[aria-expanded="true"] svg path,.hamb[aria-expanded="true"] svg path,#menuButton[aria-expanded="true"] svg path,#friendsMenuButton[aria-expanded="true"] svg path{
-  animation:sastifyMenuLines .42s ease both;
-}
-@media(prefers-reduced-motion:reduce){
- .menuBtn,.menu,.hamb,#menuButton,#friendsMenuButton,.menuBtn svg,.menu svg,.hamb svg,#menuButton svg,#friendsMenuButton svg{transition:none!important;animation:none!important}
-}
 
 </style><link rel="stylesheet" href="/assets/sastify-motion.css?v=2">
 </head>
@@ -470,19 +445,9 @@ a.brand:visited{color:#0866ff!important}
 <header class="top"><div class="top-main">
 <a class="brand" href="/social.html">SASTIFY</a>
 <form class="search" id="searchForm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="searchInput" placeholder="Search..." aria-label="Search SASTIFY"><button type="submit">Search</button></form>
-<button class="menuBtn" id="menuButton" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-</div></header>
-<nav class="menu" id="accountMenu">
-<div class="menu-head"><img id="menuAvatar" alt=""><div><b id="menuName">SASTIFY Member</b><span id="menuUsername">Your account</span></div></div>
 
-<a class="menu-item" href="/verification.html"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.6 1.6 3-.1.9 2.8 2.3 1.9-1 2.9 1 2.9-2.3 1.9-.9 2.8-3-.1-2.6 1.6-2.6-1.6-3 .1-.9-2.8-2.3-1.9-1-2.9 1-2.9 2.3-1.9.9-2.8 3 .1z"/><path d="m8.8 12.2 2.1 2.1 4.4-4.6"/></svg>Get Blue Tick</a>
-<a class="menu-item" href="/friends.html"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.5 2.5-5.5 6-5.5s5.5 2 6 5.5M17 5.5a3 3 0 0 1 0 5.8M18 15c2 .5 3 2 3.5 4"/></svg>Friends</a>
-<a class="menu-item" href="/notifications.html"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Notifications</a>
-<a class="menu-item switch" href="/shop.html"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3m6 11H7l3 3"/></svg>Switch to Shop</a>
-<a class="menu-item" href="/settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7 7 0 0 0 0-3l2-1.5-2-3.5-2.3 1a7 7 0 0 0-2.5-1.4L14 3h-4l-.2 2.1A7 7 0 0 0 7.3 6.5l-2.3-1-2 3.5L5 10.5a7 7 0 0 0 0 3L3 15l2 3.5 2.3-1a7 7 0 0 0 2.5 1.4L10 21h4l.2-2.1a7 7 0 0 0 2.5-1.4l2.3 1 2-3.5z"/></svg>Settings</a>
-<a class="menu-item" href="#download-app" id="appDownloadMenu"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>Download SASTIFY App</a>
-<button class="menu-item" id="logout"><svg viewBox="0 0 24 24"><path d="M10 17 15 12 10 7M15 12H3M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/></svg>Log out</button>
-</nav>
+</div></header>
+
 <div class="desktop-social-layout">
 <aside class="desktop-social-sidebar" aria-label="Social shortcuts">
 <section class="desktop-side-card"><h2 class="desktop-side-title">SASTIFY Social</h2>
@@ -520,7 +485,7 @@ const $=id=>document.getElementById(id);let session=null,profile={},posts=[],ver
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="100%" height="100%" fill="#eaf0f8"/><circle cx="40" cy="29" r="14" fill="#9aabc1"/><path d="M12 75c3-18 13-27 28-27s25 9 28 27" fill="#9aabc1"/></svg>');
 function avatar(){return profile.avatar_url||profile.profile_photo_url||session?.user?.user_metadata?.avatar_url||session?.user?.user_metadata?.profile_photo_url||fallback}
-function setAvatar(){['myAvatar','tabAvatar','menuAvatar'].forEach(id=>{const el=$(id);if(el)el.src=avatar();});}
+function setAvatar(){['myAvatar','tabAvatar'].forEach(id=>{const el=$(id);if(el)el.src=avatar();});}
 async function rest(path,options={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);let r;try{r=await fetch(API+'/rest/v1/'+path,{...options,signal:controller.signal,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(options.headers||{})}})}catch(e){if(e.name==='AbortError')throw Error('Feed request timed out');throw e}finally{clearTimeout(timer)};if(!r.ok)throw Error(await r.text());return r.status===204?null:r.json()}
 let reactions=[],comments=[];
 const feedCacheKey=()=> 'sastify_social_feed_cache_'+(session?.user?.id||'guest');
@@ -535,7 +500,7 @@ async function init(){
  try{session=await window.SASTIFY_AUTH.getSession()}catch(e){}
  if(!session?.access_token){location.replace('/login.html?returnTo='+encodeURIComponent('/social.html'));return}
  const u=session.user||{},m=u.user_metadata||{};profile={...m};
- $('menuName').textContent=m.full_name||m.name||'SASTIFY Member';$('menuUsername').textContent=m.username?'@'+m.username:(u.email||'Your account');setAvatar();
+ setAvatar();
  // Paint the last feed immediately; refresh it from Supabase in the background.
  restoreFeedCache();
  rest('profiles?select=*&id=eq.'+encodeURIComponent(u.id)+'&limit=1').then(rows=>{if(rows?.[0]){profile={...profile,...rows[0]};setAvatar();}}).catch(()=>{});
@@ -696,8 +661,6 @@ $('closeModal').onclick=closeComposer;$('postModal').addEventListener('click',e=
 $('publishPost').onclick=async()=>{const content=$('postText').value.trim(),file=$('postFile').files[0],status=$('postStatus'),btn=$('publishPost');if(!content&&!file){status.textContent='Write something or choose a photo first.';return}btn.disabled=true;status.textContent='Publishing…';try{let media_url=null,media_type=null;if(file){if(!file.type.startsWith('image/')){status.textContent='Only photo uploads are supported right now.';return}const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');const path=session.user.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await fetch(API+'/storage/v1/object/social-media/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});if(!upload.ok)throw Error('Media upload failed. Check Social Media storage setup.');media_url=API+'/storage/v1/object/public/social-media/'+path;media_type=file.type.startsWith('video/')?'video':'image';}
 const u=session.user,m=u.user_metadata||{};await rest('social_posts',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({author_id:u.id,author_name:profile.full_name||profile.name||m.full_name||m.name||'SASTIFY Member',author_avatar:avatar()===fallback?null:avatar(),content,media_url,media_type})});$('postText').value='';$('postFile').value='';closeComposer();await loadPosts();}catch(e){status.textContent='Post could not be published. '+(String(e.message||e).includes('social_posts')?'Please run the Social Feed SQL setup first.':'Please check database/storage setup.');}finally{btn.disabled=false;}};
 $('searchForm').onsubmit=e=>{e.preventDefault();const q=$('searchInput').value.trim();if(q)location.href='/search.html?q='+encodeURIComponent(q);};
-const menu=$('accountMenu'),mb=$('menuButton');mb.onclick=e=>{e.stopPropagation();menu.classList.toggle('open');mb.setAttribute('aria-expanded',menu.classList.contains('open')?'true':'false')};document.addEventListener('click',e=>{if(!e.target.closest('#accountMenu')&&!e.target.closest('#menuButton')){menu.classList.remove('open');mb.setAttribute('aria-expanded','false')}if(!e.target.closest('.post-menu'))document.querySelectorAll('.post-menu.open').forEach(x=>{x.classList.remove('open');x.querySelector('.more')?.setAttribute('aria-expanded','false')})});
-$('appDownloadMenu').onclick=async e=>{e.preventDefault();menu.classList.remove('open');await sfAlert('The official SASTIFY Android app download will be available here.','Coming soon');};
 $('logout').onclick=async()=>{try{await window.SASTIFY_AUTH.logout()}catch(_){}location.href='/';};
 init();
 })();
