@@ -445,9 +445,7 @@ async function renderProfileMiddle(){
  b.disabled=true;
  try{
   if(b.id==='bondUpBtn'){
-   const old=friendRequests.find(r=>r.sender_id===me&&r.receiver_id===targetId);
-   if(old)await api('social_friend_requests?id=eq.'+encodeURIComponent(old.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'pending',updated_at:new Date().toISOString()})});
-   else await api('social_friend_requests',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({sender_id:me,receiver_id:targetId,status:'pending'})});
+   await api('rpc/social_send_bondup',{method:'POST',body:JSON.stringify({p_receiver_id:targetId})});
   }else if(b.id==='acceptBondBtn'||b.id==='declineBondBtn'){
    const row=friendRequests.find(r=>r.sender_id===targetId&&r.receiver_id===me&&r.status==='pending');
    if(row)await api('social_friend_requests?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:b.id==='acceptBondBtn'?'accepted':'declined',updated_at:new Date().toISOString()})});
