@@ -27,8 +27,8 @@ const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[k]||icons.abo
 const trigger=document.createElement('button');trigger.type='button';trigger.className='account-profile-trigger';trigger.setAttribute('aria-label','Open account menu');trigger.setAttribute('aria-expanded','false');trigger.innerHTML='<img alt="" src="'+fallback+'">';
 const menu=document.createElement('aside');menu.id='sastifyAccountMenu';menu.className='sastify-account-menu';menu.setAttribute('aria-label','Account menu');
 const sections=[
- ['SHOPPING & SELLING',[['My Orders','orders','/my-orders.html'],['Favorites','heart','/shop.html#favorites'],['Seller Center','seller','/seller-dashboard.html'],['My Reviews','star','/profile.html#reviews'],['Saved Addresses','pin','/settings.html#addresses']]],
- ['PREFERENCES & SUPPORT',[['Settings','settings','/settings.html'],['Notifications','bell','/notifications.html'],['Privacy & Security','privacy','/settings.html#privacy'],['Download SASTIFY App','download','/#download-app'],['Help & Support','help','/settings.html#help'],['About SASTIFY','about','/#about']]]
+ ['SHOPPING & SELLING',[['My Orders','orders','/my-orders.html'],['Favorites','heart','/shop.html#favorites'],['Seller Center','seller','/seller-dashboard.html'],['My Reviews','star','/my-reviews.html'],['Saved Addresses','pin','/address-book.html']]],
+ ['PREFERENCES & SUPPORT',[['Settings','settings','/account-settings.html'],['Notifications','bell','/notifications.html'],['Privacy & Security','privacy','/privacy-security.html'],['Download SASTIFY App','download','/#download-app'],['Help & Support','help','/help-support.html'],['About SASTIFY','about','/#about']]]
 ];
 function name(){const u=session?.user||{},m=u.user_metadata||{};return profile.full_name||profile.name||m.full_name||m.name||u.email?.split('@')[0]||'SASTIFY Member'}
 function username(){const u=session?.user||{},m=u.user_metadata||{};return profile.username||m.username||u.email?.split('@')[0]||'username'}
