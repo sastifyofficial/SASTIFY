@@ -941,6 +941,19 @@ if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')show
 init().then(()=>{if(window.__sastifyResetCategoriesScroll){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),120);}});
 setInterval(()=>{if(session?.user?.id&&$('sellerDecisionModal')&&!$('sellerDecisionModal').hidden&&$('sellerDecisionStatus').textContent.includes('PENDING'))loadSellerState()},20000);
 </script>
+<script id="sastify-shop-bottom-nav-recovery">
+(()=>{const nav=document.querySelector('nav.bottom');if(!nav)return;
+nav.style.setProperty('z-index','2147483000','important');
+nav.style.setProperty('pointer-events','auto','important');
+nav.addEventListener('click',e=>{
+ const item=e.target.closest('[data-view]');
+ if(item&&nav.contains(item)){e.preventDefault();e.stopPropagation();if(typeof showView==='function')showView(item.dataset.view);return;}
+ const profile=e.target.closest('a[aria-label="Profile"]');
+ if(profile&&nav.contains(profile)){e.preventDefault();location.href='/profile.html?from=shop';}
+},true);
+nav.querySelectorAll('button,a').forEach(el=>{el.style.setProperty('pointer-events','auto','important');el.style.setProperty('touch-action','manipulation','important');});
+})();
+</script>
 <script id="sastify-catalog-recovery">
 /* Recover the public catalog if the main Shop initializer fails before rendering. */
 (()=>{const API='https://eepluqdmtvsvhqxcvtll.supabase.co',KEY='sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM';
