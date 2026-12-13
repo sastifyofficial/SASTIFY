@@ -33,7 +33,7 @@ const sections=[
 function name(){const u=session?.user||{},m=u.user_metadata||{};return profile.full_name||profile.name||m.full_name||m.name||u.email?.split('@')[0]||'SASTIFY Member'}
 function username(){const u=session?.user||{},m=u.user_metadata||{};return profile.username||m.username||u.email?.split('@')[0]||'username'}
 function avatar(){const m=session?.user?.user_metadata||{};return profile.avatar_url||profile.profile_photo_url||profile.profile_image_url||m.avatar_url||m.profile_photo_url||fallback}
-function close(){menu.classList.remove('open');trigger.setAttribute('aria-expanded','false')}
+function close(){menu.classList.remove('open');document.documentElement.classList.remove('sastify-account-menu-open');document.body.classList.remove('sastify-account-menu-open');trigger.setAttribute('aria-expanded','false')}
 function link(label,key,url,extra=''){return '<a class="sastify-account-link '+extra+'" href="'+url+'"><span class="account-link-icon">'+svg(key)+'</span><span>'+label+'</span></a>'}
 function render(){
  const n=esc(name()),un=esc(username()),photo=esc(avatar()),switchLabel=social?'Switch to Shop':'Switch to Social',switchUrl=social?'/shop.html':'/social.html';
@@ -52,7 +52,7 @@ function render(){
 const top=document.querySelector('.top-main')||document.querySelector('.topin')||document.querySelector('.topline')||document.querySelector('.top-inner')||document.querySelector('.top-actions')||document.querySelector('.top')||document.querySelector('.chat-head');
 if(!top)return;
 top.appendChild(trigger);document.body.appendChild(menu);
-trigger.addEventListener('click',e=>{e.stopPropagation();if(menu.classList.contains('open'))return close();const rect=trigger.getBoundingClientRect();menu.style.setProperty('--account-menu-top',Math.round(rect.bottom)+'px');menu.classList.add('open');trigger.setAttribute('aria-expanded','true');menu.scrollTop=0});
+trigger.addEventListener('click',e=>{e.stopPropagation();if(menu.classList.contains('open'))return close();const rect=trigger.getBoundingClientRect();menu.style.setProperty('--account-menu-top',Math.round(rect.bottom)+'px');menu.classList.add('open');document.documentElement.classList.add('sastify-account-menu-open');document.body.classList.add('sastify-account-menu-open');trigger.setAttribute('aria-expanded','true');menu.scrollTop=0});
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!trigger.contains(e.target))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 async function load(){try{session=await window.SASTIFY_AUTH?.getSession()}catch(_){}if(!session?.user?.id){trigger.style.display='none';return}profile={...(session.user.user_metadata||{})};render();try{const r=await fetch(API+'/rest/v1/profiles?select=*&id=eq.'+encodeURIComponent(session.user.id)+'&limit=1',{headers:{apikey:KEY,Authorization:'Bearer '+session.access_token}});if(r.ok){const rows=await r.json();if(rows?.[0])profile={...profile,...rows[0]};render()}}catch(_){}}
