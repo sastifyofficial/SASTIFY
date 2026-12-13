@@ -86,3 +86,14 @@ body.sastify-account-menu-open{padding-right:var(--account-scrollbar-gap,0px)}
 /* Narrower account menu width on desktop and phones */
 .sastify-account-menu{width:min(280px,calc(100vw - 48px))!important;}
 @media(max-width:560px){.sastify-account-menu{width:min(280px,calc(100vw - 48px))!important;right:10px!important;}}
+
+/* Extra-compact account menu: content-sized, readable labels and icons */
+.sastify-account-menu{width:max-content!important;min-width:236px!important;max-width:min(252px,calc(100vw - 56px))!important;padding:7px!important;}
+.sastify-account-link{min-height:37px!important;padding:7px 8px!important;gap:8px!important;font-size:12.5px!important;}
+.sastify-account-link .account-link-icon{width:20px!important;height:20px!important;}
+.sastify-account-link .account-link-icon svg{width:19px!important;height:19px!important;}
+.sastify-account-section-label{font-size:9px!important;padding:5px 8px!important;}
+.sastify-account-profile{gap:9px!important;padding:7px!important;}
+.sastify-account-profile img{width:38px!important;height:38px!important;}
+.sastify-account-identity{padding:7px 8px!important;margin:5px 0 6px!important;}
+@media(max-width:560px){.sastify-account-menu{min-width:224px!important;max-width:min(244px,calc(100vw - 52px))!important;width:max-content!important;right:10px!important;}}
