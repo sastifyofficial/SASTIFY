@@ -464,7 +464,9 @@ async function loadCategories(){
  }
 }
 async function init(){
- try{session=window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){session=null}
+ /* Catalog navigation must not wait indefinitely for optional auth/session restoration. */
+ const sessionTask=(async()=>{try{return window.SASTIFY_AUTH?await window.SASTIFY_AUTH.getSession():null}catch(e){return null}})();
+ session=await Promise.race([sessionTask,new Promise(resolve=>setTimeout(()=>resolve(null),2500))]);
  await Promise.all([loadCategories(),loadProducts(),loadSellers(),loadPlans()]);const params=new URLSearchParams(location.search);const categoryParam=params.get('category');const openingCategories=params.get('view')==='categories'||location.hash==='#categories';if(categoryParam){activeCategory=categoryParam;const picked=products.filter(p=>String(p.category_id)===activeCategory);renderProducts(picked,$('productGrid'));if(!openingCategories)$('productGrid').scrollIntoView({behavior:'instant',block:'start'});}
  updateCartBadge();refreshInboxBadge();const requestedView=params.get('view')||location.hash.replace('#','')||'home';if(['home','categories','cart','inbox','favorites','sell','search'].includes(requestedView))showView(requestedView);
  const buyId=new URLSearchParams(location.search).get('buy');if(buyId&&products.some(p=>p.id===buyId)){const qty=Math.max(1,Math.min(50,Number(new URLSearchParams(location.search).get('qty'))||1));const existing=cart.find(x=>x.id===buyId);if(existing)existing.quantity=Math.min(Number(products.find(p=>p.id===buyId).stock_quantity)||50,qty);else cart.push({id:buyId,quantity:qty});updateCartBadge();showView('cart')}
