@@ -336,7 +336,7 @@ html.opening-categories .bottom-inner [data-view="categories"]{color:#0866ff!imp
 
 </style>
 <link rel="stylesheet" href="/assets/sastify-motion.css?v=2">
-<link rel="stylesheet" href="/assets/sastify-account-menu.css?v=2">
+<link rel="stylesheet" href="/assets/sastify-account-menu.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -935,5 +935,5 @@ if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')show
 init().then(()=>{if(window.__sastifyResetCategoriesScroll){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),120);}});
 setInterval(()=>{if(session?.user?.id&&$('sellerDecisionModal')&&!$('sellerDecisionModal').hidden&&$('sellerDecisionStatus').textContent.includes('PENDING'))loadSellerState()},20000);
 </script>
-<script src="/assets/sastify-media-editor.js?v=1"></script><script src="/assets/sastify-account-menu.js?v=4"></script>
+<script src="/assets/sastify-media-editor.js?v=1"></script><script src="/assets/sastify-account-menu.js?v=6"></script>
 </body></html>
