@@ -82,3 +82,7 @@ body.sastify-account-menu-open{padding-right:var(--account-scrollbar-gap,0px)}
 .sastify-account-link{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;}
 .sastify-account-link>span:last-child{flex:1;text-align:left!important;}
 .sastify-account-link .account-link-icon{margin:0!important;order:0!important;}
+
+/* Narrower account menu width on desktop and phones */
+.sastify-account-menu{width:min(280px,calc(100vw - 48px))!important;}
+@media(max-width:560px){.sastify-account-menu{width:min(280px,calc(100vw - 48px))!important;right:10px!important;}}
