@@ -28,7 +28,7 @@ a.brand:visited{color:#0866ff!important}
 
 
 </style><link rel="stylesheet" href="/assets/sastify-motion.css?v=2">
-<link rel="stylesheet" href="/assets/sastify-account-menu.css?v=2"></head><body>
+<link rel="stylesheet" href="/assets/sastify-account-menu.css?v=3"></head><body>
 <header class="top"><div class="topline"><div class="heading">Friends</div></div><form class="searchbar" id="friendsSearchForm"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.2 16.2 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="friendSearch" type="search" placeholder="Search people by name or username…" autocomplete="off"><button type="submit">Search</button></form></header>
 <main class="wrap"><div class="pills"><button class="pill active" data-tab="requests"><span class="online-dot"></span><span id="requestPill">0 requests</span></button><button class="pill" data-tab="sent">BondUp Sent</button><button class="pill" data-tab="suggestions">People</button><button class="pill" data-tab="friends">Friendship</button></div>
 <section class="section" id="requestsSection"><div id="requestsList" class="notice">Loading friend requests…</div></section>
@@ -65,4 +65,4 @@ else if(act==='remove-suggestion'){b.closest('article').remove();return}await re
 $('friendSearch').oninput=draw;$('friendsSearchForm').onsubmit=e=>{e.preventDefault();draw();$('friendSearch').blur()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{active=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('requestsSection').hidden=active!=='requests';$('suggestionsSection').hidden=active!=='suggestions';$('friendsSection').hidden=active!=='friends';$('sentSection').hidden=active!=='sent'});
 (async()=>{session=await window.SASTIFY_AUTH.getSession();if(!session?.access_token){location.replace('/login.html?returnTo=/friends.html');return}me=session.user.id;await refresh()})();
 })();
-</script><script src="/assets/sastify-social-avatar.js?v=3"></script><script src="/assets/sastify-account-menu.js?v=4"></script></body></html>
+</script><script src="/assets/sastify-social-avatar.js?v=3"></script><script src="/assets/sastify-account-menu.js?v=5"></script></body></html>
