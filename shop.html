@@ -941,5 +941,30 @@ if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')show
 init().then(()=>{if(window.__sastifyResetCategoriesScroll){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),120);}});
 setInterval(()=>{if(session?.user?.id&&$('sellerDecisionModal')&&!$('sellerDecisionModal').hidden&&$('sellerDecisionStatus').textContent.includes('PENDING'))loadSellerState()},20000);
 </script>
+<script id="sastify-catalog-recovery">
+/* Recover the public catalog if the main Shop initializer fails before rendering. */
+(()=>{const API='https://eepluqdmtvsvhqxcvtll.supabase.co',KEY='sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+const get=async path=>{const r=await fetch(API+'/rest/v1/'+path,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});const t=await r.text();let d;try{d=t?JSON.parse(t):[]}catch{d=t}if(!r.ok)throw Error(d?.message||d?.details||'Request failed ('+r.status+')');return d};
+const run=async()=>{
+ const pg=document.getElementById('productGrid'),sg=document.getElementById('shopGrid');
+ if(pg?.textContent.includes('Loading products')){
+  try{
+   const rows=await get('shop_products?select=id,seller_id,title,price_bdt,stock_quantity,image_url,status&status=eq.approved&stock_quantity=gt.0&order=created_at.desc&limit=100');
+   if(typeof window.renderProducts==='function')window.renderProducts(rows,pg);
+   else pg.innerHTML=rows.length?rows.map(p=>'<a class="product product-open" href="/product.html?id='+encodeURIComponent(p.id)+'"><div class="product-media"><img class="photo" loading="lazy" src="'+esc(p.image_url||'')+'" alt="'+esc(p.title)+'"></div><div class="product-info"><h3>'+esc(p.title)+'</h3><div class="product-prices"><span class="price">'+money(p.price_bdt)+'</span></div></div></a>').join(''):'<div class="empty">No approved products are available yet.</div>';
+  }catch(e){pg.innerHTML='<div class="category-load-error">Products could not load: '+esc(e.message)+' <button type="button" onclick="location.reload()">Try again</button></div>'}
+ }
+ if(sg?.textContent.includes('Loading shops')){
+  try{
+   const rows=await get('shop_public_sellers?select=user_id,shop_name,shop_username,shop_slug,shop_logo_url&order=shop_name.asc&limit=10');
+   sg.innerHTML=rows.length?rows.map(s=>'<a class="shop shop-link" href="/my-shop.html?shop='+encodeURIComponent(s.shop_slug||'')+'"><span class="shop-avatar">'+(s.shop_logo_url?'<img loading="lazy" src="'+esc(s.shop_logo_url)+'" alt="">':esc((s.shop_name||'S').slice(0,1)))+'</span><span class="shop-meta"><b>'+esc(s.shop_name||'SASTIFY Shop')+'</b><span class="shop-handle">'+esc(s.shop_username?'@'+s.shop_username:'SASTIFY Seller')+'</span><span>Visit shop · Products & Inbox ↗</span></span></a>').join(''):'<div class="empty">No approved seller shops yet.</div>';
+  }catch(e){sg.innerHTML='<div class="category-load-error">Seller shops could not load: '+esc(e.message)+' <button type="button" onclick="location.reload()">Try again</button></div>'}
+ }
+};
+setTimeout(()=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()},1800);
+})();
+</script>
 <script src="/assets/sastify-media-editor.js?v=1"></script><script src="/assets/sastify-account-menu.js?v=6"></script>
 </body></html>
