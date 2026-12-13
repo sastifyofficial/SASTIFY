@@ -49,7 +49,7 @@ function render(){
  menu.querySelector('#sastifyAccountLogout').addEventListener('click',async e=>{const btn=e.currentTarget;btn.disabled=true;btn.querySelector('span:last-child').textContent='Logging out…';try{await window.SASTIFY_AUTH?.logout()}finally{location.href='/login.html'}});
  trigger.querySelector('img').src=avatar();
 }
-const top=document.querySelector('.top-main')||document.querySelector('.topline')||document.querySelector('.top-inner')||document.querySelector('.top-actions')||document.querySelector('.top')||document.querySelector('.chat-head');
+const top=document.querySelector('.top-main')||document.querySelector('.topin')||document.querySelector('.topline')||document.querySelector('.top-inner')||document.querySelector('.top-actions')||document.querySelector('.top')||document.querySelector('.chat-head');
 if(!top)return;
 top.appendChild(trigger);document.body.appendChild(menu);
 trigger.addEventListener('click',e=>{e.stopPropagation();if(menu.classList.contains('open'))return close();const rect=trigger.getBoundingClientRect();menu.style.setProperty('--account-menu-top',Math.round(rect.bottom)+'px');menu.classList.add('open');trigger.setAttribute('aria-expanded','true');menu.scrollTop=0});
