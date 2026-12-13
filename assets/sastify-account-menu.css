@@ -39,3 +39,25 @@ body.sastify-account-menu-open{padding-right:var(--account-scrollbar-gap,0px)}
  .sastify-account-section-label{padding:5px 9px 5px}
 }
 @media(max-height:650px){.sastify-account-menu{max-height:62dvh}}
+
+
+/* Right-aligned compact account panel: preserve clear space on the left */
+.sastify-account-menu{
+  left:auto!important;
+  right:10px!important;
+  width:min(320px,calc(100vw - 28px))!important;
+  margin-left:auto;
+  text-align:right;
+}
+.sastify-account-profile{flex-direction:row-reverse;text-align:right}
+.sastify-account-profile-copy{ text-align:right }
+.sastify-account-identity{text-align:right}
+.sastify-account-identity a{display:block;text-align:right}
+.sastify-account-section-label{text-align:right;padding-right:12px}
+.sastify-account-link{flex-direction:row-reverse;text-align:right;justify-content:flex-start}
+.sastify-account-link .account-link-icon{margin-left:0;margin-right:0}
+.sastify-account-link>span:last-child{flex:1;text-align:right}
+.sastify-account-link.logout{justify-content:flex-start}
+@media(max-width:560px){
+  .sastify-account-menu{right:8px!important;width:min(310px,calc(100vw - 24px))!important}
+}
