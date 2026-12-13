@@ -71,3 +71,14 @@ body.sastify-account-menu-open{padding-right:var(--account-scrollbar-gap,0px)}
 .sastify-account-link.switch:hover,
 .sastify-account-link.switch:focus-visible{background:transparent!important;box-shadow:none!important}
 .sastify-account-link{border:0!important}
+
+/* Compact single-column menu: remove the empty left pane and place icons first */
+.sastify-account-menu{width:min(320px,calc(100vw - 24px))!important;min-width:0!important;}
+.sastify-account-profile{flex-direction:row!important;text-align:left!important;}
+.sastify-account-profile-copy{text-align:left!important;}
+.sastify-account-identity{text-align:left!important;}
+.sastify-account-identity a{text-align:left!important;}
+.sastify-account-section-label{text-align:left!important;padding-left:10px!important;padding-right:10px!important;}
+.sastify-account-link{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;}
+.sastify-account-link>span:last-child{flex:1;text-align:left!important;}
+.sastify-account-link .account-link-icon{margin:0!important;order:0!important;}
