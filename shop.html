@@ -715,9 +715,25 @@ async function refreshInboxBadge(){
  }catch(e){badge.textContent='Inbox'}
 }
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.quantity=Math.min(found.quantity+1,Math.min(50,p.stock_quantity));else cart.push({id,quantity:1});updateCartBadge();toast('Added to cart')}
-function showView(view){if(!["home","categories","cart","inbox","favorites","sell","search"].includes(view))return;document.documentElement.setAttribute('data-shop-view',view);document.documentElement.classList.remove('shop-nav-boot');['homeView','categoriesView','sellPanel','inboxPanel','favoritesPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}else if(view==='favorites'){$('favoritesPanel').style.display='block';renderFavorites()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':view==='categories'?'/shop.html?view=categories':'/shop.html#'+view);window.shopShowView=showView;
+function showView(view){
+ if(!["home","categories","cart","inbox","favorites","sell","search"].includes(view))return;
+ document.documentElement.setAttribute('data-shop-view',view);
+ document.documentElement.classList.remove('shop-nav-boot');
+ ['homeView','categoriesView','sellPanel','inboxPanel','favoritesPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');
+ document.querySelectorAll('.bottom [data-view]').forEach(el=>el.classList.toggle('active',el.dataset.view===view));
+ $('sellerDecisionModal').hidden=true;
+ if(view==='home')$('homeView').style.display='block';
+ else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}
+ else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}
+ else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}
+ else if(view==='favorites'){$('favoritesPanel').style.display='block';renderFavorites()}
+ else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}
+ else if(view==='search')$('searchPanel').style.display='block';
+ history.replaceState(null,'',view==='home'?'/shop.html':view==='categories'?'/shop.html?view=categories':'/shop.html#'+view);
+}
+window.shopShowView=showView;
 
-/* Reliable mobile Shop navigation: intercept bottom-tab taps before other page handlers. */
+/* Bind tab navigation once, at startup; stop legacy listeners from redirecting to Home. */
 (function bindShopBottomNavigation(){
  const nav=document.querySelector('.bottom[aria-label="Shop navigation"]');
  if(!nav||nav.dataset.shopNavigationBound==='1')return;
@@ -726,24 +742,12 @@ function showView(view){if(!["home","categories","cart","inbox","favorites","sel
   const tab=event.target.closest('a.tab');
   if(!tab||!nav.contains(tab))return;
   const view=tab.dataset.view;
-  if(!view){
-   if(tab.getAttribute('aria-label')==='Profile')return;
-   return;
+  if(view==='home'||view==='categories'||view==='cart'||view==='inbox'){
+   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+   try{showView(view);window.scrollTo(0,0)}catch(error){console.error('Shop tab navigation failed:',error);toast('Could not open this section. Please try again.')}
   }
-  if(!['home','categories','cart','inbox'].includes(view))return;
-  event.preventDefault();
-  event.stopPropagation();
-  event.stopImmediatePropagation();
-  try{showView(view);window.scrollTo({top:0,behavior:'instant'});}catch(error){console.error('Shop tab navigation failed:',error);toast('This section could not be opened. Please try again.');}
  },true);
- window.addEventListener('hashchange',function(){
-  const view=location.hash.slice(1);
-  if(['cart','inbox','favorites','sell'].includes(view))showView(view);
-  else if(view==='categories')showView('categories');
-  else if(!view)showView('home');
- });
-})();}
-window.shopShowView=showView;
+})();
 
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
 $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
