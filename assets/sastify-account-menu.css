@@ -61,3 +61,13 @@ body.sastify-account-menu-open{padding-right:var(--account-scrollbar-gap,0px)}
 @media(max-width:560px){
   .sastify-account-menu{right:8px!important;width:min(310px,calc(100vw - 24px))!important}
 }
+
+/* Remove extra filled backgrounds beside account-menu labels */
+.sastify-account-identity{background:transparent!important;box-shadow:none!important}
+.sastify-account-link,
+.sastify-account-link:hover,
+.sastify-account-link:focus-visible,
+.sastify-account-link.switch,
+.sastify-account-link.switch:hover,
+.sastify-account-link.switch:focus-visible{background:transparent!important;box-shadow:none!important}
+.sastify-account-link{border:0!important}
