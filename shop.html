@@ -403,11 +403,11 @@ html.opening-categories .bottom-inner [data-view="categories"]{color:#0866ff!imp
  <section class="panel" id="searchPanel"><h2>Search results</h2><p class="hint" id="searchSummary"></p><div class="featured" id="searchProducts"></div><div class="section"><h2>Shops</h2><div class="shops" id="searchShops"></div></div></section>
 </main>
 <nav class="bottom" aria-label="Shop navigation"><div class="bottom-inner">
- <button class="tab" data-view="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
- <button class="tab" data-view="categories" aria-label="Categories"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx=".8"/><rect x="13.5" y="3.5" width="7" height="7" rx=".8"/><rect x="3.5" y="13.5" width="7" height="7" rx=".8"/><rect x="13.5" y="13.5" width="7" height="7" rx=".8"/></svg><span>Categories</span></button>
- <button class="tab" data-view="cart" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.7h9.7a2 2 0 0 0 2-1.6L22 7H5.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span>Cart</span></button>
- <button class="tab" data-view="inbox" aria-label="Inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>Inbox</span></button>
- <a class="tab" href="/profile.html?from=shop" aria-label="Profile" role="link" onclick="window.location.assign('/profile.html?from=shop');return false;" style="position:relative;z-index:100;pointer-events:auto;cursor:pointer;"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg><span>Profile</span></a></div></nav>
+ <a class="tab" data-view="home" href="/shop.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+ <a class="tab" data-view="categories" href="/shop.html?view=categories" aria-label="Categories"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx=".8"/><rect x="13.5" y="3.5" width="7" height="7" rx=".8"/><rect x="3.5" y="13.5" width="7" height="7" rx=".8"/><rect x="13.5" y="13.5" width="7" height="7" rx=".8"/></svg><span>Categories</span></a>
+ <a class="tab" data-view="cart" href="/shop.html?view=cart" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.7h9.7a2 2 0 0 0 2-1.6L22 7H5.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span>Cart</span></a>
+ <a class="tab" data-view="inbox" href="/shop.html?view=inbox" aria-label="Inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg><span>Inbox</span></a>
+ <a class="tab" href="/profile.html?from=shop" aria-label="Profile" role="link"  style="position:relative;z-index:100;pointer-events:auto;cursor:pointer;"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6"/></svg><span>Profile</span></a></div></nav>
 <div id="orderSuccessModal" class="order-success-modal" hidden role="dialog" aria-modal="true" aria-labelledby="orderSuccessTitle"><div class="order-success-card"><div class="order-success-icon">✓</div><h2 id="orderSuccessTitle">আপনার অর্ডারটি সফল হয়েছে!</h2><p>আপনার অর্ডারটি আমরা পেয়েছি। পণ্য ও পেমেন্টের তথ্য যাচাই করে আপনার সঙ্গে যোগাযোগ করা হবে।</p><button id="orderSuccessDone" class="primary" type="button">Done</button></div></div>
  <div id="sellerDecisionModal" class="decision-modal" hidden role="status" aria-live="polite" aria-labelledby="sellerDecisionTitle"><div class="decision-card"><div class="decision-icon" id="sellerDecisionIcon">!</div><h2 id="sellerDecisionTitle">আপনার আবেদন জমা হয়েছে</h2><p id="sellerDecisionText">আপনার তথ্য যাচাই করা হচ্ছে।</p><div id="sellerDecisionStatus" class="decision-status">● যাচাই চলছে · PENDING</div><button id="sellerDecisionContinue" class="primary" hidden>এগিয়ে যান</button></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -717,7 +717,7 @@ async function refreshInboxBadge(){
 function addCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.quantity=Math.min(found.quantity+1,Math.min(50,p.stock_quantity));else cart.push({id,quantity:1});updateCartBadge();toast('Added to cart')}
 function showView(view){if(!["home","categories","cart","inbox","favorites","sell","search"].includes(view))return;document.documentElement.setAttribute('data-shop-view',view);document.documentElement.classList.remove('shop-nav-boot');['homeView','categoriesView','sellPanel','inboxPanel','favoritesPanel','cartPanel','searchPanel'].forEach(id=>$(id).style.display='none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('sellerDecisionModal').hidden=true;if(view==='home'){$('homeView').style.display='block'}else if(view==='categories'){$('categoriesView').style.display='block';renderCategoryPage(categories);showCategoryProducts(activeCategory==='all'?null:activeCategory)}else if(view==='sell'){$('sellPanel').style.display='block';loadSellerState()}else if(view==='inbox'){$('inboxPanel').style.display='block';loadBuyerInbox()}else if(view==='favorites'){$('favoritesPanel').style.display='block';renderFavorites()}else if(view==='cart'){$('cartPanel').style.display='block';renderCart()}history.replaceState(null,'',view==='home'?'/shop.html':view==='categories'?'/shop.html?view=categories':'/shop.html#'+view);window.shopShowView=showView;}
 window.shopShowView=showView;
-document.querySelectorAll('.bottom [data-view]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();window.shopShowView(b.dataset.view)}});
+
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
 $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
 $('allCategories').addEventListener('click',()=>showView('categories'));
@@ -942,19 +942,7 @@ if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')show
 init().then(()=>{if(window.__sastifyResetCategoriesScroll){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),120);}});
 setInterval(()=>{if(session?.user?.id&&$('sellerDecisionModal')&&!$('sellerDecisionModal').hidden&&$('sellerDecisionStatus').textContent.includes('PENDING'))loadSellerState()},20000);
 </script>
-<script id="sastify-shop-bottom-nav-recovery">
-(()=>{const nav=document.querySelector('nav.bottom');if(!nav)return;
-nav.style.setProperty('z-index','2147483000','important');
-nav.style.setProperty('pointer-events','auto','important');
-nav.addEventListener('click',e=>{
- const item=e.target.closest('[data-view]');
- if(item&&nav.contains(item)){e.preventDefault();e.stopPropagation();if(typeof showView==='function')showView(item.dataset.view);return;}
- const profile=e.target.closest('a[aria-label="Profile"]');
- if(profile&&nav.contains(profile)){e.preventDefault();location.href='/profile.html?from=shop';}
-},true);
-nav.querySelectorAll('button,a').forEach(el=>{el.style.setProperty('pointer-events','auto','important');el.style.setProperty('touch-action','manipulation','important');});
-})();
-</script>
+
 <script id="sastify-catalog-recovery">
 /* Recover the public catalog if the main Shop initializer fails before rendering. */
 (()=>{const API='https://eepluqdmtvsvhqxcvtll.supabase.co',KEY='sb_publishable_IyNT7oX8fjD0ejmXsWN9yA_09hBFkbM';
