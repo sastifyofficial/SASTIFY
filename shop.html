@@ -440,7 +440,15 @@ async function api(path,opts={}){
 async function loadCategories(){
  let loadError=null;
  try{
-  const r=await api('/rest/v1/shop_categories?select=id,name,slug,parent_id,image_url,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
+  let r;
+  try{
+   r=await api('/rest/v1/shop_categories?select=id,name,slug,parent_id,image_url,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
+  }catch(hierarchyError){
+   /* Older databases may not yet have parent_id; retry as a flat catalogue so categories remain usable. */
+   console.warn('Category hierarchy unavailable; loading flat category list:',hierarchyError);
+   r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
+   r.data=(Array.isArray(r.data)?r.data:[]).map(c=>({...c,parent_id:null}));
+  }
   categories=Array.isArray(r.data)?r.data:[];
  }catch(e){
   loadError=e;
