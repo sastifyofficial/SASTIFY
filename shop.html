@@ -756,21 +756,8 @@ function showView(view){
 }
 window.shopShowView=showView;
 
-/* Bind tab navigation once, at startup; stop legacy listeners from redirecting to Home. */
-(function bindShopBottomNavigation(){
- const nav=document.querySelector('.bottom[aria-label="Shop navigation"]');
- if(!nav||nav.dataset.shopNavigationBound==='1')return;
- nav.dataset.shopNavigationBound='1';
- nav.addEventListener('click',function(event){
-  const tab=event.target.closest('a.tab');
-  if(!tab||!nav.contains(tab))return;
-  const view=tab.dataset.view;
-  if(view==='home'||view==='categories'||view==='cart'||view==='inbox'){
-   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
-   try{showView(view);window.scrollTo(0,0)}catch(error){console.error('Shop tab navigation failed:',error);toast('Could not open this section. Please try again.')}
-  }
- },true);
-})();
+/* Use the tab anchors' real URLs for deterministic navigation.
+   Each tab opens its own URL state; no legacy SPA click handler can force Home. */
 
 $('browseButton').addEventListener('click',()=>$('categorySection').scrollIntoView({behavior:'smooth'}));
 $('allProducts').addEventListener('click',()=>applyHomeCategory(null));
