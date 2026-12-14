@@ -566,7 +566,7 @@ async function init(){
   const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(targetId)+'&limit=1');
   if(!rows[0])throw Error('Profile not found');profile=rows[0];
  }else{
-  try{const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(me)+'&limit=1');if(rows[0])profile={...profile,...rows[0]}}catch(e){}
+  try{const rows=await api('profiles?select=*&id=eq.'+encodeURIComponent(me)+'&limit=1');if(rows[0]){const authProfile=profile;profile={...authProfile,...rows[0]};profile.avatar_url=rows[0].avatar_url||rows[0].profile_photo_url||authProfile.avatar_url||authProfile.profile_photo_url||null;profile.profile_photo_url=rows[0].profile_photo_url||authProfile.profile_photo_url||authProfile.avatar_url||null;}}catch(e){}
  }
  $('name').textContent=profile.full_name||profile.name||profile.display_name||'SASTIFY Member';
  $('sid').textContent=profile.username?'@'+profile.username:'';
