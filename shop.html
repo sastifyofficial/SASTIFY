@@ -972,14 +972,15 @@ async function submitPaymentProof(index){
   await api('/rest/v1/rpc/shop_submit_payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:order.order_id,p_sender_number:sender,p_transaction_id:trx})});
   order.submitted=true;button.textContent='Submitted ✓';button.disabled=true;$('proof-status-'+index).textContent='Payment details submitted · Waiting for seller review';
   if(pendingPaymentOrders.every(x=>x.submitted)){
-   const done=new Set(pendingOrderedIds);cart=cart.filter(x=>!done.has(x.id));pendingOrderedIds=[];pendingPaymentOrders=[];updateCartBadge();toast('All payment details submitted successfully');showView(cart.length?'cart':'orders');
+   const done=new Set(pendingOrderedIds);cart=cart.filter(x=>!done.has(x.id));pendingOrderedIds=[];pendingPaymentOrders=[];updateCartBadge();toast('All payment details submitted successfully');
+   if(cart.length)showView('cart');else location.href='/my-orders.html';
   }
  }catch(e){toast(e.message);button.disabled=false;button.textContent='Submit payment details'}
 }
-document.getElementById('orderSuccessDone').addEventListener('click',()=>{$('orderSuccessModal').hidden=true;showView('cart')});
+document.getElementById('orderSuccessDone').addEventListener('click',()=>{$('orderSuccessModal').hidden=true;location.href='/my-orders.html'});
 async function loadOrders(){if(!session?.user?.id){$('ordersList').textContent='Please log in to view your orders.';return}try{const r=await api('/rest/v1/shop_orders?select=id,order_number,total_bdt,payment_method,payment_status,order_status,created_at,buyer_id,seller_id&or=(buyer_id.eq.'+session.user.id+',seller_id.eq.'+session.user.id+')&order=created_at.desc&limit=50');$('ordersList').innerHTML=r.data?.length?r.data.map(o=>'<article class="shop"><div class="shop-avatar">#</div><div style="flex:1"><b>Order #'+esc(o.order_number)+'</b><span>'+money(o.total_bdt)+' · '+esc(o.payment_method.toUpperCase())+' · '+esc(o.order_status)+'</span><span>Payment: '+esc(o.payment_status)+'</span><button class="secondary" style="margin-top:8px" data-order-payment="'+esc(o.id)+'">Payment / order details</button></div></article>').join(''):'<div class="empty">No orders yet.</div>'}catch(e){$('ordersList').textContent=e.message}}
 $('cartList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){cart=cart.filter(x=>x.id!==b.dataset.remove);updateCartBadge();renderCart()}});
-if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#orders')showView('orders');
+if(location.hash==='#sell')showView('sell');else if(location.hash==='#cart')showView('cart');else if(location.hash==='#orders')location.replace('/my-orders.html');
 init().then(()=>{if(window.__sastifyResetCategoriesScroll){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;requestAnimationFrame(()=>window.scrollTo(0,0));setTimeout(()=>window.scrollTo(0,0),120);}});
 setInterval(()=>{if(session?.user?.id&&$('sellerDecisionModal')&&!$('sellerDecisionModal').hidden&&$('sellerDecisionStatus').textContent.includes('PENDING'))loadSellerState()},20000);
 </script>
