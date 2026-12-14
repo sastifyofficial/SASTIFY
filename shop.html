@@ -444,10 +444,17 @@ async function loadCategories(){
   try{
    r=await api('/rest/v1/shop_categories?select=id,name,slug,parent_id,image_url,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
   }catch(hierarchyError){
-   /* Older databases may not yet have parent_id; retry as a flat catalogue so categories remain usable. */
-   console.warn('Category hierarchy unavailable; loading flat category list:',hierarchyError);
-   r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
-   r.data=(Array.isArray(r.data)?r.data:[]).map(c=>({...c,parent_id:null}));
+   /* Support flat installs that do not yet have the hierarchy column. */
+   console.warn('Category hierarchy query unavailable; retrying flat catalogue:',hierarchyError);
+   try{
+    r=await api('/rest/v1/shop_categories?select=id,name,slug,image_url,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
+   }catch(imageColumnError){
+    /* The original shop_foundation schema has no image_url column. Use guaranteed core columns. */
+    console.warn('Category image column unavailable; retrying core catalogue fields:',imageColumnError);
+    r=await api('/rest/v1/shop_categories?select=id,name,slug,sort_order,is_active&is_active=eq.true&order=sort_order.asc,name.asc&limit=1000');
+    r.data=(Array.isArray(r.data)?r.data:[]).map(c=>({...c,parent_id:null,image_url:null}));
+   }
+   if(Array.isArray(r.data))r.data=r.data.map(c=>({...c,parent_id:c.parent_id??null,image_url:c.image_url??null}));
   }
   categories=Array.isArray(r.data)?r.data:[];
  }catch(e){
